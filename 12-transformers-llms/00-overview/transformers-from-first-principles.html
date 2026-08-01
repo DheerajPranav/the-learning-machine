@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers From First Principles — An Interactive Deep Dive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#17150f; --soft:#52504a; --muted:#8a877f;
+  --rule:#e7e4dc; --rule-strong:#cfccc2; --accent:#7c2128;
+  --tint:#fbf7f6; --tint-2:#faf9f6; --green:#3d6b3d; --green-bg:#f4faf4;
+  --blue:#24506d; --blue-bg:#f3f8fb; --gold:#916c23; --gold-bg:#fbf8ef;
+  --maxread:760px; --toc:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.72;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+code,pre,.mono{font-family:"IBM Plex Mono",monospace}
+.shell{display:grid;grid-template-columns:var(--toc) minmax(0,1fr);max-width:1220px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:44px 28px 60px 36px;border-right:1px solid var(--rule);background:rgba(255,255,255,.97);z-index:10}
+main{padding:48px 66px 180px;min-width:0}.col{max-width:var(--maxread);margin:0 auto}
+.brandmark{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.progress-box{border:1px solid var(--rule);padding:12px 13px;margin:0 0 22px;background:var(--tint-2);border-radius:4px}
+.progress-label{display:flex;justify-content:space-between;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.progress-track{height:5px;background:var(--rule);border-radius:999px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+.toc ol{list-style:none;margin:0;padding:0}.toc .part{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.toc a{display:block;text-decoration:none;color:var(--soft);font-size:14px;line-height:1.38;padding:4px 0 4px 14px;border-left:2px solid transparent;margin-left:-2px;transition:.18s}
+.toc a:hover{color:var(--ink)}.toc a.active{color:var(--ink);border-left-color:var(--accent)}.toc a .n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin-right:7px}
+.masthead{margin:8px 0 0}.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin:0 0 21px}
+h1.title{font-size:54px;line-height:1.04;font-weight:600;letter-spacing:-.018em;margin:0 0 18px}.standfirst{font-size:22px;line-height:1.5;color:var(--soft);font-style:italic;margin:0 0 28px;max-width:39em}
+.byline{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;display:flex;flex-wrap:wrap;gap:6px 25px}
+.abstract{margin:36px 0 10px;padding-left:22px;border-left:2px solid var(--rule-strong);color:var(--soft);font-size:18px}.abstract .lead{font-variant:small-caps;letter-spacing:.05em;color:var(--ink)}
+.part-open{margin:92px 0 6px;padding-top:30px;border-top:1px solid var(--rule-strong)}.part-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h2.part-title{font-size:35px;line-height:1.12;font-weight:600;letter-spacing:-.01em;margin:0 0 14px}.part-intro{color:var(--soft);font-size:19px;margin:0}
+section.sec{margin:54px 0 0;scroll-margin-top:28px}.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}.sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:500;flex:none}.sec-title{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.008em;margin:0}
+h4{font-size:19px;font-weight:600;margin:30px 0 7px}.lede{font-size:20px;color:var(--soft);margin:0 0 13px}p{margin:0 0 16px}strong{font-weight:600}a{color:inherit}ul,ol.list{margin:0 0 18px;padding-left:1.25em}li{margin:0 0 7px}
+.pull{font-size:23px;line-height:1.42;font-weight:500;letter-spacing:-.006em;margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent)}
+.note,.plain,.carry,.ask,.warmup{margin:24px 0;padding:16px 20px;border:1px solid var(--rule);background:var(--tint-2)}
+.note .lab,.plain .lab,.carry .lab,.ask .lab,.warmup .lab,.sim .lab,.check .lab,.framework .lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.warmup{background:var(--tint);border-left:3px solid var(--accent)}.warmup .q,.ask .q{font-size:19px;font-style:italic;margin:0}.ask{border-left:2px solid var(--rule-strong);background:#fff}.ask .gen{font-size:15.5px;color:var(--soft);margin:8px 0 0}
+.carry{background:var(--blue-bg);border-color:#dbe8ef}.carry .lab{color:var(--blue)}.carry p{margin:0}.plain{background:var(--gold-bg);border-color:#e8dec4}.plain .lab{color:var(--gold)}
+.framework{margin:28px 0;padding:19px 22px;border:1px solid var(--rule-strong);border-top:3px solid var(--accent);background:#fff}.framework .title{font-size:20px;font-weight:600;margin:0 0 8px}.framework p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:22px 0}.card{border:1px solid var(--rule);padding:15px 17px;background:#fff;border-radius:4px}.card .ct{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.card .cb{font-size:16px;line-height:1.55;color:var(--soft)}
+.equation{margin:20px 0;padding:18px 20px;background:#17150f;color:#f8f5ed;border-radius:4px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.75}.equation .dim{color:#c8c2b5}.equation .accent{color:#f0aeb3}.equation .green{color:#a8d2a8}
+pre{margin:20px 0;padding:17px 19px;background:#f7f5ef;border:1px solid var(--rule);border-radius:4px;overflow:auto;font-size:13px;line-height:1.65;color:#2d2a24}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--tint-2)}
+figure{margin:28px 0;border:1px solid var(--rule);padding:14px;background:#fff;border-radius:4px}figcaption{font-family:"IBM Plex Mono",monospace;font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:10px}.diagram{width:100%;height:auto;display:block}.svg-box{fill:#fff;stroke:#cfccc2;stroke-width:1.3}.svg-accent{fill:#fbf0ef;stroke:#7c2128;stroke-width:1.5}.svg-blue{fill:#f3f8fb;stroke:#24506d;stroke-width:1.3}.svg-green{fill:#f4faf4;stroke:#3d6b3d;stroke-width:1.3}.svg-line{stroke:#17150f;stroke-width:1.3;fill:none}.svg-soft{stroke:#8a877f;stroke-width:1.1;fill:none;stroke-dasharray:5 5}.svg-head{font:600 14px "IBM Plex Mono",monospace;fill:#17150f}.svg-label{font:500 12px "IBM Plex Mono",monospace;fill:#17150f}.svg-sub{font:11px "IBM Plex Mono",monospace;fill:#6f6b62}
+.check{margin:30px 0;border:1px solid var(--rule-strong);background:#fbfaf7;padding:18px 22px 8px}.check .intro{font-size:15.5px;color:var(--soft);margin:0 0 10px}.check details{border-top:1px solid var(--rule);padding:11px 0}.check details:first-of-type{border-top:none}.check summary{cursor:pointer;list-style:none;font-size:17px;font-weight:500;display:flex;gap:10px;align-items:baseline}.check summary::-webkit-details-marker{display:none}.check summary::before{content:"Q";font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);border:1px solid var(--rule-strong);border-radius:2px;padding:1px 6px;flex:none}.check .ans{font-size:15.5px;line-height:1.6;color:var(--soft);margin:9px 0 0 35px}.check .k{color:var(--accent);font-weight:500}
+.sim{margin:30px 0;border:1px solid var(--rule-strong);border-radius:5px;background:#fff;overflow:hidden}.sim-head{padding:15px 18px;border-bottom:1px solid var(--rule);background:var(--tint-2)}.sim-head h4{margin:0 0 4px;font-size:19px}.sim-head p{font-size:15.5px;color:var(--soft);margin:0}.sim-body{padding:18px}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 16px}.controls label{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}button,select,input[type="range"]{font-family:"IBM Plex Mono",monospace}button,select{font-size:12px;border:1px solid var(--rule-strong);background:#fff;color:var(--ink);padding:8px 12px;border-radius:3px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.active{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+.token-row{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.token{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--rule-strong);padding:7px 10px;background:#fff;border-radius:3px;cursor:pointer}.token.query{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.attn-grid{display:grid;grid-template-columns:140px 1fr 58px;gap:9px 12px;align-items:center;margin-top:17px}.attn-label{font-size:15px}.bar-track{height:11px;background:var(--rule);border-radius:999px;overflow:hidden}.bar-fill{height:100%;background:var(--accent);transition:width .25s}.bar-val{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-align:right}
+.matrix-wrap{overflow:auto}.matrix{border-collapse:separate;border-spacing:4px;font-family:"IBM Plex Mono",monospace;font-size:11px;margin:10px 0}.matrix th,.matrix td{border:0;text-align:center;padding:8px;min-width:55px;background:#f7f5ef}.matrix th{background:#fff;color:var(--muted)}.matrix td.masked{background:#2d2a24;color:#fff}.matrix td.visible{background:var(--tint);color:var(--accent)}
+.stepper{display:grid;grid-template-columns:210px 1fr;gap:16px}.step-list{border-right:1px solid var(--rule);padding-right:14px}.step-item{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:9px 10px;border-left:2px solid transparent;color:var(--muted);cursor:pointer}.step-item.active{border-left-color:var(--accent);color:var(--ink);background:var(--tint)}.step-stage{min-height:238px}.step-stage h4{margin:0 0 7px}.step-stage .mini{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.output-card{border:1px solid var(--rule);padding:14px 16px;background:var(--tint-2);margin-top:13px}.output-card .big{font-size:23px;font-weight:600;margin:0 0 4px}.output-card p{margin:0;color:var(--soft);font-size:15px}
+.head-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:15px}.head-card{border:1px solid var(--rule);padding:12px;background:#fff}.head-card .hn{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}.head-card .hv{font-size:15px;color:var(--soft);margin-top:5px}
+.warning{border-left:3px solid var(--gold);background:var(--gold-bg);padding:15px 18px;margin:22px 0;font-size:16px}.good{border-left:3px solid var(--green);background:var(--green-bg);padding:15px 18px;margin:22px 0;font-size:16px}
+.footer-map{margin-top:35px;border-top:1px solid var(--rule-strong);padding-top:25px}.footer-map .road{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.road .node{border:1px solid var(--rule);padding:10px;font-family:"IBM Plex Mono",monospace;font-size:10px;text-align:center}.road .node.done{background:var(--tint);border-color:var(--accent)}
+.mobile-menu{display:none;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule);padding:10px 16px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}nav.toc{display:none}.mobile-menu{display:flex;justify-content:space-between;align-items:center}main{padding:34px 24px 140px}.col{max-width:760px}.cards{grid-template-columns:1fr}.stepper{grid-template-columns:1fr}.step-list{border-right:0;border-bottom:1px solid var(--rule);display:flex;overflow:auto;padding:0 0 10px}.step-item{min-width:140px;border-left:0;border-bottom:2px solid transparent}.step-item.active{border-left:0;border-bottom-color:var(--accent)}.head-grid{grid-template-columns:1fr}.footer-map .road{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){body{font-size:18px}h1.title{font-size:42px}.standfirst{font-size:20px}main{padding-left:18px;padding-right:18px}.attn-grid{grid-template-columns:100px 1fr 46px}.footer-map .road{grid-template-columns:1fr}.byline{display:block}.byline span{display:block;margin:4px 0}}
+</style>
+</head>
+<body>
+<div class="mobile-menu"><span>TRANSFORMERS · INTERACTIVE</span><span id="mobileProgress">0%</span></div>
+<div class="shell">
+<nav class="toc">
+  <p class="brandmark">Second Brain Labs · Model Anatomy</p>
+  <div class="progress-box">
+    <div class="progress-label"><span>Reading progress</span><span id="progressText">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <ol>
+    <li class="part">Part 0 — The Problem</li>
+    <li><a href="#sequence-problem"><span class="n">0.1</span>Why sequence meaning is hard</a></li>
+    <li><a href="#attention-instinct"><span class="n">0.2</span>Your brain already attends</a></li>
+    <li><a href="#design-lens"><span class="n">0.3</span>The design lens</a></li>
+    <li class="part">Part I — Inputs</li>
+    <li><a href="#tokens"><span class="n">1.1</span>Tokens</a></li>
+    <li><a href="#embeddings"><span class="n">1.2</span>Embeddings</a></li>
+    <li><a href="#position"><span class="n">1.3</span>Position</a></li>
+    <li class="part">Part II — Self-Attention</li>
+    <li><a href="#attention-intuition"><span class="n">2.1</span>Attention as routing</a></li>
+    <li><a href="#qkv"><span class="n">2.2</span>Queries, keys, values</a></li>
+    <li><a href="#scores"><span class="n">2.3</span>Scores and softmax</a></li>
+    <li><a href="#dry-run"><span class="n">2.4</span>A complete dry run</a></li>
+    <li class="part">Part III — The Block</li>
+    <li><a href="#multihead"><span class="n">3.1</span>Multi-head attention</a></li>
+    <li><a href="#residual"><span class="n">3.2</span>Residuals and normalization</a></li>
+    <li><a href="#ffn"><span class="n">3.3</span>The feed-forward network</a></li>
+    <li><a href="#block"><span class="n">3.4</span>The complete block</a></li>
+    <li class="part">Part IV — Model Families</li>
+    <li><a href="#masking"><span class="n">4.1</span>Causal masking</a></li>
+    <li><a href="#families"><span class="n">4.2</span>Encoder, decoder, both</a></li>
+    <li class="part">Part V — Learning & Generation</li>
+    <li><a href="#objective"><span class="n">5.1</span>Next-token learning</a></li>
+    <li><a href="#training"><span class="n">5.2</span>Training loop</a></li>
+    <li><a href="#inference"><span class="n">5.3</span>Autoregressive inference</a></li>
+    <li class="part">Part VI — Advanced Reality</li>
+    <li><a href="#complexity"><span class="n">6.1</span>Cost and context</a></li>
+    <li><a href="#limitations"><span class="n">6.2</span>What attention does not solve</a></li>
+    <li><a href="#mental-model"><span class="n">6.3</span>The final mental model</a></li>
+  </ol>
+</nav>
+<main><div class="col">
+  <header class="masthead">
+    <p class="kicker">From complete beginner to architecture-level understanding</p>
+    <h1 class="title">Transformers<br>From First Principles</h1>
+    <p class="standfirst">Not a list of components to memorize. A guided reconstruction of why the architecture had to exist, how one token gathers context from the others, and how that single mechanism becomes GPT.</p>
+    <div class="byline"><span>Interactive Deep Dive</span><span>6 Parts · 21 Sections</span><span>4 Simulations</span><span>Beginner → Advanced</span></div>
+    <div class="abstract"><p><span class="lead">Abstract.</span> A Transformer turns a sequence of token vectors into better token vectors. It does this by repeatedly letting each token ask: <em>which other tokens matter to me right now, what information do they carry, and how much should I absorb?</em> This lesson builds that statement from the ground up, works through the mathematics, assembles the full block, and then connects the block to training and generation.</p></div>
+  </header>
+
+  <div class="part-open"><p class="part-tag">Part Zero</p><h2 class="part-title">The problem before the architecture</h2><p class="part-intro">A good architecture is easier to remember when every component is introduced as the answer to a specific failure.</p></div>
+
+  <section class="sec" id="sequence-problem" data-track>
+    <div class="sec-head"><span class="sec-num">0.1</span><h3 class="sec-title">Why sequence meaning is hard</h3></div>
+    <p class="lede">Words do not arrive with fixed meanings. Their useful meaning depends on the other words around them.</p>
+    <p>Consider the word <strong>bank</strong>. In “the bank approved the loan,” it points toward finance. In “we sat on the river bank,” it points toward land. A useful representation of the token cannot be chosen from the token alone; it must be built from context.</p>
+    <p>Now add distance. In “The animal did not cross the street because <em>it</em> was tired,” the token <em>it</em> should connect strongly to <em>animal</em>. The relevant word may be several positions away. A sequence model therefore needs to solve three jobs at once:</p>
+    <div class="cards">
+      <div class="card"><div class="ct">Represent</div><div class="cb">Turn discrete symbols into vectors that can carry learnable features.</div></div>
+      <div class="card"><div class="ct">Route context</div><div class="cb">Let each token collect information from the tokens relevant to its current role.</div></div>
+      <div class="card"><div class="ct">Preserve order</div><div class="cb">Distinguish “dog bites man” from “man bites dog.”</div></div>
+      <div class="card"><div class="ct">Transform repeatedly</div><div class="cb">Build simple relations in early layers and more abstract relations in later layers.</div></div>
+    </div>
+    <div class="pull">The Transformer is not mainly a text generator. It is a machine for repeatedly rewriting each token in light of the whole usable context.</div>
+  </section>
+
+  <section class="sec" id="attention-instinct" data-track>
+    <div class="sec-head"><span class="sec-num">0.2</span><h3 class="sec-title">Your brain already performs attention</h3></div>
+    <div class="warmup"><span class="lab">Answer first · do not read ahead</span><p class="q">In “The animal did not cross the street because it was tired,” which earlier word should <em>it</em> look at most strongly?</p></div>
+    <p>You probably chose <strong>animal</strong>. You ignored several closer words because proximity was not the deciding factor. Relevance was.</p>
+    <p>That is the intuition behind attention: for one token currently being updated, compute a relevance score against every token it is allowed to see, convert those scores into weights, and blend information using those weights.</p>
+    <div class="plain"><span class="lab">In plain words</span><p><strong>Attention is a learned lookup.</strong> The current token writes a search query. Every token advertises a key. Matching decides which values are retrieved.</p></div>
+    <div class="sim" id="attentionSim">
+      <div class="sim-head"><span class="lab">Interactive · attention patterns</span><h4>Choose a token and a learned “head”</h4><p>The weights below are illustrative, not weights from a trained model. Their job is to make the routing behavior visible.</p></div>
+      <div class="sim-body">
+        <div class="controls"><label>HEAD</label><button class="headBtn active" data-head="reference">Reference</button><button class="headBtn" data-head="syntax">Syntax</button><button class="headBtn" data-head="local">Local</button></div>
+        <div class="token-row" id="tokenRow"></div>
+        <div class="attn-grid" id="attnBars"></div>
+        <div class="output-card"><p class="big" id="attnSummary">“it” retrieves most from “animal.”</p><p id="attnExplanation">This head behaves like a reference resolver: it connects a pronoun to the entity it most likely refers to.</p></div>
+      </div>
+    </div>
+    <div class="framework"><span class="lab">Thinking framework · mechanism before vocabulary</span><p class="title">Ask what information must move, from where, to where.</p><p>Before memorizing <em>query</em>, <em>key</em>, and <em>value</em>, describe the information flow. One token needs context. Other tokens contain candidate context. The architecture needs a learned routing rule. The Q/K/V vocabulary is simply the concrete mechanism.</p></div>
+  </section>
+
+  <section class="sec" id="design-lens" data-track>
+    <div class="sec-head"><span class="sec-num">0.3</span><h3 class="sec-title">The design lens we will use</h3></div>
+    <p class="lede">Every component must hold back a specific failure. Remove it mentally and name what breaks.</p>
+    <table><thead><tr><th>Component</th><th>Failure it prevents</th></tr></thead><tbody>
+      <tr><td>Token embedding</td><td>The model cannot perform useful continuous computation on raw symbol IDs.</td></tr>
+      <tr><td>Position information</td><td>Attention alone treats the input like an unordered set.</td></tr>
+      <tr><td>Self-attention</td><td>A token cannot adapt its representation to distant or content-dependent context.</td></tr>
+      <tr><td>Multiple heads</td><td>One routing pattern must compress every kind of relationship into one map.</td></tr>
+      <tr><td>Residual connection</td><td>Deep transformation can erase useful earlier information and become hard to optimize.</td></tr>
+      <tr><td>Feed-forward network</td><td>Tokens can exchange information but lack enough per-token nonlinear computation.</td></tr>
+      <tr><td>Causal mask</td><td>A next-token model can cheat by looking at the future token it must predict.</td></tr>
+    </tbody></table>
+    <div class="carry"><span class="lab">Carry forward</span><p>Read the rest of the architecture as a chain of repaired failures, not as a box diagram handed down from nowhere.</p></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part One</p><h2 class="part-title">What enters a Transformer</h2><p class="part-intro">Before attention can route information, text must become a sequence of vectors with content and order.</p></div>
+
+  <section class="sec" id="tokens" data-track>
+    <div class="sec-head"><span class="sec-num">1.1</span><h3 class="sec-title">Tokens: the model does not see words</h3></div>
+    <p class="lede">The input is first divided into units from a fixed vocabulary.</p>
+    <p>A token can be a whole word, part of a word, punctuation, whitespace pattern, or byte-level fragment, depending on the tokenizer. The sentence “Transformers generalize” might be split approximately as:</p>
+    <pre>["Transform", "ers", " general", "ize"] → [token_id_1, token_id_2, token_id_3, token_id_4]</pre>
+    <p>Token IDs are addresses, not meanings. ID 8241 is not mathematically “closer” to ID 8242 in a useful semantic sense. The next stage therefore looks up a learned vector for each ID.</p>
+    <div class="note"><span class="lab">Important distinction</span>A tokenizer is usually fixed before model training. The embedding vectors associated with its token IDs are learned during model training.</div>
+  </section>
+
+  <section class="sec" id="embeddings" data-track>
+    <div class="sec-head"><span class="sec-num">1.2</span><h3 class="sec-title">Embeddings: symbols become coordinates</h3></div>
+    <p class="lede">An embedding table maps each token ID to a dense vector of length <code>d_model</code>.</p>
+    <div class="equation"><span class="accent">xᵢ</span> = Embedding[token_idᵢ] &nbsp;&nbsp; <span class="dim">where xᵢ ∈ ℝᵈ</span></div>
+    <p>At the first layer, that vector represents the token in a mostly context-free way. After attention and feed-forward transformations, the vector at the same sequence position becomes contextual. The vector for <em>bank</em> in a financial sentence can move to a different region from <em>bank</em> in a river sentence.</p>
+    <div class="cards">
+      <div class="card"><div class="ct">Before the stack</div><div class="cb">A learned starting representation tied mainly to token identity.</div></div>
+      <div class="card"><div class="ct">After the stack</div><div class="cb">A context-rich representation that encodes how this token functions here.</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="position" data-track>
+    <div class="sec-head"><span class="sec-num">1.3</span><h3 class="sec-title">Position: attention needs an order signal</h3></div>
+    <p class="lede">Without position information, the same token vectors in a different order would produce the same set of pairwise content matches.</p>
+    <p>The model must know where each token sits and often how far apart two tokens are. Different Transformer families inject this information differently:</p>
+    <table><thead><tr><th>Method</th><th>Core idea</th><th>Where it appears</th></tr></thead><tbody>
+      <tr><td>Absolute learned positions</td><td>Look up a learned vector for position 0, 1, 2, … and combine it with the token vector.</td><td>Early GPT-style designs</td></tr>
+      <tr><td>Sinusoidal positions</td><td>Use fixed sine/cosine patterns at different frequencies.</td><td>Original Transformer</td></tr>
+      <tr><td>Relative position bias</td><td>Modify attention scores according to token distance.</td><td>Several encoder and encoder-decoder variants</td></tr>
+      <tr><td>Rotary position embeddings</td><td>Rotate query and key components so their dot product carries relative-position information.</td><td>Many modern decoder-only LLMs</td></tr>
+    </tbody></table>
+    <div class="plain"><span class="lab">Mental model</span><p>The token embedding answers <strong>what am I?</strong> Position information helps answer <strong>where am I relative to the others?</strong></p></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Two</p><h2 class="part-title">Self-attention, one operation at a time</h2><p class="part-intro">This is the core mechanism. We will derive it slowly enough that the final matrix equation feels inevitable.</p></div>
+
+  <section class="sec" id="attention-intuition" data-track>
+    <div class="sec-head"><span class="sec-num">2.1</span><h3 class="sec-title">Attention is content-based routing</h3></div>
+    <p class="lede">For each token, build a new vector from a weighted mixture of the value vectors at all visible positions.</p>
+    <p>Suppose the current token is <em>it</em>. The model does not retrieve a dictionary definition. It creates a query vector from the current representation of <em>it</em>. Every token creates a key vector that describes what kinds of queries it should match, and a value vector containing the information it can contribute.</p>
+    <figure>
+      <svg class="diagram" viewBox="0 0 720 250" role="img" aria-label="Query key value routing diagram">
+        <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#17150f"/></marker></defs>
+        <rect class="svg-accent" x="28" y="92" width="128" height="62" rx="4"/><text class="svg-head" x="92" y="118" text-anchor="middle">QUERY</text><text class="svg-sub" x="92" y="137" text-anchor="middle">what I need</text>
+        <rect class="svg-box" x="260" y="24" width="128" height="55" rx="4"/><text class="svg-label" x="324" y="48" text-anchor="middle">KEY · animal</text><text class="svg-sub" x="324" y="65" text-anchor="middle">strong match</text>
+        <rect class="svg-box" x="260" y="98" width="128" height="55" rx="4"/><text class="svg-label" x="324" y="122" text-anchor="middle">KEY · street</text><text class="svg-sub" x="324" y="139" text-anchor="middle">weak match</text>
+        <rect class="svg-box" x="260" y="172" width="128" height="55" rx="4"/><text class="svg-label" x="324" y="196" text-anchor="middle">KEY · tired</text><text class="svg-sub" x="324" y="213" text-anchor="middle">medium match</text>
+        <path class="svg-line" d="M156 119 C205 90,220 55,260 52" marker-end="url(#arr1)"/><path class="svg-line" d="M156 123 L260 125" marker-end="url(#arr1)"/><path class="svg-line" d="M156 128 C205 158,220 197,260 199" marker-end="url(#arr1)"/>
+        <rect class="svg-blue" x="488" y="80" width="194" height="92" rx="4"/><text class="svg-head" x="585" y="108" text-anchor="middle">WEIGHTED VALUES</text><text class="svg-sub" x="585" y="131" text-anchor="middle">mostly animal information</text><text class="svg-sub" x="585" y="149" text-anchor="middle">+ smaller contributions</text>
+        <path class="svg-line" d="M388 52 C444 55,450 91,488 108" marker-end="url(#arr1)"/><path class="svg-soft" d="M388 125 L488 125"/><path class="svg-soft" d="M388 199 C444 195,450 158,488 143"/>
+      </svg>
+      <figcaption>One attention head: match one query against all keys, then blend the corresponding values.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="qkv" data-track>
+    <div class="sec-head"><span class="sec-num">2.2</span><h3 class="sec-title">Queries, keys, and values are learned projections</h3></div>
+    <p class="lede">The same input vector is viewed through three different learned matrices.</p>
+    <div class="equation"><span class="accent">Q</span> = XW<sub>Q</sub><br><span class="green">K</span> = XW<sub>K</sub><br>V = XW<sub>V</sub></div>
+    <p><code>X</code> contains one row per token. Multiplication by <code>WQ</code>, <code>WK</code>, and <code>WV</code> creates three roles:</p>
+    <div class="cards">
+      <div class="card"><div class="ct">Query</div><div class="cb">Features describing what this position is trying to find in the current head.</div></div>
+      <div class="card"><div class="ct">Key</div><div class="cb">Features describing what this position is available to match on.</div></div>
+      <div class="card"><div class="ct">Value</div><div class="cb">The payload that will actually be mixed into the destination token.</div></div>
+      <div class="card"><div class="ct">Why separate them?</div><div class="cb">The feature useful for deciding relevance need not be the same feature worth transmitting.</div></div>
+    </div>
+    <div class="ask"><span class="lab">The question we ask</span><p class="q">Why not compare the original embeddings directly and then copy those same embeddings?</p><p class="gen">Because “what should match?” and “what information should move?” are different learning problems. Separate projections let the model learn different spaces for addressing and content.</p></div>
+  </section>
+
+  <section class="sec" id="scores" data-track>
+    <div class="sec-head"><span class="sec-num">2.3</span><h3 class="sec-title">Dot products become attention weights</h3></div>
+    <p class="lede">Similarity, stabilization, normalization, then mixing.</p>
+    <h4>Step 1 · compare every query with every key</h4>
+    <div class="equation">S = QK<sup>T</sup> &nbsp;&nbsp; <span class="dim">shape: sequence × sequence</span></div>
+    <p>Entry <code>S[i,j]</code> is the raw score for how much token <code>i</code> should retrieve from token <code>j</code>.</p>
+    <h4>Step 2 · scale the scores</h4>
+    <div class="equation">Ŝ = QK<sup>T</sup> / √d<sub>k</sub></div>
+    <p>As the key/query dimension grows, raw dot products tend to grow in magnitude. Large logits can push softmax into extremely sharp regions with small gradients. Dividing by <code>√dk</code> keeps the numerical scale more manageable.</p>
+    <h4>Step 3 · apply visibility rules and softmax</h4>
+    <div class="equation">A = softmax(Ŝ + mask)</div>
+    <p>Softmax turns each row into positive weights that sum to one. A mask can set forbidden positions to negative infinity before softmax, giving them effectively zero weight.</p>
+    <h4>Step 4 · retrieve a weighted mixture of values</h4>
+    <div class="equation">Z = AV</div>
+    <p>Each row of <code>Z</code> is a context-updated vector for one token.</p>
+    <div class="pull">The famous equation is just a batched version of: search, normalize the matches, then retrieve.</div>
+    <div class="equation"><span class="accent">Attention(Q,K,V)</span> = softmax(QK<sup>T</sup>/√d<sub>k</sub>)V</div>
+  </section>
+
+  <section class="sec" id="dry-run" data-track>
+    <div class="sec-head"><span class="sec-num">2.4</span><h3 class="sec-title">A complete attention dry run</h3></div>
+    <p class="lede">Walk through one tiny head. The numbers are intentionally small and pedagogical.</p>
+    <div class="sim">
+      <div class="sim-head"><span class="lab">Interactive dry run</span><h4>From token vectors to contextual output</h4><p>Click the stages or use Next. The highlighted object is the new thing introduced at that stage.</p></div>
+      <div class="sim-body">
+        <div class="controls"><button id="prevStep">Previous</button><button class="primary" id="nextStep">Next</button><button id="resetStep">Reset</button><span class="mono" id="stepCount" style="font-size:11px;color:var(--muted)">1 / 7</span></div>
+        <div class="stepper"><div class="step-list" id="stepList"></div><div class="step-stage" id="stepStage"></div></div>
+      </div>
+    </div>
+    <div class="check"><span class="lab">Checkpoint · answer before reveal</span><p class="intro">These four questions are the minimum viable understanding of self-attention.</p>
+      <details><summary>Which object decides “who should I look at”: query, key, or value?</summary><p class="ans"><span class="k">The query participates in the decision by matching against keys.</span> The score is a relation between a destination query and a source key.</p></details>
+      <details><summary>Which object carries the information that gets blended into the output?</summary><p class="ans"><span class="k">The values.</span> Keys help select; values are the payload.</p></details>
+      <details><summary>Why does each softmax row sum to one?</summary><p class="ans">Each destination token receives a normalized distribution over visible source positions. The weights behave like a retrieval budget allocated across sources.</p></details>
+      <details><summary>Does a high attention weight prove human-interpretable reasoning?</summary><p class="ans"><span class="k">No.</span> It shows strong information routing in that head and layer, but model behavior depends on many heads, layers, residual paths, and nonlinear transformations.</p></details>
+    </div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Three</p><h2 class="part-title">From attention to a Transformer block</h2><p class="part-intro">Attention moves information between positions. A usable deep network also needs multiple routing views, stable depth, and per-token computation.</p></div>
+
+  <section class="sec" id="multihead" data-track>
+    <div class="sec-head"><span class="sec-num">3.1</span><h3 class="sec-title">Multi-head attention: several routing systems in parallel</h3></div>
+    <p class="lede">One attention map is a severe bottleneck. Different relationships can be useful at the same time.</p>
+    <p>Each head gets its own learned projections. One head may become useful for local syntax, another for entity reference, another for delimiter or position patterns. The heads operate in smaller subspaces, their outputs are concatenated, and a final projection mixes them.</p>
+    <div class="equation">head<sub>h</sub> = Attention(XW<sub>Q</sub><sup>h</sup>, XW<sub>K</sub><sup>h</sup>, XW<sub>V</sub><sup>h</sup>)<br><br>MultiHead(X) = Concat(head₁,…,head<sub>H</sub>)W<sub>O</sub></div>
+    <div class="head-grid">
+      <div class="head-card"><div class="hn">Head A · local</div><div class="hv">Tracks nearby modifiers and phrase structure.</div></div>
+      <div class="head-card"><div class="hn">Head B · reference</div><div class="hv">Connects pronouns or repeated entities across distance.</div></div>
+      <div class="head-card"><div class="hn">Head C · position</div><div class="hv">Uses order or delimiter patterns to organize the sequence.</div></div>
+    </div>
+    <div class="note"><span class="lab">Do not over-literalize</span>Individual heads are not guaranteed to have clean human labels. The examples describe useful intuition, not a promise that every trained head becomes one tidy linguistic circuit.</div>
+  </section>
+
+  <section class="sec" id="residual" data-track>
+    <div class="sec-head"><span class="sec-num">3.2</span><h3 class="sec-title">Residual connections and normalization</h3></div>
+    <p class="lede">Deep networks need a way to preserve an information highway while learning incremental updates.</p>
+    <p>A residual connection adds a sublayer’s transformation back to its input:</p>
+    <div class="equation">x ← x + Sublayer(x)</div>
+    <p>This lets a sublayer learn a correction rather than reconstructing the full representation from scratch. It also creates shorter gradient paths through depth.</p>
+    <p>Layer normalization rescales features within a token representation to keep activations controlled. Modern decoder architectures commonly use a <strong>pre-normalization</strong> pattern:</p>
+    <div class="equation">x ← x + Attention(LayerNorm(x))<br>x ← x + FFN(LayerNorm(x))</div>
+    <div class="plain"><span class="lab">Mental model</span><p>The residual stream is the shared notebook carried through the network. Each sublayer reads it, writes a useful amendment, and returns the updated notebook.</p></div>
+  </section>
+
+  <section class="sec" id="ffn" data-track>
+    <div class="sec-head"><span class="sec-num">3.3</span><h3 class="sec-title">The feed-forward network: think at each position</h3></div>
+    <p class="lede">Attention communicates across tokens. The feed-forward network performs nonlinear computation independently at every token position.</p>
+    <div class="equation">FFN(x) = W₂ · activation(W₁x + b₁) + b₂</div>
+    <p>The inner dimension is usually wider than <code>d_model</code>. This expansion gives the network capacity to detect and transform combinations of features; the projection back returns the result to the residual-stream width.</p>
+    <div class="cards">
+      <div class="card"><div class="ct">Attention</div><div class="cb">Communication: gather relevant information from other positions.</div></div>
+      <div class="card"><div class="ct">FFN / MLP</div><div class="cb">Computation: transform the gathered features at this position.</div></div>
+    </div>
+    <div class="pull">A useful shorthand: attention moves information; the MLP computes with it.</div>
+  </section>
+
+  <section class="sec" id="block" data-track>
+    <div class="sec-head"><span class="sec-num">3.4</span><h3 class="sec-title">The complete decoder-style block</h3></div>
+    <p class="lede">Now the boxes can be assembled without mystery.</p>
+    <figure>
+      <svg class="diagram" viewBox="0 0 720 570" role="img" aria-label="Decoder transformer block diagram">
+        <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#17150f"/></marker></defs>
+        <rect class="svg-box" x="238" y="28" width="244" height="54" rx="4"/><text class="svg-head" x="360" y="51" text-anchor="middle">INPUT RESIDUAL STREAM</text><text class="svg-sub" x="360" y="69" text-anchor="middle">one vector per token</text>
+        <rect class="svg-blue" x="274" y="118" width="172" height="48" rx="4"/><text class="svg-label" x="360" y="147" text-anchor="middle">LayerNorm</text>
+        <rect class="svg-accent" x="220" y="204" width="280" height="72" rx="4"/><text class="svg-head" x="360" y="232" text-anchor="middle">MASKED MULTI-HEAD ATTENTION</text><text class="svg-sub" x="360" y="254" text-anchor="middle">communicate across visible positions</text>
+        <circle cx="360" cy="320" r="19" fill="#fff" stroke="#7c2128" stroke-width="1.6"/><text class="svg-head" x="360" y="326" text-anchor="middle">+</text>
+        <rect class="svg-blue" x="274" y="365" width="172" height="48" rx="4"/><text class="svg-label" x="360" y="394" text-anchor="middle">LayerNorm</text>
+        <rect class="svg-green" x="238" y="449" width="244" height="64" rx="4"/><text class="svg-head" x="360" y="476" text-anchor="middle">FEED-FORWARD / MLP</text><text class="svg-sub" x="360" y="497" text-anchor="middle">compute independently per token</text>
+        <circle cx="360" cy="547" r="19" fill="#fff" stroke="#3d6b3d" stroke-width="1.6"/><text class="svg-head" x="360" y="553" text-anchor="middle">+</text>
+        <path class="svg-line" d="M360 82 L360 118" marker-end="url(#arr2)"/><path class="svg-line" d="M360 166 L360 204" marker-end="url(#arr2)"/><path class="svg-line" d="M360 276 L360 301" marker-end="url(#arr2)"/><path class="svg-line" d="M360 339 L360 365" marker-end="url(#arr2)"/><path class="svg-line" d="M360 413 L360 449" marker-end="url(#arr2)"/><path class="svg-line" d="M360 513 L360 528" marker-end="url(#arr2)"/>
+        <path class="svg-soft" d="M238 55 C135 55,135 320,341 320"/><text class="svg-sub" x="116" y="188" text-anchor="middle">residual bypass</text>
+        <path class="svg-soft" d="M341 320 C140 320,140 547,341 547"/><text class="svg-sub" x="116" y="439" text-anchor="middle">residual bypass</text>
+      </svg>
+      <figcaption>A common pre-normalized decoder block. Exact ordering and details vary across model families.</figcaption>
+    </figure>
+    <p>Stack this block many times. Earlier layers can build local or simple relational features; later layers can combine increasingly contextual features. The stack ends with a normalization and an output projection to vocabulary logits in a language model.</p>
+    <div class="carry"><span class="lab">Carry into GPT</span><p>A GPT-style model is, at architectural core, token/position input + many causal decoder blocks + vocabulary projection. Most of the remaining story is how it is trained, aligned, served, and scaled.</p></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Four</p><h2 class="part-title">Who may look where?</h2><p class="part-intro">The visibility pattern changes the task an attention stack can perform.</p></div>
+
+  <section class="sec" id="masking" data-track>
+    <div class="sec-head"><span class="sec-num">4.1</span><h3 class="sec-title">Causal masking: prevent the future from leaking backward</h3></div>
+    <p class="lede">For next-token prediction, position <code>i</code> may attend only to positions at or before <code>i</code>.</p>
+    <p>During training, the full sequence can be processed in parallel, but the mask blocks future information. A score at a forbidden position receives negative infinity before softmax, becoming zero probability.</p>
+    <div class="sim">
+      <div class="sim-head"><span class="lab">Interactive · visibility matrix</span><h4>Toggle bidirectional versus causal attention</h4><p>Rows are querying positions. Columns are source positions. Dark cells are forbidden.</p></div>
+      <div class="sim-body"><div class="controls"><button id="causalBtn" class="active">Causal</button><button id="bidirBtn">Bidirectional</button></div><div class="matrix-wrap" id="maskMatrix"></div><div class="output-card"><p class="big" id="maskSummary">A token can see itself and its past.</p><p>That rule makes next-token learning honest while still allowing all training positions to be evaluated in one forward pass.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="families" data-track>
+    <div class="sec-head"><span class="sec-num">4.2</span><h3 class="sec-title">Encoder, decoder, and encoder-decoder families</h3></div>
+    <table><thead><tr><th>Family</th><th>Visibility</th><th>Typical role</th><th>Examples of task shape</th></tr></thead><tbody>
+      <tr><td>Encoder-only</td><td>Usually bidirectional self-attention</td><td>Build a representation of an observed input</td><td>Classification, extraction, embedding</td></tr>
+      <tr><td>Decoder-only</td><td>Causal self-attention</td><td>Predict and generate continuations</td><td>General language generation, code generation</td></tr>
+      <tr><td>Encoder-decoder</td><td>Encoder sees input bidirectionally; decoder sees its past and cross-attends to encoder outputs</td><td>Transform one sequence into another</td><td>Translation, structured generation, summarization</td></tr>
+    </tbody></table>
+    <div class="framework"><span class="lab">Thinking framework · visibility defines the job</span><p class="title">Do not classify architectures by brand name first. Ask what each position is allowed to know.</p><p>Bidirectional visibility favors understanding a complete observed input. Causal visibility supports honest left-to-right generation. Cross-attention lets a generated sequence condition on a separate encoded input.</p></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Five</p><h2 class="part-title">How a Transformer becomes a language model</h2><p class="part-intro">Architecture gives a function class. The objective and data teach that function what behavior to approximate.</p></div>
+
+  <section class="sec" id="objective" data-track>
+    <div class="sec-head"><span class="sec-num">5.1</span><h3 class="sec-title">Next-token prediction creates the learning signal</h3></div>
+    <p class="lede">At every position, predict the token that comes next.</p>
+    <pre>Input positions:   The   cat   sat   on   the
+Targets:           cat   sat   on    the  mat</pre>
+    <p>After the Transformer stack, each position has a contextual vector. A vocabulary projection turns it into one logit per vocabulary token. Softmax converts logits into a probability distribution, and cross-entropy penalizes low probability on the actual next token.</p>
+    <div class="equation">logits<sub>i</sub> = h<sub>i</sub>W<sub>vocab</sub><sup>T</sup><br>p(token | prefix) = softmax(logits<sub>i</sub>)<br>loss = −log p(actual_next_token | prefix)</div>
+    <div class="pull">The model is not handed grammar rules or a world model explicitly. It is pressured to build whatever internal features help reduce next-token surprise across enormous data.</div>
+  </section>
+
+  <section class="sec" id="training" data-track>
+    <div class="sec-head"><span class="sec-num">5.2</span><h3 class="sec-title">The training loop</h3></div>
+    <p class="lede">Forward pass, loss, backpropagation, optimizer step — repeated across batches.</p>
+    <ol class="list">
+      <li>Tokenize a batch of text and create shifted targets.</li>
+      <li>Run embeddings and all Transformer blocks.</li>
+      <li>Project hidden states to vocabulary logits.</li>
+      <li>Compute cross-entropy across valid target positions.</li>
+      <li>Backpropagate gradients through every layer and parameter.</li>
+      <li>Use an optimizer to update weights.</li>
+    </ol>
+    <p>Because every training position has a known target and causal masking prevents leakage, many next-token predictions can be trained in parallel. This is a major source of Transformer training efficiency compared with strictly recurrent computation.</p>
+    <div class="warning"><strong>Training parallelism is not generation parallelism.</strong> During generation, the model normally needs token <code>t</code> before it can construct the prefix used to sample token <code>t+1</code>.</div>
+  </section>
+
+  <section class="sec" id="inference" data-track>
+    <div class="sec-head"><span class="sec-num">5.3</span><h3 class="sec-title">Autoregressive inference: one token extends the state</h3></div>
+    <p class="lede">Generation is a loop over the same next-token distribution.</p>
+    <pre>prompt → forward pass → next-token logits → choose token
+       → append token → forward pass → choose token → ...</pre>
+    <p>The choice step may use greedy decoding, temperature sampling, top-k, top-p, or other policies. These do not retrain the model; they change how a token is selected from its predicted distribution.</p>
+    <div class="sim">
+      <div class="sim-head"><span class="lab">Interactive · sampling temperature</span><h4>See how temperature reshapes one distribution</h4><p>Lower temperature sharpens preferences. Higher temperature flattens them.</p></div>
+      <div class="sim-body">
+        <div class="controls"><label for="tempSlider">TEMPERATURE</label><input id="tempSlider" type="range" min="0.2" max="2" step="0.1" value="1"><span class="mono" id="tempValue" style="font-size:12px">1.0</span></div>
+        <div class="attn-grid" id="tempBars"></div><div class="output-card"><p class="big" id="tempSummary">Balanced sampling</p><p>Temperature changes selection diversity, not the facts stored in the model.</p></div>
+      </div>
+    </div>
+    <h4>Why the KV cache matters</h4>
+    <p>During generation, earlier keys and values do not need to be recomputed from scratch for every new token. A KV cache stores them layer by layer. The new token computes its query, key, and value; its query attends to cached past keys and values. This reduces repeated work but consumes memory that grows with sequence length, layers, heads, and batch size.</p>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Six</p><h2 class="part-title">Advanced reality: power, cost, and limits</h2><p class="part-intro">Understanding the elegant equation is not enough. Real systems are shaped by scaling behavior and failure modes.</p></div>
+
+  <section class="sec" id="complexity" data-track>
+    <div class="sec-head"><span class="sec-num">6.1</span><h3 class="sec-title">Attention cost grows with token pairs</h3></div>
+    <p class="lede">Standard dense self-attention forms a score for every query-key pair.</p>
+    <p>For sequence length <code>n</code>, the score matrix contains <code>n²</code> entries per head. This is why long contexts create pressure on computation and memory. The full layer also includes projection and MLP costs, so the practical bottleneck depends on sequence length, model width, hardware, and implementation.</p>
+    <div class="equation">attention score storage ∝ n²<br>projection / MLP compute also scales with n and model width</div>
+    <p>Long-context systems therefore use combinations of optimized kernels, grouped or multi-query attention, windowed or sparse patterns, retrieval, compression, recurrent memory, quantization, and careful batching. Each technique trades exact dense interaction, memory, latency, implementation complexity, or quality.</p>
+    <div class="framework"><span class="lab">Thinking framework · locate the scaling axis</span><p class="title">Ask which dimension becomes expensive first.</p><p>“The model is large” is too vague. Is the pain parameter memory, activation memory, quadratic token interactions, KV-cache growth, batch concurrency, communication between devices, or decoding latency? Different bottlenecks require different fixes.</p></div>
+  </section>
+
+  <section class="sec" id="limitations" data-track>
+    <div class="sec-head"><span class="sec-num">6.2</span><h3 class="sec-title">What attention does not solve</h3></div>
+    <div class="cards">
+      <div class="card"><div class="ct">Truth</div><div class="cb">Next-token probability is not a built-in factuality guarantee. Fluent continuations can still be unsupported.</div></div>
+      <div class="card"><div class="ct">Persistent memory</div><div class="cb">The context window is temporary input, not durable user or world memory.</div></div>
+      <div class="card"><div class="ct">Current knowledge</div><div class="cb">Weights are not automatically updated when the world changes.</div></div>
+      <div class="card"><div class="ct">Reliable action</div><div class="cb">Generating a plausible action description is not the same as executing and verifying an action.</div></div>
+      <div class="card"><div class="ct">Interpretability</div><div class="cb">Attention maps expose one internal routing mechanism, not a complete faithful explanation of the final decision.</div></div>
+      <div class="card"><div class="ct">Unlimited context</div><div class="cb">Longer windows increase cost and do not guarantee that every relevant detail will be used correctly.</div></div>
+    </div>
+    <div class="good"><strong>The architecture is a powerful substrate, not a complete product.</strong> Reliable applications add retrieval, tools, memory systems, policy enforcement, evaluation, observability, and verification around the model.</div>
+  </section>
+
+  <section class="sec" id="mental-model" data-track>
+    <div class="sec-head"><span class="sec-num">6.3</span><h3 class="sec-title">The final mental model</h3></div>
+    <p class="lede">A Transformer repeatedly alternates communication and computation while preserving a residual state.</p>
+    <div class="equation">token IDs<br>↓<br>token vectors + position information<br>↓<br>[ normalize → route context with attention → add residual<br>&nbsp; normalize → transform with MLP → add residual ] × many layers<br>↓<br>contextual token vectors<br>↓<br>task head or vocabulary logits</div>
+    <div class="check"><span class="lab">Final checkpoint</span><p class="intro">Reveal only after you can answer in your own words.</p>
+      <details><summary>What is the single job of self-attention?</summary><p class="ans">For each token, build a context-dependent mixture of information from the positions it is allowed to see.</p></details>
+      <details><summary>Why are Q, K, and V separate?</summary><p class="ans">They separate the features used to ask, the features used to match, and the information used as payload.</p></details>
+      <details><summary>Why does a Transformer block need an MLP after attention?</summary><p class="ans">Attention communicates. The MLP supplies nonlinear per-position computation over the resulting features.</p></details>
+      <details><summary>What turns a decoder Transformer into a GPT-style language model?</summary><p class="ans">Causal visibility, a next-token training objective, a vocabulary output head, and autoregressive generation — plus the data, optimization, alignment, and serving systems around the architecture.</p></details>
+    </div>
+    <div class="pull">You now have the architecture-level foundation required to study GPT as a full system rather than as a mysterious product.</div>
+    <div class="footer-map"><p class="part-tag">The next deep dive</p><h2 class="part-title" style="font-size:30px">GPT and modern LLMs, end to end</h2><p>The next lesson can start from this block and cover model sizing, tokenizer design, data pipelines, pretraining, scaling laws, distributed training, instruction tuning, preference optimization, reasoning behavior, tool use, inference engines, quantization, evaluation, safety, and a small GPT implementation that can run locally.</p><div class="road"><div class="node done">01 · Transformer core</div><div class="node">02 · GPT architecture</div><div class="node">03 · Pretraining</div><div class="node">04 · Alignment</div><div class="node">05 · Serving & evaluation</div></div></div>
+  </section>
+</div></main>
+</div>
+<script>
+const sections=[...document.querySelectorAll('[data-track]')];
+const tocLinks=[...document.querySelectorAll('.toc a')];
+function updateProgress(){
+  const doc=document.documentElement; const max=doc.scrollHeight-doc.clientHeight;
+  const pct=max>0?Math.round((doc.scrollTop/max)*100):0;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=pct+'%';
+  document.getElementById('mobileProgress').textContent=pct+'%';
+}
+function updateActive(){
+  let current=sections[0]?.id;
+  for(const s of sections){if(s.getBoundingClientRect().top<180) current=s.id;}
+  tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+}
+addEventListener('scroll',()=>{updateProgress();updateActive()},{passive:true}); updateProgress();updateActive();
+
+// Attention pattern simulator
+const words=['The','animal','did','not','cross','the','street','because','it','was','tired'];
+const patterns={
+ reference:{8:[.01,.55,.01,.02,.02,.01,.08,.03,.10,.02,.15],1:[.05,.25,.02,.02,.08,.02,.10,.03,.20,.03,.20]},
+ syntax:{8:[.02,.10,.02,.02,.03,.02,.03,.12,.28,.30,.06],10:[.01,.08,.01,.01,.02,.01,.02,.08,.28,.35,.21]},
+ local:{8:[0,0,0,.01,.02,.04,.08,.18,.33,.23,.11],10:[0,0,0,0,.01,.02,.03,.07,.18,.28,.41]}
+};
+let activeHead='reference',activeToken=8;
+const tokenRow=document.getElementById('tokenRow');
+words.forEach((w,i)=>{const b=document.createElement('button');b.className='token'+(i===activeToken?' query':'');b.textContent=w;b.onclick=()=>{activeToken=i;renderAttention()};tokenRow.appendChild(b)});
+document.querySelectorAll('.headBtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.headBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeHead=b.dataset.head;renderAttention()});
+function fallbackWeights(i,head){let arr=words.map((_,j)=>head==='local'?Math.exp(-Math.abs(i-j)/1.7):1);let s=arr.reduce((a,b)=>a+b,0);return arr.map(x=>x/s)}
+function renderAttention(){
+  [...tokenRow.children].forEach((b,i)=>b.classList.toggle('query',i===activeToken));
+  const weights=(patterns[activeHead]&&patterns[activeHead][activeToken])||fallbackWeights(activeToken,activeHead);
+  const root=document.getElementById('attnBars');root.innerHTML='';
+  weights.forEach((v,i)=>{root.insertAdjacentHTML('beforeend',`<div class="attn-label">${words[i]}</div><div class="bar-track"><div class="bar-fill" style="width:${v*100}%"></div></div><div class="bar-val">${v.toFixed(2)}</div>`)});
+  const maxI=weights.indexOf(Math.max(...weights));
+  document.getElementById('attnSummary').textContent=`“${words[activeToken]}” retrieves most from “${words[maxI]}.”`;
+  const exp={reference:'This head emphasizes entity and reference relationships.',syntax:'This head emphasizes a grammatical or predicate relationship.',local:'This head prefers nearby context and decays with distance.'};
+  document.getElementById('attnExplanation').textContent=exp[activeHead];
+} renderAttention();
+
+// Attention dry-run stepper
+const steps=[
+ {t:'1 · Input X',h:'Start with one vector per token',b:'Use three toy tokens: “red”, “bird”, “flies”. Each row is a two-dimensional representation.',e:'X = [[1,0], [0,1], [1,1]]'},
+ {t:'2 · Project Q/K/V',h:'Create three learned views',b:'Multiply X by separate matrices. In this toy example we use simple values so the arithmetic stays visible.',e:'Q = XWQ   K = XWK   V = XWV'},
+ {t:'3 · Raw scores',h:'Compare each query to every key',b:'The dot product fills a 3×3 matrix. Row i asks how strongly destination i matches each source j.',e:'S = QKᵀ = [[1,0,1], [0,1,1], [1,1,2]]'},
+ {t:'4 · Scale',h:'Control score magnitude',b:'With dk = 2, divide every score by √2. Scaling matters more as dimensions become large.',e:'Ŝ = S / √2'},
+ {t:'5 · Mask',h:'Apply visibility rules',b:'For a causal decoder, token 1 cannot see tokens 2 or 3; token 2 cannot see token 3.',e:'mask = [[0,−∞,−∞], [0,0,−∞], [0,0,0]]'},
+ {t:'6 · Softmax',h:'Turn scores into retrieval weights',b:'Apply softmax row by row. Every row becomes positive and sums to one.',e:'A ≈ [[1,0,0], [.33,.67,0], [.20,.20,.60]]'},
+ {t:'7 · Weighted values',h:'Build contextual outputs',b:'Multiply the weight matrix by V. Each destination receives a blend of the value vectors it was allowed to retrieve.',e:'Z = AV'}
+];
+let step=0;const stepList=document.getElementById('stepList');steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step-item';d.textContent=s.t;d.onclick=()=>{step=i;renderStep()};stepList.appendChild(d)});
+function renderStep(){[...stepList.children].forEach((x,i)=>x.classList.toggle('active',i===step));const s=steps[step];document.getElementById('stepStage').innerHTML=`<span class="mini">${s.t}</span><h4>${s.h}</h4><p>${s.b}</p><div class="equation">${s.e}</div>`;document.getElementById('stepCount').textContent=`${step+1} / ${steps.length}`;document.getElementById('prevStep').disabled=step===0;document.getElementById('nextStep').disabled=step===steps.length-1}
+document.getElementById('prevStep').onclick=()=>{if(step>0){step--;renderStep()}};document.getElementById('nextStep').onclick=()=>{if(step<steps.length-1){step++;renderStep()}};document.getElementById('resetStep').onclick=()=>{step=0;renderStep()};renderStep();
+
+// Mask matrix
+let causal=true;const maskWords=['The','cat','sat','down'];
+function renderMask(){let html='<table class="matrix"><tr><th>query ↓ / source →</th>'+maskWords.map(x=>`<th>${x}</th>`).join('')+'</tr>';maskWords.forEach((r,i)=>{html+=`<tr><th>${r}</th>`;maskWords.forEach((_,j)=>{const allowed=!causal||j<=i;html+=`<td class="${allowed?'visible':'masked'}">${allowed?'see':'×'}</td>`});html+='</tr>'});html+='</table>';document.getElementById('maskMatrix').innerHTML=html;document.getElementById('maskSummary').textContent=causal?'A token can see itself and its past.':'Every token can see the complete input.';document.getElementById('causalBtn').classList.toggle('active',causal);document.getElementById('bidirBtn').classList.toggle('active',!causal)}
+document.getElementById('causalBtn').onclick=()=>{causal=true;renderMask()};document.getElementById('bidirBtn').onclick=()=>{causal=false;renderMask()};renderMask();
+
+// Temperature simulator
+const candidates=['mat','floor','sofa','moon'];const logits=[3.2,2.1,1.4,-.4];
+function softmaxTemp(t){const e=logits.map(x=>Math.exp(x/t));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s)}
+function renderTemp(){const t=+document.getElementById('tempSlider').value;document.getElementById('tempValue').textContent=t.toFixed(1);const p=softmaxTemp(t);const root=document.getElementById('tempBars');root.innerHTML='';p.forEach((v,i)=>root.insertAdjacentHTML('beforeend',`<div class="attn-label">${candidates[i]}</div><div class="bar-track"><div class="bar-fill" style="width:${v*100}%"></div></div><div class="bar-val">${(v*100).toFixed(1)}%</div>`));document.getElementById('tempSummary').textContent=t<.7?'Sharp, low-diversity selection':t>1.3?'Flatter, higher-diversity selection':'Balanced sampling'}
+document.getElementById('tempSlider').addEventListener('input',renderTemp);renderTemp();
+</script>
+</body>
+</html>

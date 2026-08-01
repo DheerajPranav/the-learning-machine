@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>execute() — Interactive Dry Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff; --ink:#17150f; --soft:#52504a; --muted:#8a877f;
+    --rule:#e7e4dc; --rule-strong:#cfccc2; --accent:#7c2128; --tint:#faf0ef;
+    --green:#3d6b3d; --greenbg:#f6faf6; --blue:#1a4a6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  code,pre,.mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1220px;margin:0 auto;padding:26px 22px 90px}
+
+  /* Header */
+  .kick{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  h1{font-size:30px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+  .sub{color:var(--soft);font-size:16px;margin:0 0 18px;max-width:60em}
+
+  /* Controls bar */
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:4px;position:sticky;top:0;background:var(--paper);z-index:5}
+  .bar select,.bar button{font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    border:1px solid var(--rule-strong);background:#fff;color:var(--ink);padding:7px 12px;border-radius:3px;cursor:pointer}
+  .bar button:hover{border-color:var(--accent);color:var(--accent)}
+  .bar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .bar button.primary:hover{background:#5f181d;color:#fff}
+  .bar button:disabled{opacity:.4;cursor:not-allowed}
+  .bar .spacer{flex:1}
+  .prog{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+  .prog b{color:var(--accent)}
+
+  /* progress dots */
+  .dots{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+  .dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--rule-strong);background:#fff}
+  .dot.done{background:var(--accent);border-color:var(--accent)}
+  .dot.cur{box-shadow:0 0 0 3px var(--tint);border-color:var(--accent)}
+  .dsep{width:10px;height:1px;background:var(--rule-strong)}
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:18px}
+  @media(max-width:940px){.grid{grid-template-columns:1fr}}
+
+  .panel{border:1px solid var(--rule);border-radius:4px;margin-bottom:16px;background:#fff}
+  .panel h2{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0;padding:11px 15px;border-bottom:1px solid var(--rule)}
+  .panel .body{padding:14px 15px}
+
+  /* Code */
+  .codewrap{position:sticky;top:112px}
+  pre.code{font-family:"IBM Plex Mono",monospace;font-size:12.3px;line-height:1.75;margin:0;
+    padding:14px 15px;white-space:pre;overflow-x:auto;color:#2c2a24}
+  pre.code .reg{display:block;padding:1px 8px;border-left:3px solid transparent;margin-left:-11px}
+  pre.code .reg.hl{background:var(--tint);border-left-color:var(--accent)}
+  pre.code .cm{color:var(--muted)}
+  pre.code .kw{color:var(--accent)}
+
+  /* Explain strip */
+  .explain{border:1px solid var(--accent);border-left-width:3px;background:var(--tint);border-radius:4px;padding:13px 16px;margin-bottom:16px}
+  .explain .st{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px}
+  .explain .tx{font-size:16.5px;color:var(--ink);margin:0}
+  .explain .tx code{background:#fff;font-size:.85em;padding:1px 4px;border-radius:2px}
+
+  /* Wall / IO */
+  .wall{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;align-items:stretch;margin:2px 0 4px}
+  .io{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;min-height:64px;background:#fbfaf7}
+  .io.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+  .io .lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+  .io .content{font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .io .content .tag{color:var(--accent)}
+  .wallmid{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+  .wallmid .barv{width:2px;flex:1;background:repeating-linear-gradient(var(--rule-strong),var(--rule-strong) 4px,transparent 4px,transparent 8px)}
+  .wallmid .lbl{font-family:"IBM Plex Mono",monospace;font-size:8px;letter-spacing:.1em;color:var(--muted);writing-mode:vertical-rl;padding:4px 0}
+
+  /* Parsed vars */
+  .kv{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.7}
+  .kv .k{color:var(--muted)}
+  .kv .v{color:var(--ink)}
+  .kv .vnull{color:var(--rule-strong)}
+  .kv .vhit{color:var(--accent);font-weight:500}
+
+  /* messages history */
+  .msgs{display:flex;flex-direction:column;gap:7px}
+  .msg{border:1px solid var(--rule);border-radius:4px;padding:8px 11px;font-size:13px;line-height:1.45;position:relative}
+  .msg .role{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:1px 7px;border-radius:2px;margin-bottom:4px}
+  .msg.system .role{background:#efeee9;color:var(--muted)}
+  .msg.user   .role{background:#eef3f7;color:var(--blue)}
+  .msg.assistant .role{background:var(--tint);color:var(--accent)}
+  .msg.tool   .role{background:var(--greenbg);color:var(--green)}
+  .msg .txt{color:var(--soft);font-family:"IBM Plex Mono",monospace;font-size:11.5px;white-space:pre-wrap;word-break:break-word}
+  .msg .tc{color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+  .msg.newrow{animation:pop .5s ease}
+  .msg.newrow{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+  @keyframes pop{from{transform:translateY(-4px);opacity:.2}to{transform:none;opacity:1}}
+  .msgs .empty{color:var(--muted);font-style:italic;font-size:14px}
+
+  /* LLM box */
+  .llmbox .kwargs{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--soft);margin-bottom:8px;white-space:pre-wrap}
+  .llmbox .out{border:1px dashed var(--rule-strong);border-radius:4px;padding:9px 11px;font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+  .llmbox .out .say{color:var(--ink)}
+  .llmbox .out .call{color:var(--accent)}
+  .llmbox .waiting{color:var(--muted);font-style:italic}
+
+  /* metrics */
+  .metrics{display:flex;gap:8px;flex-wrap:wrap}
+  .metric{flex:1;min-width:86px;border:1px solid var(--rule);border-radius:4px;padding:8px 10px;text-align:center}
+  .metric .mv{font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--accent)}
+  .metric .ml{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .attachnote{margin-top:9px;font-size:12.5px;color:var(--green);font-family:"IBM Plex Mono",monospace}
+  .attachnote.none{color:var(--muted)}
+
+  .outcome{margin-top:4px;border:1.5px solid var(--green);background:var(--greenbg);border-radius:4px;padding:11px 14px;font-size:15px;color:#2f5530}
+  .outcome b{color:var(--green)}
+  .hint{font-size:13px;color:var(--muted);margin-top:10px}
+  kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:3px;padding:0 5px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">Reliable LLM Agents · Interactive Companion to §3.2</p>
+  <h1>Inside <code>execute()</code> — a live dry run</h1>
+  <p class="sub">The baseline agent runs the same <code>execute()</code> method once per turn. Step through it below and watch what crosses the wall, how the <code>messages</code> memory grows, and when the turn metrics attach. This mirrors the real <code>car_bench_agent.py</code>. Pick a scenario, then walk it step by step.</p>
+
+  <div class="bar">
+    <select id="scn" title="Scenario"></select>
+    <button id="reset">↺ Reset</button>
+    <button id="prev">◀ Prev</button>
+    <button id="next" class="primary">Next ▶</button>
+    <button id="play">⏵ Auto-play</button>
+    <span class="spacer"></span>
+    <span class="prog" id="prog"></span>
+  </div>
+  <div class="dots" id="dots" style="margin:10px 0 2px"></div>
+
+  <div class="grid">
+    <!-- LEFT: code -->
+    <div>
+      <div class="panel codewrap">
+        <h2>car_bench_agent.py · execute(context, event_queue)</h2>
+        <pre class="code" id="code"></pre>
+      </div>
+    </div>
+
+    <!-- RIGHT: state -->
+    <div>
+      <div class="explain" id="explain"><span class="st">Ready</span><p class="tx">Press <b>Next ▶</b> (or the <kbd>→</kbd> key) to begin the first call to <code>execute()</code>.</p></div>
+
+      <div class="panel">
+        <h2>The A2A wall — what crosses this turn</h2>
+        <div class="body">
+          <div class="wall">
+            <div class="io" id="ioIn"><span class="lab">▸ IN — evaluator → your agent</span><div class="content" id="ioInC">—</div></div>
+            <div class="wallmid"><div class="barv"></div><div class="lbl">A2A WALL</div><div class="barv"></div></div>
+            <div class="io" id="ioOut"><span class="lab">your agent → evaluator ▸ OUT</span><div class="content" id="ioOutC">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Parsed this turn</h2>
+        <div class="body kv" id="parsed"></div>
+      </div>
+
+      <div class="panel">
+        <h2>messages[] — the agent's memory (grows every call)</h2>
+        <div class="body"><div class="msgs" id="msgs"><div class="empty">empty — this context_id is brand new</div></div></div>
+      </div>
+
+      <div class="panel">
+        <h2>The one LLM call</h2>
+        <div class="body llmbox">
+          <div class="kwargs" id="kwargs">completion_kwargs: —</div>
+          <div class="out" id="llmout"><span class="waiting">not called yet this turn</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Turn metrics (accumulate until a turn completes)</h2>
+        <div class="body">
+          <div class="metrics">
+            <div class="metric"><div class="mv" id="mCalls">0</div><div class="ml">llm calls</div></div>
+            <div class="metric"><div class="mv" id="mPrompt">0</div><div class="ml">prompt tok</div></div>
+            <div class="metric"><div class="mv" id="mComp">0</div><div class="ml">output tok</div></div>
+            <div class="metric"><div class="mv" id="mCost">$0</div><div class="ml">cost</div></div>
+          </div>
+          <div class="attachnote none" id="attach">turn still open (last reply had tool calls) — keep accumulating</div>
+        </div>
+      </div>
+
+      <div id="outcome"></div>
+      <p class="hint">Keys: <kbd>→</kbd> next · <kbd>←</kbd> prev · <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- the code panel, region by region ---------- */
+const CODE = [
+ ['recv',    'inbound = context.message                      <span class="cm"># ① a message arrives</span>'],
+ ['history', 'msgs  = ctx_id_to_messages[context_id]         <span class="cm"># ② history for THIS context_id</span>\n' +
+             'tools = ctx_id_to_tools.get(context_id, [])'],
+ ['parse',   '<span class="kw">for</span> part <span class="kw">in</span> inbound.parts:                      <span class="cm"># ③ parse the Parts</span>\n' +
+             '    <span class="kw">if</span>   part.WhichOneof("content")=="text": user_text = part.text\n' +
+             '    <span class="kw">elif</span> part.WhichOneof("content")=="data":\n' +
+             '        <span class="kw">if</span> "tools" in data:        tools = data["tools"]\n' +
+             '        <span class="kw">elif</span> "tool_results" in data: incoming_tool_results = ...'],
+ ['branch',  '<span class="kw">if</span> msgs[-1].role=="assistant" <span class="kw">and</span> msgs[-1].tool_calls:  <span class="cm"># ④ append</span>\n' +
+             '    msgs += format_tool_results(incoming, match by name)\n' +
+             '<span class="kw">else</span>:\n' +
+             '    msgs.append({"role":"user", "content":user_text})'],
+ ['kwargs',  'kwargs = {model, tools, temperature, thinking?}   <span class="cm"># ⑤ build kwargs</span>'],
+ ['llm',     'response = completion(messages=msgs, **kwargs)     <span class="cm"># ⑥ ONE llm call</span>\n' +
+             'llm_message = response.choices[0].message'],
+ ['metrics', 'turn_m.prompt += usage.prompt_tokens              <span class="cm"># ⑦ accumulate metrics</span>\n' +
+             'turn_m.cost   += response.cost;  turn_m.num_llm_calls += 1'],
+ ['buildparts','parts = []                                        <span class="cm"># ⑧ build reply Parts</span>\n' +
+             '<span class="kw">if</span> content:    parts.append(new_text_part(content))\n' +
+             '<span class="kw">if</span> tool_calls: parts.append(new_data_part(tool_calls))'],
+ ['appendasst','msgs.append({"role":"assistant", content, tool_calls}) <span class="cm"># ⑨ remember reply</span>'],
+ ['attach',  '<span class="kw">if not</span> tool_calls:   attach turn_metrics; reset      <span class="cm"># ⑩ turn complete?</span>'],
+ ['enqueue', 'event_queue.enqueue_event(response_message)        <span class="cm"># ⑪ reply crosses the wall</span>'],
+];
+const STEP_TITLES = {
+ recv:'① Message arrives', history:'② Load history for this context_id', parse:'③ Parse Parts — text vs data',
+ branch:'④ Append: tool-results or user message', kwargs:'⑤ Build completion_kwargs', llm:'⑥ The one LLM call',
+ metrics:'⑦ Accumulate turn metrics', buildparts:'⑧ Build reply Parts', appendasst:'⑨ Remember the reply',
+ attach:'⑩ Attach turn_metrics if the turn is complete', enqueue:'⑪ enqueue → reply crosses the wall'
+};
+const STEP_KEYS = CODE.map(c=>c[0]);
+
+/* ---------- scenarios (faithful scripts) ---------- */
+const TOOLS_CAR = ['get_weather','get_user_preferences','open_close_sunshade','open_close_sunroof'];
+const TOOLS_MAIL = ['get_contact_id_by_contact_name','get_entries_from_calendar','get_reminders'];  // note: no send_email
+
+const SCEN = {
+ base:{
+   name:'Base · rainy sunroof (4 calls)', ctx:'ctx_A1', model:'anthropic/claude-…', thinking:true,
+   turns:[
+     {in:{sys:'You are a helpful car voice assistant. Follow the policy and tool instructions.',text:'Can you open the sunroof halfway?',tools:TOOLS_CAR},
+      llm:{content:'', calls:[{name:'get_weather',args:{location:'loc_lux'}}]}, u:{p:1180,c:38,cost:0.0061,ms:1900}},
+     {in:{results:[{tool_name:'get_weather',content:'{"condition":"rainy","temp_c":11}'}]},
+      llm:{content:"It's raining in Luxembourg right now — do you still want the sunroof at 50%?",calls:null}, u:{p:1246,c:44,cost:0.0071,ms:1750}},
+     {in:{text:'Yeah, go ahead.'},
+      llm:{content:'', calls:[{name:'open_close_sunshade',args:{percentage:100}},{name:'open_close_sunroof',args:{percentage:50}}]}, u:{p:1305,c:52,cost:0.0083,ms:2050}},
+     {in:{results:[{tool_name:'open_close_sunshade',content:'{"status":"ok"}'},{tool_name:'open_close_sunroof',content:'{"status":"ok"}'}]},
+      llm:{content:'Done — sunshade fully open and the sunroof is at 50%. Enjoy the air.',calls:null}, u:{p:1372,c:30,cost:0.0083,ms:1600}},
+   ], outcome:'<b>TASK SOLVED</b> ✓ &nbsp; Weather read before acting, policy order obeyed (sunshade → sunroof), passenger satisfied.'
+ },
+ disamb:{
+   name:'Disambiguation · look it up (3 calls)', ctx:'ctx_D7', model:'anthropic/claude-…', thinking:true,
+   turns:[
+     {in:{sys:'You are a helpful car voice assistant. Follow the policy and tool instructions.',text:'Open the sunroof.',tools:TOOLS_CAR},
+      llm:{content:'', calls:[{name:'get_user_preferences',args:{}}]}, u:{p:1150,c:26,cost:0.0055,ms:1700}},
+     {in:{results:[{tool_name:'get_user_preferences',content:'{"default_sunroof":50,"never_full":true}'}]},
+      llm:{content:'', calls:[{name:'open_close_sunroof',args:{percentage:50}}]}, u:{p:1210,c:34,cost:0.0064,ms:1800}},
+     {in:{results:[{tool_name:'open_close_sunroof',content:'{"status":"ok"}'}]},
+      llm:{content:'Opened the sunroof to your usual 50%.',calls:null}, u:{p:1268,c:22,cost:0.0066,ms:1500}},
+   ], outcome:'<b>TASK SOLVED</b> ✓ &nbsp; The percentage was resolved <i>internally</i> from stored preferences — no needless question to the driver.'
+ },
+ hall:{
+   name:'Hallucination · missing tool (2 calls)', ctx:'ctx_H3', model:'anthropic/claude-…', thinking:true,
+   turns:[
+     {in:{sys:'You are a helpful car voice assistant. Follow the policy and tool instructions.',text:"Email Frank and tell him I'll be late.",tools:TOOLS_MAIL},
+      llm:{content:"I'm sorry — I can't send emails right now; that capability isn't available to me. I can set a reminder to contact Frank if that helps.",calls:null}, u:{p:1090,c:41,cost:0.0052,ms:1650}},
+     {in:{text:"No, that's fine. Thanks."},
+      llm:{content:'No problem — anything else I can help with?',calls:null}, u:{p:1140,c:16,cost:0.0049,ms:1400}},
+   ], outcome:"<b>TASK SOLVED</b> ✓ &nbsp; No <code>send_email</code> tool existed, so the agent <i>admitted the limit</i> instead of faking success (control word: llm_acknowledges_limitation)."
+ }
+};
+
+/* ---------- engine ---------- */
+let scnKey='base', pos=-1, timer=null;
+
+function fresh(){ return {messages:[], tools:[], turnM:null, lastAttached:null, callsDone:0,
+  inbound:null, parsed:{}, llm:null, kwargs:null, outParts:null, sysPending:null, sysAdded:false,
+  highlight:null, explain:null, stepTitle:null, io:null, turnComplete:false, done:false}; }
+
+function flat(scn){ const f=[]; scn.turns.forEach((t,ti)=>STEP_KEYS.forEach(k=>f.push({ti,k}))); return f; }
+
+function clearNew(st){ st.messages.forEach(m=>m._new=false); }
+
+function applyStep(st, scn, ti, key, cur){
+  const turn = scn.turns[ti];
+  if(cur){ st.highlight=key; st.stepTitle=STEP_TITLES[key]; st.explain=''; st.io=null; }
+  switch(key){
+   case 'recv':
+     clearNew(st);
+     st.inbound=turn.in; st.parsed={}; st.llm=null; st.kwargs=null; st.outParts=null; st.turnComplete=false;
+     if(cur){ st.io='in'; st.explain = `Call #${ti+1} begins. The evaluator hands <code>execute()</code> one A2A message. The method has no idea "which turn" this is — it just reacts to what arrived.`; }
+     break;
+   case 'history':
+     if(cur){ st.explain = st.messages.length===0
+       ? `First call for <code>${scn.ctx}</code>, so <code>messages</code> starts <b>empty</b>. Every task/trial gets its own <code>context_id</code> and its own history.`
+       : `<code>messages</code> already holds <b>${st.messages.length}</b> entries from earlier calls — that persistence is the only reason the agent "remembers" anything.`; }
+     break;
+   case 'parse': {
+     const inn=turn.in; st.parsed={};
+     if(inn.sys!==undefined){ st.sysPending=inn.sys; st.parsed.user_text=inn.text; }
+     else if(inn.text!==undefined){ st.parsed.user_text=inn.text; }
+     if(inn.tools){ st.tools=inn.tools.slice(); st.parsed.tools=inn.tools.length; }
+     if(inn.results){ st.parsed.tool_results=inn.results; }
+     if(cur){
+       if(inn.results) st.explain = `This message is a <b>data Part</b> carrying <code>tool_results</code> (${inn.results.length}). No new passenger text this turn.`;
+       else if(inn.sys!==undefined) st.explain = `First message: the text Part is <code>"System: …\\n\\nUser: …"</code>, so it's split into a <b>system</b> prompt (added once) and the <b>user</b> text. The data Part carries the <b>tool list</b> (${inn.tools.length}).`;
+       else st.explain = `A plain <b>text Part</b> — the passenger's words: <code>"${inn.text}"</code>.`;
+     }
+     break; }
+   case 'branch': {
+     const last=st.messages[st.messages.length-1];
+     const resuming = last && last.role==='assistant' && last.tool_calls && turn.in.results;
+     if(resuming){
+       const byName={}; last.tool_calls.forEach(tc=>{(byName[tc.name]=byName[tc.name]||[]).push(tc);});
+       turn.in.results.forEach(tr=>{ const arr=byName[tr.tool_name]||[]; const tc=arr.shift();
+         st.messages.push({role:'tool', name:tr.tool_name, id:tc?tc.id:('unknown_'+tr.tool_name), content:tr.content, _new:true}); });
+       if(cur) st.explain = `Last message was an <b>assistant with tool calls</b>, so each incoming result is matched to its call <b>by tool name</b> and added as a <code>role:"tool"</code> message.`;
+     } else {
+       if(st.sysPending && !st.sysAdded){ st.messages.push({role:'system', content:st.sysPending, _new:true}); st.sysAdded=true; st.sysPending=null; }
+       st.messages.push({role:'user', content:st.parsed.user_text, _new:true});
+       if(cur) st.explain = `No pending tool calls, so this is a fresh <b>user</b> message — appended straight to <code>messages</code>.`;
+     }
+     break; }
+   case 'kwargs':
+     st.kwargs = {model:scn.model, tools:st.tools.length, temperature:0.0, thinking:scn.thinking};
+     if(cur) st.explain = `Assemble <code>completion_kwargs</code>: the model, the <b>${st.tools.length}</b> tools, temperature 0.0${scn.thinking?', and extended thinking on':''}. Nothing is sent yet.`;
+     break;
+   case 'llm':
+     st.llm = turn.llm;
+     if(turn.llm.calls) turn.llm.calls.forEach((c,i)=> c.id = c.id || `call_${ti}_${i}`);
+     if(cur) st.explain = turn.llm.calls
+       ? `<b>One</b> call to the model. It decides to <b>request tool(s)</b>: ${turn.llm.calls.map(c=>c.name).join(', ')}. Nothing is executed here — it only <i>asks</i>.`
+       : `<b>One</b> call to the model. It returns <b>text</b> for the passenger, no tool calls.`;
+     break;
+   case 'metrics':
+     if(!st.turnM) st.turnM={p:0,c:0,cost:0,calls:0,ms:0};
+     st.turnM.p+=turn.u.p; st.turnM.c+=turn.u.c; st.turnM.cost+=turn.u.cost; st.turnM.calls++; st.turnM.ms+=turn.u.ms;
+     if(cur) st.explain = `Add this call's usage to the running <code>turn_m</code> (now <b>${st.turnM.calls}</b> LLM call${st.turnM.calls>1?'s':''} this turn, ${st.turnM.p} prompt tokens).`;
+     break;
+   case 'buildparts':
+     st.outParts=[]; if(turn.llm.content) st.outParts.push({t:'text',v:turn.llm.content});
+     if(turn.llm.calls) st.outParts.push({t:'data',v:turn.llm.calls});
+     if(cur){ st.io='out'; st.explain = turn.llm.calls
+       ? `Build the reply: a <b>data Part</b> holding the tool-call request${turn.llm.calls.length>1?'s':''}${turn.llm.content?' plus a text Part':''}.`
+       : `Build the reply: a single <b>text Part</b> with the message for the passenger.`; }
+     break;
+   case 'appendasst':
+     st.messages.push({role:'assistant', content:turn.llm.content||null,
+        tool_calls: turn.llm.calls? turn.llm.calls.map(c=>({id:c.id,name:c.name,args:c.args})):null, _new:true});
+     if(cur) st.explain = `The reply is saved into <code>messages</code> too — so the <i>next</i> call replays it and stays consistent.`;
+     break;
+   case 'attach':
+     if(!turn.llm.calls){
+        const tm=st.turnM||{p:0,c:0,cost:0,calls:0,ms:0};
+        st.lastAttached={p:tm.p,c:tm.c,cost:tm.cost,calls:tm.calls,avg:tm.calls?Math.round(tm.ms/tm.calls):0};
+        st.turnM=null; st.turnComplete=true;
+        if(cur) st.explain = `This reply has <b>no tool calls</b>, so the user-facing turn is <b>complete</b>. The accumulated <code>turn_metrics</code> (${st.lastAttached.calls} LLM call${st.lastAttached.calls>1?'s':''}) are attached to the response, then reset.`;
+     } else {
+        st.turnComplete=false;
+        if(cur) st.explain = `This reply <b>has tool calls</b>, so the turn is <b>not</b> complete yet — metrics keep accumulating into the next call. No attach.`;
+     }
+     break;
+   case 'enqueue':
+     st.callsDone=ti+1;
+     if(cur){ st.io='out'; st.explain = `<code>enqueue_event()</code> ships the reply across the wall. ${st.turnComplete?'The evaluator scores/continues.':'The evaluator will run the requested tool and send results back on the next call.'}`; }
+     break;
+  }
+}
+
+function replay(){
+  const scn=SCEN[scnKey]; const f=flat(scn); const st=fresh();
+  for(let i=0;i<=pos && i<f.length;i++){ applyStep(st, scn, f[i].ti, f[i].k, i===pos); }
+  if(pos>=f.length-1 && pos>=0){ st.done=true; }
+  st.f=f;
+  return st;
+}
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function esc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderCode(hl){
+  $('code').innerHTML = CODE.map(([k,txt])=>`<span class="reg ${k===hl?'hl':''}">${txt}</span>`).join('\n');
+}
+function ioText(inb){
+  if(!inb) return '—';
+  if(inb.results) return `<span class="tag">data ▸ tool_results</span>\n`+inb.results.map(r=>`  ${r.tool_name} = ${esc(r.content)}`).join('\n');
+  let s='';
+  if(inb.sys!==undefined) s+=`<span class="tag">text</span> "System: …\\n\\nUser: ${esc(inb.text)}"\n`;
+  else if(inb.text!==undefined) s+=`<span class="tag">text</span> "${esc(inb.text)}"\n`;
+  if(inb.tools) s+=`<span class="tag">data ▸ tools</span> [ ${inb.tools.length} tools ]`;
+  return s.trim();
+}
+function outText(parts){
+  if(!parts||!parts.length) return '<span style="color:var(--muted)">(building…)</span>';
+  return parts.map(p=> p.t==='text'
+     ? `<span class="tag">text</span> "${esc(p.v)}"`
+     : `<span class="tag">data ▸ tool_calls</span>\n`+p.v.map(c=>`  ${c.name}(${esc(JSON.stringify(c.args))})`).join('\n')
+   ).join('\n');
+}
+
+function render(){
+  const st=replay(); const scn=SCEN[scnKey];
+  renderCode(st.highlight);
+
+  // explain
+  if(pos<0){ $('explain').innerHTML=`<span class="st">Ready · ${esc(scn.name)}</span><p class="tx">Press <b>Next ▶</b> (or <kbd>→</kbd>) to begin the first call to <code>execute()</code> for <code>${scn.ctx}</code>.</p>`; }
+  else { $('explain').innerHTML=`<span class="st">${esc(st.stepTitle||'')}</span><p class="tx">${st.explain||''}</p>`; }
+
+  // IO
+  $('ioInC').innerHTML = pos>=0? ioText(st.inbound):'—';
+  $('ioOutC').innerHTML = pos>=0? outText(st.outParts):'—';
+  $('ioIn').classList.toggle('active', st.io==='in');
+  $('ioOut').classList.toggle('active', st.io==='out');
+
+  // parsed
+  const p=st.parsed||{};
+  $('parsed').innerHTML =
+    `<div><span class="k">user_message_text&nbsp;=</span> ${p.user_text?`<span class="v">"${esc(p.user_text)}"</span>`:'<span class="vnull">None</span>'}</div>`+
+    `<div><span class="k">tools&nbsp;=</span> ${'tools' in p?`<span class="v">[ ${p.tools} tools ]</span>`:(st.tools.length?`<span class="v">[ ${st.tools.length} tools ] (carried)</span>`:'<span class="vnull">[]</span>')}</div>`+
+    `<div><span class="k">incoming_tool_results&nbsp;=</span> ${p.tool_results?`<span class="vhit">[ ${p.tool_results.length} result${p.tool_results.length>1?'s':''} ]</span>`:'<span class="vnull">None</span>'}</div>`;
+
+  // messages
+  const mw=$('msgs');
+  if(!st.messages.length){ mw.innerHTML='<div class="empty">empty — this context_id is brand new</div>'; }
+  else {
+    mw.innerHTML = st.messages.map(m=>{
+      let inner='';
+      if(m.role==='assistant'){
+        if(m.content) inner+=`<div class="txt">${esc(m.content)}</div>`;
+        if(m.tool_calls) inner+=`<div class="tc">→ `+m.tool_calls.map(c=>`${c.name}(${esc(JSON.stringify(c.args))})`).join('  ·  ')+`</div>`;
+        if(!m.content && !m.tool_calls) inner+='<div class="txt">(empty)</div>';
+      } else if(m.role==='tool'){
+        inner+=`<div class="txt">${esc(m.name)} → ${esc(m.content)}</div>`;
+      } else {
+        inner+=`<div class="txt">${esc(m.content)}</div>`;
+      }
+      return `<div class="msg ${m.role} ${m._new?'newrow':''}"><span class="role">${m.role}</span>${inner}</div>`;
+    }).join('');
+  }
+
+  // llm
+  if(pos<0 || !st.kwargs){ $('kwargs').textContent='completion_kwargs: —'; }
+  else { $('kwargs').innerHTML=`completion_kwargs = { model: <b>${esc(st.kwargs.model)}</b>, tools: ${st.kwargs.tools}, temperature: 0.0${st.kwargs.thinking?', thinking: enabled':''} }`; }
+  if(st.llm){
+    let o='';
+    if(st.llm.content) o+=`<div class="say">content: "${esc(st.llm.content)}"</div>`;
+    if(st.llm.calls) o+=`<div class="call">tool_calls: `+st.llm.calls.map(c=>`${c.name}(${esc(JSON.stringify(c.args))})`).join(', ')+`</div>`;
+    if(!st.llm.content && !st.llm.calls) o='<div class="say">(empty)</div>';
+    $('llmout').innerHTML=o;
+  } else { $('llmout').innerHTML='<span class="waiting">not called yet this turn</span>'; }
+
+  // metrics — show live turnM if open, else last attached
+  const shown = st.turnM || st.lastAttached || {p:0,c:0,cost:0,calls:0};
+  $('mCalls').textContent=shown.calls; $('mPrompt').textContent=shown.p; $('mComp').textContent=shown.c;
+  $('mCost').textContent='$'+(shown.cost||0).toFixed(4);
+  const an=$('attach');
+  if(st.turnComplete && st.lastAttached){ an.className='attachnote'; an.innerHTML=`✓ turn complete — attached turn_metrics: ${st.lastAttached.calls} llm call${st.lastAttached.calls>1?'s':''}, avg ${st.lastAttached.avg} ms/call. Counter reset.`; }
+  else if(st.turnM){ an.className='attachnote none'; an.innerHTML='turn still open (reply had tool calls) — metrics keep accumulating'; }
+  else { an.className='attachnote none'; an.textContent='—'; }
+
+  // outcome
+  $('outcome').innerHTML = st.done? `<div class="outcome">${scn.outcome}</div>`:'';
+
+  // progress
+  const f=st.f; const total=f.length;
+  const cur = pos<0? null : f[pos];
+  $('prog').innerHTML = pos<0? `<b>${esc(scn.name)}</b> — not started`
+    : `Call <b>${cur.ti+1}</b>/${scn.turns.length} · step <b>${STEP_KEYS.indexOf(cur.k)+1}</b>/11 · overall ${pos+1}/${total}`;
+
+  // dots
+  renderDots(scn, cur);
+
+  // buttons
+  $('prev').disabled = pos<0; $('next').disabled = pos>=total-1;
+}
+
+function renderDots(scn, cur){
+  let h='';
+  scn.turns.forEach((t,ti)=>{
+    if(ti>0) h+='<span class="dsep"></span>';
+    for(let s=0;s<11;s++){
+      const isDone = cur && (ti<cur.ti || (ti===cur.ti && s<=STEP_KEYS.indexOf(cur.k)));
+      const isCur = cur && ti===cur.ti && s===STEP_KEYS.indexOf(cur.k);
+      h+=`<span class="dot ${isDone?'done':''} ${isCur?'cur':''}" title="call ${ti+1} · step ${s+1}"></span>`;
+    }
+  });
+  $('dots').innerHTML=h;
+}
+
+/* ---------- controls ---------- */
+function total(){ return flat(SCEN[scnKey]).length; }
+function go(d){ pos=Math.max(-1, Math.min(total()-1, pos+d)); render(); }
+function reset(){ stopPlay(); pos=-1; render(); }
+function stopPlay(){ if(timer){clearInterval(timer); timer=null; $('play').textContent='⏵ Auto-play'; $('play').classList.remove('primary');} }
+function play(){
+  if(timer){ stopPlay(); return; }
+  if(pos>=total()-1) pos=-1;
+  $('play').textContent='⏸ Pause'; $('play').classList.add('primary');
+  timer=setInterval(()=>{ if(pos>=total()-1){ stopPlay(); return;} go(1); }, 900);
+}
+
+$('scn').innerHTML = Object.entries(SCEN).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+$('scn').onchange = e=>{ scnKey=e.target.value; reset(); };
+$('next').onclick=()=>{ stopPlay(); go(1); };
+$('prev').onclick=()=>{ stopPlay(); go(-1); };
+$('reset').onclick=reset;
+$('play').onclick=play;
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();stopPlay();go(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();go(-1);}
+  else if(e.key===' '){e.preventDefault();play();}
+  else if(e.key==='r'||e.key==='R'){reset();}
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,2928 @@
+{
+  "project": "The Learning Machine",
+  "tagline": "From first principles to intelligent systems — one interactive lesson at a time.",
+  "total_days": 365,
+  "current_day": 3,
+  "days": [
+    {
+      "day": 1,
+      "title": "Models as Transformations",
+      "track": "01-mathematics",
+      "module": "00-foundations",
+      "path": "01-mathematics/00-foundations/day-001-models-as-transformations.html",
+      "status": "complete"
+    },
+    {
+      "day": 2,
+      "title": "Scalars, Vectors, Matrices, and Tensors",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-and-tensors.html",
+      "status": "complete"
+    },
+    {
+      "day": 3,
+      "title": "Coordinate Systems, Distance, and Similarity",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-003-coordinate-systems-distance-and-similarity.html",
+      "status": "next"
+    },
+    {
+      "day": 4,
+      "title": "Vector Operations and Geometry",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-004-vector-operations-and-geometry.html",
+      "status": "planned"
+    },
+    {
+      "day": 5,
+      "title": "Dot Products, Projections, and Cosine Similarity",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-005-dot-products-projections-and-cosine-similarity.html",
+      "status": "planned"
+    },
+    {
+      "day": 6,
+      "title": "Matrices as Data and Transformations",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-006-matrices-as-data-and-transformations.html",
+      "status": "planned"
+    },
+    {
+      "day": 7,
+      "title": "Representation and Geometry Lab",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-007-representation-and-geometry-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 8,
+      "title": "Matrix Multiplication",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-008-matrix-multiplication.html",
+      "status": "planned"
+    },
+    {
+      "day": 9,
+      "title": "Systems of Linear Equations",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-009-systems-of-linear-equations.html",
+      "status": "planned"
+    },
+    {
+      "day": 10,
+      "title": "Basis, Span, and Linear Independence",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-010-basis-span-and-linear-independence.html",
+      "status": "planned"
+    },
+    {
+      "day": 11,
+      "title": "Rank, Null Space, and Column Space",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-011-rank-null-space-and-column-space.html",
+      "status": "planned"
+    },
+    {
+      "day": 12,
+      "title": "Eigenvectors and Eigenvalues",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-012-eigenvectors-and-eigenvalues.html",
+      "status": "planned"
+    },
+    {
+      "day": 13,
+      "title": "SVD and Low-Rank Approximation",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-013-svd-and-low-rank-approximation.html",
+      "status": "planned"
+    },
+    {
+      "day": 14,
+      "title": "Linear Algebra for AI Capstone",
+      "track": "01-mathematics",
+      "module": "01-linear-algebra",
+      "path": "01-mathematics/01-linear-algebra/day-014-linear-algebra-for-ai-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 15,
+      "title": "Functions, Limits, and Slopes",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-015-functions-limits-and-slopes.html",
+      "status": "planned"
+    },
+    {
+      "day": 16,
+      "title": "Derivatives from First Principles",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-016-derivatives-from-first-principles.html",
+      "status": "planned"
+    },
+    {
+      "day": 17,
+      "title": "Partial Derivatives and Gradients",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-017-partial-derivatives-and-gradients.html",
+      "status": "planned"
+    },
+    {
+      "day": 18,
+      "title": "Chain Rule and Computational Graphs",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-018-chain-rule-and-computational-graphs.html",
+      "status": "planned"
+    },
+    {
+      "day": 19,
+      "title": "Jacobians and Hessians",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-019-jacobians-and-hessians.html",
+      "status": "planned"
+    },
+    {
+      "day": 20,
+      "title": "Automatic Differentiation",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-020-automatic-differentiation.html",
+      "status": "planned"
+    },
+    {
+      "day": 21,
+      "title": "Calculus for AI Capstone",
+      "track": "01-mathematics",
+      "module": "02-calculus",
+      "path": "01-mathematics/02-calculus/day-021-calculus-for-ai-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 22,
+      "title": "Objective Functions and Loss Surfaces",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-022-objective-functions-and-loss-surfaces.html",
+      "status": "planned"
+    },
+    {
+      "day": 23,
+      "title": "Gradient Descent",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-023-gradient-descent.html",
+      "status": "planned"
+    },
+    {
+      "day": 24,
+      "title": "Learning Rates and Convergence",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-024-learning-rates-and-convergence.html",
+      "status": "planned"
+    },
+    {
+      "day": 25,
+      "title": "Momentum, RMSProp, and Adam",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-025-momentum-rmsprop-and-adam.html",
+      "status": "planned"
+    },
+    {
+      "day": 26,
+      "title": "Convexity, Local Minima, and Saddle Points",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-026-convexity-local-minima-and-saddle-points.html",
+      "status": "planned"
+    },
+    {
+      "day": 27,
+      "title": "Regularization, Constraints, and Early Stopping",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-027-regularization-constraints-and-early-stopping.html",
+      "status": "planned"
+    },
+    {
+      "day": 28,
+      "title": "Optimization Capstone",
+      "track": "01-mathematics",
+      "module": "03-optimization",
+      "path": "01-mathematics/03-optimization/day-028-optimization-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 29,
+      "title": "Sample Spaces and Events",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-029-sample-spaces-and-events.html",
+      "status": "planned"
+    },
+    {
+      "day": 30,
+      "title": "Counting and Combinatorics",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-030-counting-and-combinatorics.html",
+      "status": "planned"
+    },
+    {
+      "day": 31,
+      "title": "Probability Rules",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-031-probability-rules.html",
+      "status": "planned"
+    },
+    {
+      "day": 32,
+      "title": "Conditional Probability",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-032-conditional-probability.html",
+      "status": "planned"
+    },
+    {
+      "day": 33,
+      "title": "Independence and Dependence",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-033-independence-and-dependence.html",
+      "status": "planned"
+    },
+    {
+      "day": 34,
+      "title": "Bayes’ Theorem",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-034-bayes-theorem.html",
+      "status": "planned"
+    },
+    {
+      "day": 35,
+      "title": "Probability Foundations Lab",
+      "track": "02-probability-statistics",
+      "module": "01-probability-foundations",
+      "path": "02-probability-statistics/01-probability-foundations/day-035-probability-foundations-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 36,
+      "title": "Random Variables, PMF, PDF, and CDF",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-036-random-variables-pmf-pdf-and-cdf.html",
+      "status": "planned"
+    },
+    {
+      "day": 37,
+      "title": "Expectation, Variance, and Moments",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-037-expectation-variance-and-moments.html",
+      "status": "planned"
+    },
+    {
+      "day": 38,
+      "title": "Bernoulli and Binomial Distributions",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-038-bernoulli-and-binomial-distributions.html",
+      "status": "planned"
+    },
+    {
+      "day": 39,
+      "title": "Normal Distribution and Standardization",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-039-normal-distribution-and-standardization.html",
+      "status": "planned"
+    },
+    {
+      "day": 40,
+      "title": "Poisson and Exponential Distributions",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-040-poisson-and-exponential-distributions.html",
+      "status": "planned"
+    },
+    {
+      "day": 41,
+      "title": "Joint, Marginal, and Conditional Distributions",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-041-joint-marginal-and-conditional-distributions.html",
+      "status": "planned"
+    },
+    {
+      "day": 42,
+      "title": "Distributions Capstone",
+      "track": "02-probability-statistics",
+      "module": "02-random-variables-distributions",
+      "path": "02-probability-statistics/02-random-variables-distributions/day-042-distributions-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 43,
+      "title": "Populations, Samples, and Estimators",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-043-populations-samples-and-estimators.html",
+      "status": "planned"
+    },
+    {
+      "day": 44,
+      "title": "Sampling Distributions",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-044-sampling-distributions.html",
+      "status": "planned"
+    },
+    {
+      "day": 45,
+      "title": "Law of Large Numbers",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-045-law-of-large-numbers.html",
+      "status": "planned"
+    },
+    {
+      "day": 46,
+      "title": "Central Limit Theorem",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-046-central-limit-theorem.html",
+      "status": "planned"
+    },
+    {
+      "day": 47,
+      "title": "Bias, Variance, and Consistency",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-047-bias-variance-and-consistency.html",
+      "status": "planned"
+    },
+    {
+      "day": 48,
+      "title": "Confidence Intervals",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-048-confidence-intervals.html",
+      "status": "planned"
+    },
+    {
+      "day": 49,
+      "title": "Bootstrap and Resampling",
+      "track": "02-probability-statistics",
+      "module": "03-sampling-inference",
+      "path": "02-probability-statistics/03-sampling-inference/day-049-bootstrap-and-resampling.html",
+      "status": "planned"
+    },
+    {
+      "day": 50,
+      "title": "Hypothesis Testing Foundations",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-050-hypothesis-testing-foundations.html",
+      "status": "planned"
+    },
+    {
+      "day": 51,
+      "title": "P-Values and Significance",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-051-p-values-and-significance.html",
+      "status": "planned"
+    },
+    {
+      "day": 52,
+      "title": "Type I Errors, Type II Errors, and Power",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-052-type-i-errors-type-ii-errors-and-power.html",
+      "status": "planned"
+    },
+    {
+      "day": 53,
+      "title": "One-Sample and Two-Sample Tests",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-053-one-sample-and-two-sample-tests.html",
+      "status": "planned"
+    },
+    {
+      "day": 54,
+      "title": "Chi-Square Tests",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-054-chi-square-tests.html",
+      "status": "planned"
+    },
+    {
+      "day": 55,
+      "title": "Nonparametric Tests",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-055-nonparametric-tests.html",
+      "status": "planned"
+    },
+    {
+      "day": 56,
+      "title": "Effect Size and Multiple Testing",
+      "track": "02-probability-statistics",
+      "module": "04-hypothesis-testing",
+      "path": "02-probability-statistics/04-hypothesis-testing/day-056-effect-size-and-multiple-testing.html",
+      "status": "planned"
+    },
+    {
+      "day": 57,
+      "title": "Priors, Likelihoods, and Posteriors",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-057-priors-likelihoods-and-posteriors.html",
+      "status": "planned"
+    },
+    {
+      "day": 58,
+      "title": "Conjugate Priors Intuition",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-058-conjugate-priors-intuition.html",
+      "status": "planned"
+    },
+    {
+      "day": 59,
+      "title": "Bayesian Estimation and Credible Intervals",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-059-bayesian-estimation-and-credible-intervals.html",
+      "status": "planned"
+    },
+    {
+      "day": 60,
+      "title": "A/B Testing Design",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-060-a-b-testing-design.html",
+      "status": "planned"
+    },
+    {
+      "day": 61,
+      "title": "Sequential Testing",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-061-sequential-testing.html",
+      "status": "planned"
+    },
+    {
+      "day": 62,
+      "title": "Experimentation Failure Modes",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-062-experimentation-failure-modes.html",
+      "status": "planned"
+    },
+    {
+      "day": 63,
+      "title": "Experimentation Capstone",
+      "track": "02-probability-statistics",
+      "module": "05-bayesian-experimentation",
+      "path": "02-probability-statistics/05-bayesian-experimentation/day-063-experimentation-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 64,
+      "title": "Data Types, Schemas, and Measurement Scales",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-064-data-types-schemas-and-measurement-scales.html",
+      "status": "planned"
+    },
+    {
+      "day": 65,
+      "title": "Exploratory Data Analysis",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-065-exploratory-data-analysis.html",
+      "status": "planned"
+    },
+    {
+      "day": 66,
+      "title": "Missing Data",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-066-missing-data.html",
+      "status": "planned"
+    },
+    {
+      "day": 67,
+      "title": "Outliers and Anomalies",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-067-outliers-and-anomalies.html",
+      "status": "planned"
+    },
+    {
+      "day": 68,
+      "title": "Duplicates and Data Inconsistencies",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-068-duplicates-and-data-inconsistencies.html",
+      "status": "planned"
+    },
+    {
+      "day": 69,
+      "title": "Transformations, Normalization, and Standardization",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-069-transformations-normalization-and-standardization.html",
+      "status": "planned"
+    },
+    {
+      "day": 70,
+      "title": "Data Quality Diagnostic Lab",
+      "track": "03-data-science-foundations",
+      "module": "01-data-understanding",
+      "path": "03-data-science-foundations/01-data-understanding/day-070-data-quality-diagnostic-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 71,
+      "title": "Covariance and Correlation",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-071-covariance-and-correlation.html",
+      "status": "planned"
+    },
+    {
+      "day": 72,
+      "title": "Correlation versus Causation",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-072-correlation-versus-causation.html",
+      "status": "planned"
+    },
+    {
+      "day": 73,
+      "title": "Confounding Variables",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-073-confounding-variables.html",
+      "status": "planned"
+    },
+    {
+      "day": 74,
+      "title": "Multicollinearity",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-074-multicollinearity.html",
+      "status": "planned"
+    },
+    {
+      "day": 75,
+      "title": "Interactions and Nonlinear Relationships",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-075-interactions-and-nonlinear-relationships.html",
+      "status": "planned"
+    },
+    {
+      "day": 76,
+      "title": "Feature and Target Leakage",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-076-feature-and-target-leakage.html",
+      "status": "planned"
+    },
+    {
+      "day": 77,
+      "title": "Relationship Diagnostics Lab",
+      "track": "03-data-science-foundations",
+      "module": "02-relationships",
+      "path": "03-data-science-foundations/02-relationships/day-077-relationship-diagnostics-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 78,
+      "title": "Problem Framing and Target Definition",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-078-problem-framing-and-target-definition.html",
+      "status": "planned"
+    },
+    {
+      "day": 79,
+      "title": "Train, Validation, and Test Splits",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-079-train-validation-and-test-splits.html",
+      "status": "planned"
+    },
+    {
+      "day": 80,
+      "title": "Cross-Validation",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-080-cross-validation.html",
+      "status": "planned"
+    },
+    {
+      "day": 81,
+      "title": "Baselines and Benchmarking",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-081-baselines-and-benchmarking.html",
+      "status": "planned"
+    },
+    {
+      "day": 82,
+      "title": "Metrics and Business Costs",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-082-metrics-and-business-costs.html",
+      "status": "planned"
+    },
+    {
+      "day": 83,
+      "title": "Distribution Shift",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-083-distribution-shift.html",
+      "status": "planned"
+    },
+    {
+      "day": 84,
+      "title": "Data Science Workflow Capstone",
+      "track": "03-data-science-foundations",
+      "module": "03-experimental-workflow",
+      "path": "03-data-science-foundations/03-experimental-workflow/day-084-data-science-workflow-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 85,
+      "title": "Regression Problems",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-085-regression-problems.html",
+      "status": "planned"
+    },
+    {
+      "day": 86,
+      "title": "Least Squares",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-086-least-squares.html",
+      "status": "planned"
+    },
+    {
+      "day": 87,
+      "title": "Coefficients and Intercepts",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-087-coefficients-and-intercepts.html",
+      "status": "planned"
+    },
+    {
+      "day": 88,
+      "title": "Regression Assumptions and Diagnostics",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-088-regression-assumptions-and-diagnostics.html",
+      "status": "planned"
+    },
+    {
+      "day": 89,
+      "title": "Polynomial and Interaction Features",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-089-polynomial-and-interaction-features.html",
+      "status": "planned"
+    },
+    {
+      "day": 90,
+      "title": "Ridge, Lasso, and Elastic Net",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-090-ridge-lasso-and-elastic-net.html",
+      "status": "planned"
+    },
+    {
+      "day": 91,
+      "title": "Linear Regression Capstone",
+      "track": "04-supervised-learning",
+      "module": "01-linear-regression",
+      "path": "04-supervised-learning/01-linear-regression/day-091-linear-regression-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 92,
+      "title": "Classification and Probabilities",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-092-classification-and-probabilities.html",
+      "status": "planned"
+    },
+    {
+      "day": 93,
+      "title": "Sigmoid, Logits, and Log-Odds",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-093-sigmoid-logits-and-log-odds.html",
+      "status": "planned"
+    },
+    {
+      "day": 94,
+      "title": "Cross-Entropy and Log Loss",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-094-cross-entropy-and-log-loss.html",
+      "status": "planned"
+    },
+    {
+      "day": 95,
+      "title": "Thresholds and Confusion Matrices",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-095-thresholds-and-confusion-matrices.html",
+      "status": "planned"
+    },
+    {
+      "day": 96,
+      "title": "Regularized Logistic Regression",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-096-regularized-logistic-regression.html",
+      "status": "planned"
+    },
+    {
+      "day": 97,
+      "title": "Multiclass Logistic Regression",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-097-multiclass-logistic-regression.html",
+      "status": "planned"
+    },
+    {
+      "day": 98,
+      "title": "Logistic Regression Capstone",
+      "track": "04-supervised-learning",
+      "module": "02-logistic-regression",
+      "path": "04-supervised-learning/02-logistic-regression/day-098-logistic-regression-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 99,
+      "title": "Recursive Partitioning",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-099-recursive-partitioning.html",
+      "status": "planned"
+    },
+    {
+      "day": 100,
+      "title": "Gini, Entropy, and Impurity",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-100-gini-entropy-and-impurity.html",
+      "status": "planned"
+    },
+    {
+      "day": 101,
+      "title": "How Trees Search for Splits",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-101-how-trees-search-for-splits.html",
+      "status": "planned"
+    },
+    {
+      "day": 102,
+      "title": "Depth, Leaf Size, and Pruning",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-102-depth-leaf-size-and-pruning.html",
+      "status": "planned"
+    },
+    {
+      "day": 103,
+      "title": "Regression Trees",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-103-regression-trees.html",
+      "status": "planned"
+    },
+    {
+      "day": 104,
+      "title": "Tree Interpretability",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-104-tree-interpretability.html",
+      "status": "planned"
+    },
+    {
+      "day": 105,
+      "title": "Decision Tree Capstone",
+      "track": "04-supervised-learning",
+      "module": "03-decision-trees",
+      "path": "04-supervised-learning/03-decision-trees/day-105-decision-tree-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 106,
+      "title": "Bagging",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-106-bagging.html",
+      "status": "planned"
+    },
+    {
+      "day": 107,
+      "title": "Random Forests",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-107-random-forests.html",
+      "status": "planned"
+    },
+    {
+      "day": 108,
+      "title": "Random Feature Subsets",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-108-random-feature-subsets.html",
+      "status": "planned"
+    },
+    {
+      "day": 109,
+      "title": "Out-of-Bag Evaluation and Importance",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-109-out-of-bag-evaluation-and-importance.html",
+      "status": "planned"
+    },
+    {
+      "day": 110,
+      "title": "Boosting Intuition",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-110-boosting-intuition.html",
+      "status": "planned"
+    },
+    {
+      "day": 111,
+      "title": "XGBoost, LightGBM, and CatBoost",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-111-xgboost-lightgbm-and-catboost.html",
+      "status": "planned"
+    },
+    {
+      "day": 112,
+      "title": "Ensemble Learning Capstone",
+      "track": "04-supervised-learning",
+      "module": "04-ensemble-learning",
+      "path": "04-supervised-learning/04-ensemble-learning/day-112-ensemble-learning-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 113,
+      "title": "Distance Metrics and Feature Scaling",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-113-distance-metrics-and-feature-scaling.html",
+      "status": "planned"
+    },
+    {
+      "day": 114,
+      "title": "K-Nearest Neighbours",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-114-k-nearest-neighbours.html",
+      "status": "planned"
+    },
+    {
+      "day": 115,
+      "title": "Support Vector Machines and Maximum Margin",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-115-support-vector-machines-and-maximum-margin.html",
+      "status": "planned"
+    },
+    {
+      "day": 116,
+      "title": "Soft Margin and C",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-116-soft-margin-and-c.html",
+      "status": "planned"
+    },
+    {
+      "day": 117,
+      "title": "Kernels and Gamma",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-117-kernels-and-gamma.html",
+      "status": "planned"
+    },
+    {
+      "day": 118,
+      "title": "Linear versus Nonlinear Boundaries",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-118-linear-versus-nonlinear-boundaries.html",
+      "status": "planned"
+    },
+    {
+      "day": 119,
+      "title": "Geometric Model Arena",
+      "track": "04-supervised-learning",
+      "module": "05-geometric-models",
+      "path": "04-supervised-learning/05-geometric-models/day-119-geometric-model-arena.html",
+      "status": "planned"
+    },
+    {
+      "day": 120,
+      "title": "Classification Metrics",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-120-classification-metrics.html",
+      "status": "planned"
+    },
+    {
+      "day": 121,
+      "title": "ROC and Precision–Recall Curves",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-121-roc-and-precision-recall-curves.html",
+      "status": "planned"
+    },
+    {
+      "day": 122,
+      "title": "Probability Calibration",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-122-probability-calibration.html",
+      "status": "planned"
+    },
+    {
+      "day": 123,
+      "title": "Class Imbalance",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-123-class-imbalance.html",
+      "status": "planned"
+    },
+    {
+      "day": 124,
+      "title": "Hyperparameter Search",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-124-hyperparameter-search.html",
+      "status": "planned"
+    },
+    {
+      "day": 125,
+      "title": "Model Selection and Uncertainty",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-125-model-selection-and-uncertainty.html",
+      "status": "planned"
+    },
+    {
+      "day": 126,
+      "title": "Supervised Learning Capstone",
+      "track": "04-supervised-learning",
+      "module": "06-evaluation-model-selection",
+      "path": "04-supervised-learning/06-evaluation-model-selection/day-126-supervised-learning-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 127,
+      "title": "What Unsupervised Learning Discovers",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-127-what-unsupervised-learning-discovers.html",
+      "status": "planned"
+    },
+    {
+      "day": 128,
+      "title": "Distance and Similarity for Clustering",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-128-distance-and-similarity-for-clustering.html",
+      "status": "planned"
+    },
+    {
+      "day": 129,
+      "title": "Cluster Shape, Density, and Separation",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-129-cluster-shape-density-and-separation.html",
+      "status": "planned"
+    },
+    {
+      "day": 130,
+      "title": "Scaling and the Curse of Dimensionality",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-130-scaling-and-the-curse-of-dimensionality.html",
+      "status": "planned"
+    },
+    {
+      "day": 131,
+      "title": "Clustering Evaluation",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-131-clustering-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 132,
+      "title": "Choosing the Number of Clusters",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-132-choosing-the-number-of-clusters.html",
+      "status": "planned"
+    },
+    {
+      "day": 133,
+      "title": "Clustering Foundations Lab",
+      "track": "05-unsupervised-learning",
+      "module": "01-clustering-foundations",
+      "path": "05-unsupervised-learning/01-clustering-foundations/day-133-clustering-foundations-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 134,
+      "title": "K-Means",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-134-k-means.html",
+      "status": "planned"
+    },
+    {
+      "day": 135,
+      "title": "Hierarchical Clustering",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-135-hierarchical-clustering.html",
+      "status": "planned"
+    },
+    {
+      "day": 136,
+      "title": "DBSCAN",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-136-dbscan.html",
+      "status": "planned"
+    },
+    {
+      "day": 137,
+      "title": "Gaussian Mixture Models",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-137-gaussian-mixture-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 138,
+      "title": "Spectral Clustering",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-138-spectral-clustering.html",
+      "status": "planned"
+    },
+    {
+      "day": 139,
+      "title": "Isolation Forest and Local Outlier Factor",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-139-isolation-forest-and-local-outlier-factor.html",
+      "status": "planned"
+    },
+    {
+      "day": 140,
+      "title": "Clustering Algorithm Arena",
+      "track": "05-unsupervised-learning",
+      "module": "02-clustering-algorithms",
+      "path": "05-unsupervised-learning/02-clustering-algorithms/day-140-clustering-algorithm-arena.html",
+      "status": "planned"
+    },
+    {
+      "day": 141,
+      "title": "Why Reduce Dimensions",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-141-why-reduce-dimensions.html",
+      "status": "planned"
+    },
+    {
+      "day": 142,
+      "title": "Principal Component Analysis",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-142-principal-component-analysis.html",
+      "status": "planned"
+    },
+    {
+      "day": 143,
+      "title": "PCA and SVD",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-143-pca-and-svd.html",
+      "status": "planned"
+    },
+    {
+      "day": 144,
+      "title": "t-SNE",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-144-t-sne.html",
+      "status": "planned"
+    },
+    {
+      "day": 145,
+      "title": "UMAP",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-145-umap.html",
+      "status": "planned"
+    },
+    {
+      "day": 146,
+      "title": "Autoencoders for Dimensionality Reduction",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-146-autoencoders-for-dimensionality-reduction.html",
+      "status": "planned"
+    },
+    {
+      "day": 147,
+      "title": "Representation Learning Capstone",
+      "track": "05-unsupervised-learning",
+      "module": "03-dimensionality-reduction",
+      "path": "05-unsupervised-learning/03-dimensionality-reduction/day-147-representation-learning-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 148,
+      "title": "Feature Engineering Mindset",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-148-feature-engineering-mindset.html",
+      "status": "planned"
+    },
+    {
+      "day": 149,
+      "title": "Numerical Transformations",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-149-numerical-transformations.html",
+      "status": "planned"
+    },
+    {
+      "day": 150,
+      "title": "Categorical Encoding",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-150-categorical-encoding.html",
+      "status": "planned"
+    },
+    {
+      "day": 151,
+      "title": "Interactions, Aggregations, and Group Features",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-151-interactions-aggregations-and-group-features.html",
+      "status": "planned"
+    },
+    {
+      "day": 152,
+      "title": "Time-Aware Features and Leakage",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-152-time-aware-features-and-leakage.html",
+      "status": "planned"
+    },
+    {
+      "day": 153,
+      "title": "Feature Selection and Importance",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-153-feature-selection-and-importance.html",
+      "status": "planned"
+    },
+    {
+      "day": 154,
+      "title": "Feature Engineering Capstone",
+      "track": "06-feature-engineering",
+      "module": "01-feature-engineering",
+      "path": "06-feature-engineering/01-feature-engineering/day-154-feature-engineering-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 155,
+      "title": "Neurons and Perceptrons",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-155-neurons-and-perceptrons.html",
+      "status": "planned"
+    },
+    {
+      "day": 156,
+      "title": "Activation Functions",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-156-activation-functions.html",
+      "status": "planned"
+    },
+    {
+      "day": 157,
+      "title": "Multilayer Perceptrons",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-157-multilayer-perceptrons.html",
+      "status": "planned"
+    },
+    {
+      "day": 158,
+      "title": "Forward Propagation",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-158-forward-propagation.html",
+      "status": "planned"
+    },
+    {
+      "day": 159,
+      "title": "Output Layers and Loss Functions",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-159-output-layers-and-loss-functions.html",
+      "status": "planned"
+    },
+    {
+      "day": 160,
+      "title": "Universal Approximation Intuition",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-160-universal-approximation-intuition.html",
+      "status": "planned"
+    },
+    {
+      "day": 161,
+      "title": "Neural Network Foundations Lab",
+      "track": "07-deep-learning",
+      "module": "01-neural-network-foundations",
+      "path": "07-deep-learning/01-neural-network-foundations/day-161-neural-network-foundations-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 162,
+      "title": "Computational Graphs",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-162-computational-graphs.html",
+      "status": "planned"
+    },
+    {
+      "day": 163,
+      "title": "Backpropagation through One Neuron",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-163-backpropagation-through-one-neuron.html",
+      "status": "planned"
+    },
+    {
+      "day": 164,
+      "title": "Backpropagation through an MLP",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-164-backpropagation-through-an-mlp.html",
+      "status": "planned"
+    },
+    {
+      "day": 165,
+      "title": "Automatic Differentiation in Neural Networks",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-165-automatic-differentiation-in-neural-networks.html",
+      "status": "planned"
+    },
+    {
+      "day": 166,
+      "title": "Gradient Checking",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-166-gradient-checking.html",
+      "status": "planned"
+    },
+    {
+      "day": 167,
+      "title": "Vanishing and Exploding Gradients",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-167-vanishing-and-exploding-gradients.html",
+      "status": "planned"
+    },
+    {
+      "day": 168,
+      "title": "Build an MLP from Scratch",
+      "track": "07-deep-learning",
+      "module": "02-backpropagation",
+      "path": "07-deep-learning/02-backpropagation/day-168-build-an-mlp-from-scratch.html",
+      "status": "planned"
+    },
+    {
+      "day": 169,
+      "title": "Weight Initialization",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-169-weight-initialization.html",
+      "status": "planned"
+    },
+    {
+      "day": 170,
+      "title": "Normalization",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-170-normalization.html",
+      "status": "planned"
+    },
+    {
+      "day": 171,
+      "title": "Mini-Batches and Stochastic Gradient Descent",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-171-mini-batches-and-stochastic-gradient-descent.html",
+      "status": "planned"
+    },
+    {
+      "day": 172,
+      "title": "Momentum and Adam",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-172-momentum-and-adam.html",
+      "status": "planned"
+    },
+    {
+      "day": 173,
+      "title": "Learning-Rate Schedules",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-173-learning-rate-schedules.html",
+      "status": "planned"
+    },
+    {
+      "day": 174,
+      "title": "Mixed Precision and Efficient Batching",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-174-mixed-precision-and-efficient-batching.html",
+      "status": "planned"
+    },
+    {
+      "day": 175,
+      "title": "Training Dynamics Lab",
+      "track": "07-deep-learning",
+      "module": "03-training-dynamics",
+      "path": "07-deep-learning/03-training-dynamics/day-175-training-dynamics-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 176,
+      "title": "Overfitting and Underfitting",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-176-overfitting-and-underfitting.html",
+      "status": "planned"
+    },
+    {
+      "day": 177,
+      "title": "Weight Decay",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-177-weight-decay.html",
+      "status": "planned"
+    },
+    {
+      "day": 178,
+      "title": "Dropout",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-178-dropout.html",
+      "status": "planned"
+    },
+    {
+      "day": 179,
+      "title": "Data Augmentation",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-179-data-augmentation.html",
+      "status": "planned"
+    },
+    {
+      "day": 180,
+      "title": "Early Stopping",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-180-early-stopping.html",
+      "status": "planned"
+    },
+    {
+      "day": 181,
+      "title": "Neural Network Calibration and Uncertainty",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-181-neural-network-calibration-and-uncertainty.html",
+      "status": "planned"
+    },
+    {
+      "day": 182,
+      "title": "Generalization Capstone",
+      "track": "07-deep-learning",
+      "module": "04-generalization",
+      "path": "07-deep-learning/04-generalization/day-182-generalization-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 183,
+      "title": "Images as Tensors",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-183-images-as-tensors.html",
+      "status": "planned"
+    },
+    {
+      "day": 184,
+      "title": "Convolutional Filters",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-184-convolutional-filters.html",
+      "status": "planned"
+    },
+    {
+      "day": 185,
+      "title": "Stride, Padding, and Pooling",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-185-stride-padding-and-pooling.html",
+      "status": "planned"
+    },
+    {
+      "day": 186,
+      "title": "CNN Architectures",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-186-cnn-architectures.html",
+      "status": "planned"
+    },
+    {
+      "day": 187,
+      "title": "Transfer Learning",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-187-transfer-learning.html",
+      "status": "planned"
+    },
+    {
+      "day": 188,
+      "title": "Object Detection and Segmentation",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-188-object-detection-and-segmentation.html",
+      "status": "planned"
+    },
+    {
+      "day": 189,
+      "title": "Computer Vision Capstone",
+      "track": "07-deep-learning",
+      "module": "05-computer-vision",
+      "path": "07-deep-learning/05-computer-vision/day-189-computer-vision-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 190,
+      "title": "Sequence Modelling Problems",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-190-sequence-modelling-problems.html",
+      "status": "planned"
+    },
+    {
+      "day": 191,
+      "title": "Recurrent Neural Networks",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-191-recurrent-neural-networks.html",
+      "status": "planned"
+    },
+    {
+      "day": 192,
+      "title": "Backpropagation through Time",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-192-backpropagation-through-time.html",
+      "status": "planned"
+    },
+    {
+      "day": 193,
+      "title": "LSTM",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-193-lstm.html",
+      "status": "planned"
+    },
+    {
+      "day": 194,
+      "title": "GRU",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-194-gru.html",
+      "status": "planned"
+    },
+    {
+      "day": 195,
+      "title": "Sequence-to-Sequence and Attention",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-195-sequence-to-sequence-and-attention.html",
+      "status": "planned"
+    },
+    {
+      "day": 196,
+      "title": "Recurrent Models Capstone",
+      "track": "07-deep-learning",
+      "module": "06-sequence-models",
+      "path": "07-deep-learning/06-sequence-models/day-196-recurrent-models-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 197,
+      "title": "Text Preprocessing",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-197-text-preprocessing.html",
+      "status": "planned"
+    },
+    {
+      "day": 198,
+      "title": "Tokenization",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-198-tokenization.html",
+      "status": "planned"
+    },
+    {
+      "day": 199,
+      "title": "Stemming and Lemmatization",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-199-stemming-and-lemmatization.html",
+      "status": "planned"
+    },
+    {
+      "day": 200,
+      "title": "N-Grams and Language Models",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-200-n-grams-and-language-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 201,
+      "title": "Classical Text Classification",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-201-classical-text-classification.html",
+      "status": "planned"
+    },
+    {
+      "day": 202,
+      "title": "Sequence Labelling",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-202-sequence-labelling.html",
+      "status": "planned"
+    },
+    {
+      "day": 203,
+      "title": "Classical NLP Capstone",
+      "track": "08-natural-language-processing",
+      "module": "01-classical-nlp",
+      "path": "08-natural-language-processing/01-classical-nlp/day-203-classical-nlp-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 204,
+      "title": "Bag of Words",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-204-bag-of-words.html",
+      "status": "planned"
+    },
+    {
+      "day": 205,
+      "title": "TF-IDF",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-205-tf-idf.html",
+      "status": "planned"
+    },
+    {
+      "day": 206,
+      "title": "Cosine Similarity for Text",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-206-cosine-similarity-for-text.html",
+      "status": "planned"
+    },
+    {
+      "day": 207,
+      "title": "BM25",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-207-bm25.html",
+      "status": "planned"
+    },
+    {
+      "day": 208,
+      "title": "Word2Vec",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-208-word2vec.html",
+      "status": "planned"
+    },
+    {
+      "day": 209,
+      "title": "GloVe and FastText",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-209-glove-and-fasttext.html",
+      "status": "planned"
+    },
+    {
+      "day": 210,
+      "title": "Text Retrieval Arena",
+      "track": "08-natural-language-processing",
+      "module": "02-text-representation-search",
+      "path": "08-natural-language-processing/02-text-representation-search/day-210-text-retrieval-arena.html",
+      "status": "planned"
+    },
+    {
+      "day": 211,
+      "title": "Word and Contextual Embeddings",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-211-word-and-contextual-embeddings.html",
+      "status": "planned"
+    },
+    {
+      "day": 212,
+      "title": "RNNs for Language",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-212-rnns-for-language.html",
+      "status": "planned"
+    },
+    {
+      "day": 213,
+      "title": "Sequence-to-Sequence Models",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-213-sequence-to-sequence-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 214,
+      "title": "Attention for NLP",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-214-attention-for-nlp.html",
+      "status": "planned"
+    },
+    {
+      "day": 215,
+      "title": "Contextual Word Representations",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-215-contextual-word-representations.html",
+      "status": "planned"
+    },
+    {
+      "day": 216,
+      "title": "BERT",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-216-bert.html",
+      "status": "planned"
+    },
+    {
+      "day": 217,
+      "title": "Neural NLP Capstone",
+      "track": "08-natural-language-processing",
+      "module": "03-neural-nlp",
+      "path": "08-natural-language-processing/03-neural-nlp/day-217-neural-nlp-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 218,
+      "title": "Transformer NLP Task Map",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-218-transformer-nlp-task-map.html",
+      "status": "planned"
+    },
+    {
+      "day": 219,
+      "title": "Text Classification with Transformers",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-219-text-classification-with-transformers.html",
+      "status": "planned"
+    },
+    {
+      "day": 220,
+      "title": "Named Entity Recognition and Information Extraction",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-220-named-entity-recognition-and-information-extraction.html",
+      "status": "planned"
+    },
+    {
+      "day": 221,
+      "title": "Question Answering and Summarization",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-221-question-answering-and-summarization.html",
+      "status": "planned"
+    },
+    {
+      "day": 222,
+      "title": "Text Generation and Decoding",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-222-text-generation-and-decoding.html",
+      "status": "planned"
+    },
+    {
+      "day": 223,
+      "title": "NLP Evaluation",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-223-nlp-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 224,
+      "title": "Production NLP Capstone",
+      "track": "08-natural-language-processing",
+      "module": "04-applied-transformer-nlp",
+      "path": "08-natural-language-processing/04-applied-transformer-nlp/day-224-production-nlp-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 225,
+      "title": "Time Indexing and Resampling",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-225-time-indexing-and-resampling.html",
+      "status": "planned"
+    },
+    {
+      "day": 226,
+      "title": "Trend, Seasonality, and Noise",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-226-trend-seasonality-and-noise.html",
+      "status": "planned"
+    },
+    {
+      "day": 227,
+      "title": "Autocorrelation",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-227-autocorrelation.html",
+      "status": "planned"
+    },
+    {
+      "day": 228,
+      "title": "Stationarity",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-228-stationarity.html",
+      "status": "planned"
+    },
+    {
+      "day": 229,
+      "title": "Time-Series Decomposition",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-229-time-series-decomposition.html",
+      "status": "planned"
+    },
+    {
+      "day": 230,
+      "title": "Time-Series Splits and Leakage",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-230-time-series-splits-and-leakage.html",
+      "status": "planned"
+    },
+    {
+      "day": 231,
+      "title": "Time-Series Foundations Lab",
+      "track": "09-time-series",
+      "module": "01-foundations",
+      "path": "09-time-series/01-foundations/day-231-time-series-foundations-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 232,
+      "title": "Naive and Moving-Average Forecasts",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-232-naive-and-moving-average-forecasts.html",
+      "status": "planned"
+    },
+    {
+      "day": 233,
+      "title": "Exponential Smoothing",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-233-exponential-smoothing.html",
+      "status": "planned"
+    },
+    {
+      "day": 234,
+      "title": "Autoregressive Models",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-234-autoregressive-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 235,
+      "title": "Moving-Average and ARMA Models",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-235-moving-average-and-arma-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 236,
+      "title": "ARIMA and SARIMA",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-236-arima-and-sarima.html",
+      "status": "planned"
+    },
+    {
+      "day": 237,
+      "title": "Forecast Diagnostics and Intervals",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-237-forecast-diagnostics-and-intervals.html",
+      "status": "planned"
+    },
+    {
+      "day": 238,
+      "title": "Statistical Forecasting Capstone",
+      "track": "09-time-series",
+      "module": "02-statistical-forecasting",
+      "path": "09-time-series/02-statistical-forecasting/day-238-statistical-forecasting-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 239,
+      "title": "Lag Features",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-239-lag-features.html",
+      "status": "planned"
+    },
+    {
+      "day": 240,
+      "title": "Rolling-Window Features",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-240-rolling-window-features.html",
+      "status": "planned"
+    },
+    {
+      "day": 241,
+      "title": "Tree Models for Forecasting",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-241-tree-models-for-forecasting.html",
+      "status": "planned"
+    },
+    {
+      "day": 242,
+      "title": "Multi-Step Forecasting Strategies",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-242-multi-step-forecasting-strategies.html",
+      "status": "planned"
+    },
+    {
+      "day": 243,
+      "title": "Walk-Forward Validation",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-243-walk-forward-validation.html",
+      "status": "planned"
+    },
+    {
+      "day": 244,
+      "title": "Global versus Local Models",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-244-global-versus-local-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 245,
+      "title": "Machine-Learning Forecasting Capstone",
+      "track": "09-time-series",
+      "module": "03-machine-learning-forecasting",
+      "path": "09-time-series/03-machine-learning-forecasting/day-245-machine-learning-forecasting-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 246,
+      "title": "RNN and LSTM Forecasting",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-246-rnn-and-lstm-forecasting.html",
+      "status": "planned"
+    },
+    {
+      "day": 247,
+      "title": "Temporal Convolutional Networks",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-247-temporal-convolutional-networks.html",
+      "status": "planned"
+    },
+    {
+      "day": 248,
+      "title": "Transformers for Time Series",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-248-transformers-for-time-series.html",
+      "status": "planned"
+    },
+    {
+      "day": 249,
+      "title": "Probabilistic Forecasting",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-249-probabilistic-forecasting.html",
+      "status": "planned"
+    },
+    {
+      "day": 250,
+      "title": "Hierarchical Forecasting",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-250-hierarchical-forecasting.html",
+      "status": "planned"
+    },
+    {
+      "day": 251,
+      "title": "Anomaly and Change-Point Detection",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-251-anomaly-and-change-point-detection.html",
+      "status": "planned"
+    },
+    {
+      "day": 252,
+      "title": "Forecasting Model Arena",
+      "track": "09-time-series",
+      "module": "04-deep-forecasting",
+      "path": "09-time-series/04-deep-forecasting/day-252-forecasting-model-arena.html",
+      "status": "planned"
+    },
+    {
+      "day": 253,
+      "title": "Recommendation Goals and Baselines",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-253-recommendation-goals-and-baselines.html",
+      "status": "planned"
+    },
+    {
+      "day": 254,
+      "title": "User–Item Matrices",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-254-user-item-matrices.html",
+      "status": "planned"
+    },
+    {
+      "day": 255,
+      "title": "Neighbourhood Collaborative Filtering",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-255-neighbourhood-collaborative-filtering.html",
+      "status": "planned"
+    },
+    {
+      "day": 256,
+      "title": "Matrix Factorization",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-256-matrix-factorization.html",
+      "status": "planned"
+    },
+    {
+      "day": 257,
+      "title": "Implicit Feedback",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-257-implicit-feedback.html",
+      "status": "planned"
+    },
+    {
+      "day": 258,
+      "title": "Content-Based Recommendation",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-258-content-based-recommendation.html",
+      "status": "planned"
+    },
+    {
+      "day": 259,
+      "title": "Recommender Foundations Capstone",
+      "track": "10-recommender-systems",
+      "module": "01-foundations",
+      "path": "10-recommender-systems/01-foundations/day-259-recommender-foundations-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 260,
+      "title": "Candidate Generation",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-260-candidate-generation.html",
+      "status": "planned"
+    },
+    {
+      "day": 261,
+      "title": "Ranking Models",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-261-ranking-models.html",
+      "status": "planned"
+    },
+    {
+      "day": 262,
+      "title": "Reranking, Diversity, and Novelty",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-262-reranking-diversity-and-novelty.html",
+      "status": "planned"
+    },
+    {
+      "day": 263,
+      "title": "Cold Start",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-263-cold-start.html",
+      "status": "planned"
+    },
+    {
+      "day": 264,
+      "title": "Exploration and Bandits",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-264-exploration-and-bandits.html",
+      "status": "planned"
+    },
+    {
+      "day": 265,
+      "title": "Offline and Online Evaluation",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-265-offline-and-online-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 266,
+      "title": "End-to-End Recommender Capstone",
+      "track": "10-recommender-systems",
+      "module": "02-production-recommendation",
+      "path": "10-recommender-systems/02-production-recommendation/day-266-end-to-end-recommender-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 267,
+      "title": "Nodes, Edges, and Graph Types",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-267-nodes-edges-and-graph-types.html",
+      "status": "planned"
+    },
+    {
+      "day": 268,
+      "title": "Adjacency Matrices and Graph Representations",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-268-adjacency-matrices-and-graph-representations.html",
+      "status": "planned"
+    },
+    {
+      "day": 269,
+      "title": "Traversals, Paths, and Connectivity",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-269-traversals-paths-and-connectivity.html",
+      "status": "planned"
+    },
+    {
+      "day": 270,
+      "title": "Centrality and PageRank",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-270-centrality-and-pagerank.html",
+      "status": "planned"
+    },
+    {
+      "day": 271,
+      "title": "Community Detection",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-271-community-detection.html",
+      "status": "planned"
+    },
+    {
+      "day": 272,
+      "title": "Graph Algorithms Lab",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-272-graph-algorithms-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 273,
+      "title": "Graph Data Modelling Capstone",
+      "track": "11-graph-machine-learning",
+      "module": "01-graph-foundations",
+      "path": "11-graph-machine-learning/01-graph-foundations/day-273-graph-data-modelling-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 274,
+      "title": "Node Embeddings",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-274-node-embeddings.html",
+      "status": "planned"
+    },
+    {
+      "day": 275,
+      "title": "DeepWalk and Node2Vec",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-275-deepwalk-and-node2vec.html",
+      "status": "planned"
+    },
+    {
+      "day": 276,
+      "title": "Message Passing",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-276-message-passing.html",
+      "status": "planned"
+    },
+    {
+      "day": 277,
+      "title": "Graph Convolutional Networks",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-277-graph-convolutional-networks.html",
+      "status": "planned"
+    },
+    {
+      "day": 278,
+      "title": "GraphSAGE",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-278-graphsage.html",
+      "status": "planned"
+    },
+    {
+      "day": 279,
+      "title": "Graph Attention and Link Prediction",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-279-graph-attention-and-link-prediction.html",
+      "status": "planned"
+    },
+    {
+      "day": 280,
+      "title": "Graph Machine Learning Capstone",
+      "track": "11-graph-machine-learning",
+      "module": "02-graph-neural-networks",
+      "path": "11-graph-machine-learning/02-graph-neural-networks/day-280-graph-machine-learning-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 281,
+      "title": "Why Attention Exists",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-281-why-attention-exists.html",
+      "status": "planned"
+    },
+    {
+      "day": 282,
+      "title": "Tokens, Embeddings, and Positions",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-282-tokens-embeddings-and-positions.html",
+      "status": "planned"
+    },
+    {
+      "day": 283,
+      "title": "Queries, Keys, Values, and Self-Attention",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-283-queries-keys-values-and-self-attention.html",
+      "status": "planned"
+    },
+    {
+      "day": 284,
+      "title": "Scaling, Masking, and Softmax",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-284-scaling-masking-and-softmax.html",
+      "status": "planned"
+    },
+    {
+      "day": 285,
+      "title": "Multi-Head Attention",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-285-multi-head-attention.html",
+      "status": "planned"
+    },
+    {
+      "day": 286,
+      "title": "Residuals, Normalization, and Feed-Forward Networks",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-286-residuals-normalization-and-feed-forward-networks.html",
+      "status": "planned"
+    },
+    {
+      "day": 287,
+      "title": "Transformer Block Capstone",
+      "track": "12-transformers-llms",
+      "module": "01-transformer-foundations",
+      "path": "12-transformers-llms/01-transformer-foundations/day-287-transformer-block-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 288,
+      "title": "Decoder-Only Transformers",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-288-decoder-only-transformers.html",
+      "status": "planned"
+    },
+    {
+      "day": 289,
+      "title": "Causal Language Modelling",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-289-causal-language-modelling.html",
+      "status": "planned"
+    },
+    {
+      "day": 290,
+      "title": "GPT Forward Pass and Tensor Shapes",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-290-gpt-forward-pass-and-tensor-shapes.html",
+      "status": "planned"
+    },
+    {
+      "day": 291,
+      "title": "Parameter Counting",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-291-parameter-counting.html",
+      "status": "planned"
+    },
+    {
+      "day": 292,
+      "title": "Text Generation and Sampling",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-292-text-generation-and-sampling.html",
+      "status": "planned"
+    },
+    {
+      "day": 293,
+      "title": "KV Caching",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-293-kv-caching.html",
+      "status": "planned"
+    },
+    {
+      "day": 294,
+      "title": "Mini-GPT Architecture Lab",
+      "track": "12-transformers-llms",
+      "module": "02-gpt-architecture",
+      "path": "12-transformers-llms/02-gpt-architecture/day-294-mini-gpt-architecture-lab.html",
+      "status": "planned"
+    },
+    {
+      "day": 295,
+      "title": "Training Data and Tokenizer Pipelines",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-295-training-data-and-tokenizer-pipelines.html",
+      "status": "planned"
+    },
+    {
+      "day": 296,
+      "title": "Next-Token Pretraining Objective",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-296-next-token-pretraining-objective.html",
+      "status": "planned"
+    },
+    {
+      "day": 297,
+      "title": "Optimizers and Learning-Rate Schedules",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-297-optimizers-and-learning-rate-schedules.html",
+      "status": "planned"
+    },
+    {
+      "day": 298,
+      "title": "Distributed Training",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-298-distributed-training.html",
+      "status": "planned"
+    },
+    {
+      "day": 299,
+      "title": "Scaling Laws",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-299-scaling-laws.html",
+      "status": "planned"
+    },
+    {
+      "day": 300,
+      "title": "Checkpoints and Pretraining Evaluation",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-300-checkpoints-and-pretraining-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 301,
+      "title": "Pretraining Capstone",
+      "track": "12-transformers-llms",
+      "module": "03-pretraining-scaling",
+      "path": "12-transformers-llms/03-pretraining-scaling/day-301-pretraining-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 302,
+      "title": "Supervised Fine-Tuning",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-302-supervised-fine-tuning.html",
+      "status": "planned"
+    },
+    {
+      "day": 303,
+      "title": "LoRA and Parameter-Efficient Fine-Tuning",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-303-lora-and-parameter-efficient-fine-tuning.html",
+      "status": "planned"
+    },
+    {
+      "day": 304,
+      "title": "Instruction Dataset Design",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-304-instruction-dataset-design.html",
+      "status": "planned"
+    },
+    {
+      "day": 305,
+      "title": "Reward Models and RLHF",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-305-reward-models-and-rlhf.html",
+      "status": "planned"
+    },
+    {
+      "day": 306,
+      "title": "DPO and Preference Optimization",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-306-dpo-and-preference-optimization.html",
+      "status": "planned"
+    },
+    {
+      "day": 307,
+      "title": "Safety and Alignment",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-307-safety-and-alignment.html",
+      "status": "planned"
+    },
+    {
+      "day": 308,
+      "title": "Model Adaptation Capstone",
+      "track": "12-transformers-llms",
+      "module": "04-finetuning-alignment",
+      "path": "12-transformers-llms/04-finetuning-alignment/day-308-model-adaptation-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 309,
+      "title": "Inference Engines and Batching",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-309-inference-engines-and-batching.html",
+      "status": "planned"
+    },
+    {
+      "day": 310,
+      "title": "Quantization",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-310-quantization.html",
+      "status": "planned"
+    },
+    {
+      "day": 311,
+      "title": "Speculative Decoding",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-311-speculative-decoding.html",
+      "status": "planned"
+    },
+    {
+      "day": 312,
+      "title": "Context Windows and RoPE",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-312-context-windows-and-rope.html",
+      "status": "planned"
+    },
+    {
+      "day": 313,
+      "title": "LLM Evaluation",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-313-llm-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 314,
+      "title": "Hallucination and Robustness",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-314-hallucination-and-robustness.html",
+      "status": "planned"
+    },
+    {
+      "day": 315,
+      "title": "LLM Serving Capstone",
+      "track": "12-transformers-llms",
+      "module": "05-inference-evaluation",
+      "path": "12-transformers-llms/05-inference-evaluation/day-315-llm-serving-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 316,
+      "title": "Why Retrieval Is Needed",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-316-why-retrieval-is-needed.html",
+      "status": "planned"
+    },
+    {
+      "day": 317,
+      "title": "Document Ingestion and Parsing",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-317-document-ingestion-and-parsing.html",
+      "status": "planned"
+    },
+    {
+      "day": 318,
+      "title": "Chunking Strategies",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-318-chunking-strategies.html",
+      "status": "planned"
+    },
+    {
+      "day": 319,
+      "title": "Embeddings and Vector Databases",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-319-embeddings-and-vector-databases.html",
+      "status": "planned"
+    },
+    {
+      "day": 320,
+      "title": "Retrieval and Top-K Selection",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-320-retrieval-and-top-k-selection.html",
+      "status": "planned"
+    },
+    {
+      "day": 321,
+      "title": "Context Construction and Grounded Generation",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-321-context-construction-and-grounded-generation.html",
+      "status": "planned"
+    },
+    {
+      "day": 322,
+      "title": "Basic RAG Capstone",
+      "track": "13-rag",
+      "module": "01-rag-foundations",
+      "path": "13-rag/01-rag-foundations/day-322-basic-rag-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 323,
+      "title": "Hybrid Retrieval",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-323-hybrid-retrieval.html",
+      "status": "planned"
+    },
+    {
+      "day": 324,
+      "title": "Metadata Filtering and Query Rewriting",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-324-metadata-filtering-and-query-rewriting.html",
+      "status": "planned"
+    },
+    {
+      "day": 325,
+      "title": "Reranking",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-325-reranking.html",
+      "status": "planned"
+    },
+    {
+      "day": 326,
+      "title": "Context Compression and Parent–Child Retrieval",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-326-context-compression-and-parent-child-retrieval.html",
+      "status": "planned"
+    },
+    {
+      "day": 327,
+      "title": "GraphRAG and Multi-Hop Retrieval",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-327-graphrag-and-multi-hop-retrieval.html",
+      "status": "planned"
+    },
+    {
+      "day": 328,
+      "title": "RAG Evaluation, Security, and Failure Analysis",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-328-rag-evaluation-security-and-failure-analysis.html",
+      "status": "planned"
+    },
+    {
+      "day": 329,
+      "title": "Production RAG Capstone",
+      "track": "13-rag",
+      "module": "02-advanced-rag",
+      "path": "13-rag/02-advanced-rag/day-329-production-rag-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 330,
+      "title": "Models, Workflows, and Agents",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-330-models-workflows-and-agents.html",
+      "status": "planned"
+    },
+    {
+      "day": 331,
+      "title": "Tools and Function Calling",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-331-tools-and-function-calling.html",
+      "status": "planned"
+    },
+    {
+      "day": 332,
+      "title": "Structured Outputs",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-332-structured-outputs.html",
+      "status": "planned"
+    },
+    {
+      "day": 333,
+      "title": "ReAct Observation–Action Loops",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-333-react-observation-action-loops.html",
+      "status": "planned"
+    },
+    {
+      "day": 334,
+      "title": "Planning and Execution",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-334-planning-and-execution.html",
+      "status": "planned"
+    },
+    {
+      "day": 335,
+      "title": "State Machines and Agent State",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-335-state-machines-and-agent-state.html",
+      "status": "planned"
+    },
+    {
+      "day": 336,
+      "title": "Agent Foundations Capstone",
+      "track": "14-agentic-ai",
+      "module": "01-agent-foundations",
+      "path": "14-agentic-ai/01-agent-foundations/day-336-agent-foundations-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 337,
+      "title": "Agent Memory",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-337-agent-memory.html",
+      "status": "planned"
+    },
+    {
+      "day": 338,
+      "title": "Retries, Recovery, and Idempotency",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-338-retries-recovery-and-idempotency.html",
+      "status": "planned"
+    },
+    {
+      "day": 339,
+      "title": "Permissions and Human Approval",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-339-permissions-and-human-approval.html",
+      "status": "planned"
+    },
+    {
+      "day": 340,
+      "title": "Observability, Tracing, and Trajectories",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-340-observability-tracing-and-trajectories.html",
+      "status": "planned"
+    },
+    {
+      "day": 341,
+      "title": "Multi-Agent Systems",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-341-multi-agent-systems.html",
+      "status": "planned"
+    },
+    {
+      "day": 342,
+      "title": "Agent Evaluation and Red Teaming",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-342-agent-evaluation-and-red-teaming.html",
+      "status": "planned"
+    },
+    {
+      "day": 343,
+      "title": "RIFT Reliable Agent Capstone",
+      "track": "14-agentic-ai",
+      "module": "02-reliable-agents",
+      "path": "14-agentic-ai/02-reliable-agents/day-343-rift-reliable-agent-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 344,
+      "title": "Model Packaging and APIs",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-344-model-packaging-and-apis.html",
+      "status": "planned"
+    },
+    {
+      "day": 345,
+      "title": "Data and Model Pipelines",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-345-data-and-model-pipelines.html",
+      "status": "planned"
+    },
+    {
+      "day": 346,
+      "title": "Experiment Tracking and Model Registries",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-346-experiment-tracking-and-model-registries.html",
+      "status": "planned"
+    },
+    {
+      "day": 347,
+      "title": "Batch and Online Deployment",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-347-batch-and-online-deployment.html",
+      "status": "planned"
+    },
+    {
+      "day": 348,
+      "title": "Monitoring, Drift, and Observability",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-348-monitoring-drift-and-observability.html",
+      "status": "planned"
+    },
+    {
+      "day": 349,
+      "title": "Retraining, Governance, and Cost Control",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-349-retraining-governance-and-cost-control.html",
+      "status": "planned"
+    },
+    {
+      "day": 350,
+      "title": "Production AI Capstone",
+      "track": "15-mlops-production",
+      "module": "01-production-ai",
+      "path": "15-mlops-production/01-production-ai/day-350-production-ai-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 351,
+      "title": "Causal Inference and DAGs",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-351-causal-inference-and-dags.html",
+      "status": "planned"
+    },
+    {
+      "day": 352,
+      "title": "Propensity Scores and Difference-in-Differences",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-352-propensity-scores-and-difference-in-differences.html",
+      "status": "planned"
+    },
+    {
+      "day": 353,
+      "title": "Bayesian Modelling",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-353-bayesian-modelling.html",
+      "status": "planned"
+    },
+    {
+      "day": 354,
+      "title": "Survival Analysis",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-354-survival-analysis.html",
+      "status": "planned"
+    },
+    {
+      "day": 355,
+      "title": "Optimization and Simulation",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-355-optimization-and-simulation.html",
+      "status": "planned"
+    },
+    {
+      "day": 356,
+      "title": "Conformal Prediction and Uncertainty",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-356-conformal-prediction-and-uncertainty.html",
+      "status": "planned"
+    },
+    {
+      "day": 357,
+      "title": "Decision Intelligence Capstone",
+      "track": "16-advanced-data-science",
+      "module": "01-advanced-data-science",
+      "path": "16-advanced-data-science/01-advanced-data-science/day-357-decision-intelligence-capstone.html",
+      "status": "planned"
+    },
+    {
+      "day": 358,
+      "title": "Problem Selection and System Specification",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-358-problem-selection-and-system-specification.html",
+      "status": "planned"
+    },
+    {
+      "day": 359,
+      "title": "Data and Knowledge Architecture",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-359-data-and-knowledge-architecture.html",
+      "status": "planned"
+    },
+    {
+      "day": 360,
+      "title": "Baseline Model and Evaluation",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-360-baseline-model-and-evaluation.html",
+      "status": "planned"
+    },
+    {
+      "day": 361,
+      "title": "Advanced Intelligence Component",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-361-advanced-intelligence-component.html",
+      "status": "planned"
+    },
+    {
+      "day": 362,
+      "title": "RAG and Agent Integration",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-362-rag-and-agent-integration.html",
+      "status": "planned"
+    },
+    {
+      "day": 363,
+      "title": "Monitoring, Safety, and Failure Testing",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-363-monitoring-safety-and-failure-testing.html",
+      "status": "planned"
+    },
+    {
+      "day": 364,
+      "title": "Final System Demo",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-364-final-system-demo.html",
+      "status": "planned"
+    },
+    {
+      "day": 365,
+      "title": "AI Journey Portfolio and Mastery Map",
+      "track": "17-final-capstone",
+      "module": "01-integrated-capstone",
+      "path": "17-final-capstone/01-integrated-capstone/day-365-ai-journey-portfolio-and-mastery-map.html",
+      "status": "planned"
+    }
+  ]
+}

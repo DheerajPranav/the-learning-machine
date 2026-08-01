@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classification Algorithms From First Principles — Interactive Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff;--ink:#17150f;--soft:#52504a;--muted:#8a877f;
+  --rule:#e7e4dc;--rule-strong:#cfccc2;--accent:#7c2128;
+  --tint:#fbf7f6;--tint2:#faf9f6;--green:#3d6b3d;--green-bg:#f4faf4;
+  --blue:#24506d;--blue-bg:#f3f8fb;--gold:#916c23;--gold-bg:#fbf8ef;
+  --red-soft:#f5dddd;--blue-soft:#dbeaf3;--maxread:780px;--toc:292px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+code,pre,.mono{font-family:"IBM Plex Mono",monospace}
+.shell{display:grid;grid-template-columns:var(--toc) minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:42px 27px 60px 35px;border-right:1px solid var(--rule);background:rgba(255,255,255,.98);z-index:20}
+main{padding:48px 66px 180px;min-width:0}.col{max-width:var(--maxread);margin:0 auto}
+.brandmark{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.progress-box{border:1px solid var(--rule);padding:12px 13px;margin:0 0 21px;background:var(--tint2);border-radius:4px}.progress-label{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.progress-track{height:5px;background:var(--rule);border-radius:999px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+.toc ol{list-style:none;margin:0;padding:0}.toc .part{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:19px 0 7px}.toc a{display:block;text-decoration:none;color:var(--soft);font-size:13.8px;line-height:1.36;padding:4px 0 4px 14px;border-left:2px solid transparent;margin-left:-2px;transition:.16s}.toc a:hover{color:var(--ink)}.toc a.active{color:var(--ink);border-left-color:var(--accent)}.toc a .n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin-right:7px}
+.masthead{margin:8px 0 0}.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin:0 0 21px}h1.title{font-size:53px;line-height:1.04;font-weight:600;letter-spacing:-.018em;margin:0 0 18px}.standfirst{font-size:22px;line-height:1.5;color:var(--soft);font-style:italic;margin:0 0 28px;max-width:39em}.byline{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;display:flex;flex-wrap:wrap;gap:6px 24px}.abstract{margin:36px 0 10px;padding-left:22px;border-left:2px solid var(--rule-strong);color:var(--soft);font-size:18px}.abstract .lead{font-variant:small-caps;letter-spacing:.05em;color:var(--ink)}
+.part-open{margin:92px 0 6px;padding-top:30px;border-top:1px solid var(--rule-strong)}.part-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}h2.part-title{font-size:35px;line-height:1.12;font-weight:600;letter-spacing:-.01em;margin:0 0 14px}.part-intro{color:var(--soft);font-size:19px;margin:0}
+section.sec{margin:54px 0 0;scroll-margin-top:28px}.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}.sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:500;flex:none}.sec-title{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.008em;margin:0}h4{font-size:19px;font-weight:600;margin:30px 0 7px}.lede{font-size:20px;color:var(--soft);margin:0 0 13px}p{margin:0 0 16px}strong{font-weight:600}a{color:inherit}ul,ol.list{margin:0 0 18px;padding-left:1.25em}li{margin:0 0 7px}
+.pull{font-size:23px;line-height:1.42;font-weight:500;letter-spacing:-.006em;margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent)}
+.note,.plain,.carry,.ask,.warmup{margin:24px 0;padding:16px 20px;border:1px solid var(--rule);background:var(--tint2)}.note .lab,.plain .lab,.carry .lab,.ask .lab,.warmup .lab,.sim .lab,.check .lab,.framework .lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}.warmup{background:var(--tint);border-left:3px solid var(--accent)}.warmup .q,.ask .q{font-size:19px;font-style:italic;margin:0}.ask{border-left:2px solid var(--rule-strong);background:#fff}.ask .gen{font-size:15.5px;color:var(--soft);margin:8px 0 0}.carry{background:var(--blue-bg);border-color:#dbe8ef}.carry .lab{color:var(--blue)}.carry p{margin:0}.plain{background:var(--gold-bg);border-color:#e8dec4}.plain .lab{color:var(--gold)}
+.framework{margin:28px 0;padding:19px 22px;border:1px solid var(--rule-strong);border-top:3px solid var(--accent);background:#fff}.framework .title{font-size:20px;font-weight:600;margin:0 0 8px}.framework p:last-child{margin-bottom:0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:22px 0}.card{border:1px solid var(--rule);padding:15px 17px;background:#fff;border-radius:4px}.card .ct{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.card .cb{font-size:16px;line-height:1.55;color:var(--soft)}
+.equation{margin:20px 0;padding:18px 20px;background:#17150f;color:#f8f5ed;border-radius:4px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.75}.equation .dim{color:#c8c2b5}.equation .accent{color:#f0aeb3}.equation .green{color:#a8d2a8}.equation .blue{color:#a8cbe0}
+pre{margin:20px 0;padding:17px 19px;background:#f7f5ef;border:1px solid var(--rule);border-radius:4px;overflow:auto;font-size:13px;line-height:1.65;color:#2d2a24}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--tint2)}
+.sim{margin:28px 0;border:1px solid var(--rule-strong);background:#fff;border-radius:5px;overflow:hidden}.sim-head{padding:17px 19px 13px;border-bottom:1px solid var(--rule);background:var(--tint2)}.sim-head h4{margin:0 0 4px}.sim-head p{font-size:15.5px;color:var(--soft);margin:0}.sim-body{padding:18px 19px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 16px}.controls label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}button,select,input[type="number"]{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--rule-strong);background:#fff;color:var(--ink);padding:8px 11px;border-radius:3px}button{cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.primary:hover{background:#5f181d;color:#fff}input[type="range"]{accent-color:var(--accent);width:190px}.control-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px}.control-group{border:1px solid var(--rule);padding:11px 13px;background:#fff}.control-group .cg-label{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin-bottom:6px}.control-group input[type="range"]{width:100%}
+.canvas-wrap{position:relative;border:1px solid var(--rule);background:#fff;border-radius:4px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:auto}.canvas-note{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin-top:8px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.metric{border:1px solid var(--rule);padding:10px 11px;background:var(--tint2)}.metric .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric .v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:3px}.metric .s{font-size:12.5px;color:var(--soft);line-height:1.3}
+.check{margin:28px 0;border:1px solid var(--rule-strong);background:#fbfaf7;padding:18px 22px 8px}.check details{border-top:1px solid var(--rule);padding:11px 0}.check details:first-of-type{border-top:none}.check summary{cursor:pointer;list-style:none;font-size:17px;font-weight:500;display:flex;gap:10px;align-items:baseline}.check summary::-webkit-details-marker{display:none}.check summary::before{content:"Q";font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);border:1px solid var(--rule-strong);border-radius:2px;padding:1px 6px;flex:none}.check .ans{font-size:15.5px;line-height:1.6;color:var(--soft);margin:8px 0 0 34px}.check .ans .k{color:var(--accent);font-weight:600}
+.boundary-key{display:flex;gap:14px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);margin:8px 0 0}.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.swatch.c0{background:#2d6e99}.swatch.c1{background:#a13c44}.swatch.sv{background:#e0a93b;border:1px solid #8a6721}.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.vote-card{border:1px solid var(--rule);padding:11px 12px;background:#fff}.vote-card .tree{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--muted)}.vote-card .pred{font-size:18px;font-weight:600;margin:3px 0}.vote-card .why{font-size:13px;line-height:1.35;color:var(--soft)}
+.callout-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.callout-col{padding:16px 18px;border:1px solid var(--rule);background:#fff}.callout-col.good{border-top:3px solid var(--green)}.callout-col.bad{border-top:3px solid var(--accent)}.callout-col h4{margin:0 0 8px}.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--rule-strong);padding:2px 6px;border-radius:999px;margin:0 5px 5px 0;color:var(--soft)}
+.footer-note{margin:90px 0 0;padding-top:24px;border-top:1px solid var(--rule-strong);font-size:16px;color:var(--soft)}
+@media(max-width:980px){.shell{grid-template-columns:1fr}nav.toc{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:25px 24px}.toc ol{columns:2;column-gap:25px}.toc .part{break-after:avoid}.toc a{break-inside:avoid}main{padding:42px 24px 120px}.col{max-width:800px}}
+@media(max-width:650px){body{font-size:18px}h1.title{font-size:42px}.cards,.callout-row,.control-stack{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.vote-grid{grid-template-columns:1fr}.toc ol{columns:1}.sim-body{padding:14px}.controls{align-items:flex-start}.controls input[type="range"]{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="toc">
+  <div class="brandmark">Classification Companion</div>
+  <div class="progress-box"><div class="progress-label"><span>Reading progress</span><span id="progressPct">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+  <ol>
+    <li class="part">Part 0 · Foundation</li>
+    <li><a href="#problem"><span class="n">0.1</span>What classification really is</a></li>
+    <li><a href="#metrics"><span class="n">0.2</span>Thresholds and metrics</a></li>
+    <li><a href="#bias"><span class="n">0.3</span>Inductive bias</a></li>
+    <li><a href="#map"><span class="n">0.4</span>The five-algorithm map</a></li>
+    <li class="part">Part 1 · Logistic Regression</li>
+    <li><a href="#logit-score"><span class="n">1.1</span>Score to probability</a></li>
+    <li><a href="#logit-loss"><span class="n">1.2</span>Why log loss</a></li>
+    <li><a href="#threshold-lab"><span class="n">1.3</span>Threshold laboratory</a></li>
+    <li><a href="#logit-use"><span class="n">1.4</span>When it works</a></li>
+    <li class="part">Part 2 · Decision Trees</li>
+    <li><a href="#tree-intuition"><span class="n">2.1</span>Questions carve the space</a></li>
+    <li><a href="#tree-split"><span class="n">2.2</span>Impurity and splits</a></li>
+    <li><a href="#tree-lab"><span class="n">2.3</span>Split explorer</a></li>
+    <li><a href="#tree-overfit"><span class="n">2.4</span>Depth and pruning</a></li>
+    <li class="part">Part 3 · Random Forests</li>
+    <li><a href="#forest-why"><span class="n">3.1</span>Why one tree is unstable</a></li>
+    <li><a href="#forest-build"><span class="n">3.2</span>Bootstrap + feature randomness</a></li>
+    <li><a href="#forest-lab"><span class="n">3.3</span>Voting forest</a></li>
+    <li><a href="#forest-use"><span class="n">3.4</span>Strengths and caveats</a></li>
+    <li class="part">Part 4 · Support Vector Machines</li>
+    <li><a href="#svm-margin"><span class="n">4.1</span>The widest separating street</a></li>
+    <li><a href="#svm-soft"><span class="n">4.2</span>Soft margin and C</a></li>
+    <li><a href="#svm-kernel"><span class="n">4.3</span>The kernel idea</a></li>
+    <li><a href="#svm-lab"><span class="n">4.4</span>Margin explorer</a></li>
+    <li class="part">Part 5 · K-Nearest Neighbours</li>
+    <li><a href="#knn-intuition"><span class="n">5.1</span>Classify by neighbours</a></li>
+    <li><a href="#knn-distance"><span class="n">5.2</span>Distance and scaling</a></li>
+    <li><a href="#knn-lab"><span class="n">5.3</span>Interactive KNN</a></li>
+    <li><a href="#knn-use"><span class="n">5.4</span>Bias, variance, cost</a></li>
+    <li class="part">Part 6 · Compare and Choose</li>
+    <li><a href="#boundary-lab"><span class="n">6.1</span>Unified boundary laboratory</a></li>
+    <li><a href="#selection"><span class="n">6.2</span>Algorithm selection guide</a></li>
+    <li><a href="#workflow"><span class="n">6.3</span>Production workflow</a></li>
+    <li><a href="#final-check"><span class="n">6.4</span>Final checkpoint</a></li>
+  </ol>
+</nav>
+<main><div class="col">
+  <header class="masthead">
+    <p class="kicker">Interactive self-study companion · supervised learning</p>
+    <h1 class="title">Classification Algorithms<br>From First Principles</h1>
+    <p class="standfirst">Five algorithms, one shared problem: draw a boundary that separates classes. Learn what each method assumes, what failure it repairs, and what its decision boundary actually looks like.</p>
+    <div class="byline"><span>Logistic Regression</span><span>Decision Tree</span><span>Random Forest</span><span>SVM</span><span>KNN</span><span>Interactive labs</span></div>
+    <div class="abstract"><p><span class="lead">Abstract.</span> This companion teaches classification by reconstructing each algorithm from a named failure. Logistic regression turns a linear score into a probability. A tree replaces one global equation with local questions. A forest repairs the instability of a single tree. An SVM chooses a boundary by margin rather than probability. KNN postpones learning and lets nearby examples vote. The final laboratory runs all five approaches on the same datasets so their inductive biases become visible.</p></div>
+  </header>
+
+  <div class="part-open"><p class="part-tag">Part Zero</p><h2 class="part-title">The classification problem before the algorithms</h2><p class="part-intro">Before choosing a model, define the decision, the cost of each mistake, and the shape of evidence available.</p></div>
+
+  <section class="sec" id="problem" data-track>
+    <div class="sec-head"><span class="sec-num">0.1</span><h3 class="sec-title">Classification is a decision under uncertainty</h3></div>
+    <div class="warmup"><span class="lab">Answer first</span><p class="q">A fraud model says a transaction has a 0.62 probability of fraud. Has the model classified it yet?</p></div>
+    <p class="lede">Not necessarily. A probability estimate and a business decision are two separate layers.</p>
+    <p>A classifier usually produces a <strong>score</strong>, a <strong>probability-like quantity</strong>, or a <strong>vote</strong>. A decision rule then converts that output into a class. The common binary rule is:</p>
+    <div class="equation">predict class 1 if score ≥ threshold; otherwise predict class 0</div>
+    <p>The threshold is not a law of nature. It reflects the relative cost of false positives and false negatives. A medical-screening system may lower the threshold to miss fewer sick patients. A costly manual-review queue may raise it to avoid flooding reviewers.</p>
+    <div class="framework"><span class="lab">Thinking framework · decision decomposition</span><div class="title">Separate modelling from acting.</div><p>Ask two questions independently: <strong>How well does the model rank or estimate risk?</strong> and <strong>At what threshold should the organisation act?</strong></p></div>
+  </section>
+
+  <section class="sec" id="metrics" data-track>
+    <div class="sec-head"><span class="sec-num">0.2</span><h3 class="sec-title">Every threshold creates four outcomes</h3></div>
+    <table><thead><tr><th>Outcome</th><th>Meaning</th><th>Typical question</th></tr></thead><tbody>
+      <tr><td>True positive</td><td>Predicted positive, actually positive</td><td>How many real frauds did we catch?</td></tr>
+      <tr><td>False positive</td><td>Predicted positive, actually negative</td><td>How many legitimate users did we disturb?</td></tr>
+      <tr><td>True negative</td><td>Predicted negative, actually negative</td><td>How many safe cases passed correctly?</td></tr>
+      <tr><td>False negative</td><td>Predicted negative, actually positive</td><td>How many dangerous cases did we miss?</td></tr>
+    </tbody></table>
+    <div class="cards">
+      <div class="card"><div class="ct">Precision</div><div class="cb">Of the cases predicted positive, how many were truly positive? Useful when false alarms are costly.</div></div>
+      <div class="card"><div class="ct">Recall</div><div class="cb">Of all truly positive cases, how many did we catch? Useful when misses are costly.</div></div>
+      <div class="card"><div class="ct">Specificity</div><div class="cb">Of all truly negative cases, how many did we correctly leave negative?</div></div>
+      <div class="card"><div class="ct">F1 score</div><div class="cb">The harmonic mean of precision and recall. Helpful when both matter and classes are imbalanced.</div></div>
+    </div>
+    <div class="note"><span class="lab">Important</span>Accuracy can be misleading. If only 1% of transactions are fraudulent, a model that always predicts “legitimate” is 99% accurate and operationally useless.</div>
+  </section>
+
+  <section class="sec" id="bias" data-track>
+    <div class="sec-head"><span class="sec-num">0.3</span><h3 class="sec-title">Every algorithm carries an inductive bias</h3></div>
+    <p class="lede">An algorithm is not only a fitting procedure. It is a preference for certain kinds of boundaries.</p>
+    <div class="cards">
+      <div class="card"><div class="ct">Logistic regression</div><div class="cb">Prefers one global linear boundary unless you engineer nonlinear features.</div></div>
+      <div class="card"><div class="ct">Decision tree</div><div class="cb">Prefers axis-aligned rectangular partitions made by sequential questions.</div></div>
+      <div class="card"><div class="ct">Random forest</div><div class="cb">Averages many irregular tree partitions to create a more stable nonlinear boundary.</div></div>
+      <div class="card"><div class="ct">SVM</div><div class="cb">Prefers a boundary with the largest margin; kernels can make that boundary nonlinear.</div></div>
+      <div class="card"><div class="ct">KNN</div><div class="cb">Assumes nearby observations tend to share labels; the boundary follows local geometry.</div></div>
+      <div class="card"><div class="ct">Your responsibility</div><div class="cb">Match the model’s bias to the data, the sample size, latency, interpretability, and error costs.</div></div>
+    </div>
+    <div class="pull">The most useful question is not “Which algorithm is best?” It is “Which assumptions are least wrong for this problem?”</div>
+  </section>
+
+  <section class="sec" id="map" data-track>
+    <div class="sec-head"><span class="sec-num">0.4</span><h3 class="sec-title">The five-algorithm map</h3></div>
+    <table><thead><tr><th>Algorithm</th><th>What is learned?</th><th>Needs scaling?</th><th>Probability?</th><th>Main risk</th></tr></thead><tbody>
+      <tr><td>Logistic regression</td><td>One weighted linear score</td><td>Usually helpful</td><td>Native sigmoid output</td><td>Underfitting nonlinear structure</td></tr>
+      <tr><td>Decision tree</td><td>A hierarchy of feature thresholds</td><td>No</td><td>Leaf class frequencies</td><td>High variance / overfitting</td></tr>
+      <tr><td>Random forest</td><td>Many randomized trees</td><td>No</td><td>Vote fraction</td><td>Less interpretable, larger model</td></tr>
+      <tr><td>Linear SVM</td><td>A maximum-margin hyperplane</td><td>Yes</td><td>Not natively calibrated</td><td>Sensitivity to C and scaling</td></tr>
+      <tr><td>KNN</td><td>No explicit parametric model</td><td>Yes</td><td>Neighbour vote fraction</td><td>Slow inference and distance failure</td></tr>
+    </tbody></table>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part One</p><h2 class="part-title">Logistic regression: a linear boundary with probabilistic output</h2><p class="part-intro">Start with a weighted score, then compress it into the interval from zero to one.</p></div>
+
+  <section class="sec" id="logit-score" data-track>
+    <div class="sec-head"><span class="sec-num">1.1</span><h3 class="sec-title">From features to log-odds to probability</h3></div>
+    <p class="lede">Logistic regression is linear in its score, not linear in probability.</p>
+    <div class="equation"><span class="accent">z</span> = β₀ + β₁x₁ + β₂x₂ + … + βₚxₚ<br><span class="blue">P(Y=1|x)</span> = 1 / (1 + e<sup>−z</sup>)</div>
+    <p>The linear score <code>z</code> can be any real number. The sigmoid maps it smoothly into a value between zero and one. The decision boundary at a threshold of 0.5 occurs where <code>z = 0</code>.</p>
+    <div class="plain"><span class="lab">Interpretation</span><p>A one-unit increase in feature <code>xj</code> changes the <strong>log-odds</strong> by <code>βj</code>, holding other features constant. Exponentiating gives an odds ratio: <code>exp(βj)</code>.</p></div>
+    <div class="ask"><span class="lab">Remove-a-component test</span><p class="q">What breaks if we remove the sigmoid and classify directly from the linear score?</p><p class="gen">The sign could still define a boundary, but the output would not be bounded or interpretable as a probability. The sigmoid supplies a smooth probabilistic link.</p></div>
+  </section>
+
+  <section class="sec" id="logit-loss" data-track>
+    <div class="sec-head"><span class="sec-num">1.2</span><h3 class="sec-title">Why logistic regression uses log loss</h3></div>
+    <p class="lede">The loss should punish confident mistakes much more than uncertain mistakes.</p>
+    <div class="equation">L = −[ y log(p) + (1−y) log(1−p) ]</div>
+    <p>For a positive example, the loss is <code>−log(p)</code>. Predicting 0.9 gives a small penalty; predicting 0.01 gives a very large one. This aligns training with probability quality instead of only whether a hard class happened to be correct.</p>
+    <div class="cards"><div class="card"><div class="ct">Regularisation</div><div class="cb"><strong>L2</strong> shrinks coefficients smoothly; <strong>L1</strong> can drive some coefficients exactly to zero.</div></div><div class="card"><div class="ct">Multiclass extension</div><div class="cb">Use multinomial logistic regression with softmax, or one-vs-rest classifiers.</div></div></div>
+  </section>
+
+  <section class="sec" id="threshold-lab" data-track>
+    <div class="sec-head"><span class="sec-num">1.3</span><h3 class="sec-title">Threshold laboratory</h3></div>
+    <p class="lede">Move the threshold and watch the business trade-off change even though the model scores stay fixed.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Interactive threshold lab</span><h4>Fraud review queue</h4><p>Twelve transactions have fixed model probabilities and known outcomes. The threshold controls which transactions are sent to review.</p></div><div class="sim-body">
+      <div class="control-stack"><div class="control-group"><div class="cg-label"><span>Decision threshold</span><span id="thrVal">0.50</span></div><input id="thrSlider" type="range" min="0.05" max="0.95" step="0.05" value="0.50"></div><div class="control-group"><div class="cg-label"><span>Operational meaning</span><span id="thrMeaning">balanced</span></div><div style="font-size:14px;color:var(--soft)">Lower thresholds catch more positives but create more false alarms.</div></div></div>
+      <div class="metric-grid"><div class="metric"><div class="k">Precision</div><div class="v" id="mPrecision">—</div><div class="s">quality of alerts</div></div><div class="metric"><div class="k">Recall</div><div class="v" id="mRecall">—</div><div class="s">coverage of frauds</div></div><div class="metric"><div class="k">False positives</div><div class="v" id="mFP">—</div><div class="s">unnecessary reviews</div></div><div class="metric"><div class="k">False negatives</div><div class="v" id="mFN">—</div><div class="s">missed frauds</div></div></div>
+      <div id="thresholdRows"></div>
+    </div></div>
+    <div class="carry"><span class="lab">Carry forward</span><p>Training chooses model parameters. Deployment chooses a threshold. Tune both, but do not confuse them.</p></div>
+  </section>
+
+  <section class="sec" id="logit-use" data-track>
+    <div class="sec-head"><span class="sec-num">1.4</span><h3 class="sec-title">When logistic regression is a strong choice</h3></div>
+    <div class="callout-row"><div class="callout-col good"><h4>Strong when</h4><span class="tag">baseline</span><span class="tag">interpretability</span><span class="tag">sparse data</span><span class="tag">probabilities</span><p>Use it when a roughly linear relationship is plausible, features are engineered well, coefficients matter, or you need a fast and defensible baseline.</p></div><div class="callout-col bad"><h4>Struggles when</h4><span class="tag">XOR</span><span class="tag">complex interactions</span><span class="tag">raw nonlinear data</span><p>It cannot naturally create curved or fragmented boundaries. Add interactions, splines, bins, or switch to a nonlinear model.</p></div></div>
+    <div class="check"><span class="lab">Checkpoint</span><details><summary>Does logistic regression require the predictors themselves to be normally distributed?</summary><p class="ans"><span class="k">No.</span> Normal predictor distributions are not a core requirement. More important concerns are appropriate specification, independence assumptions for observations, multicollinearity, separation, and enough data.</p></details><details><summary>If a coefficient is positive, does that guarantee the predicted probability rises by the same amount for every observation?</summary><p class="ans"><span class="k">No.</span> The coefficient gives a constant change in log-odds, not a constant change in probability. Probability changes depend on the current location on the sigmoid curve.</p></details></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Two</p><h2 class="part-title">Decision trees: replace one equation with a sequence of questions</h2><p class="part-intro">A tree partitions the feature space into regions whose labels become increasingly pure.</p></div>
+
+  <section class="sec" id="tree-intuition" data-track>
+    <div class="sec-head"><span class="sec-num">2.1</span><h3 class="sec-title">Questions carve the feature space</h3></div>
+    <div class="warmup"><span class="lab">Answer first</span><p class="q">Suppose one straight line cannot separate customers. What is the simplest alternative to a global equation?</p></div>
+    <p class="lede">Ask local yes/no questions: income above ₹8 lakh? tenure below 6 months? complaints greater than two?</p>
+    <p>Each internal node chooses one feature and one threshold. Each answer routes the observation into a smaller region. A leaf stores a class prediction or class distribution.</p>
+    <pre>Is tenure &lt; 6 months?
+├─ yes → Are complaints &gt; 2?
+│        ├─ yes → CHURN
+│        └─ no  → STAY
+└─ no  → Is usage &lt; 3 sessions/week?
+         ├─ yes → CHURN
+         └─ no  → STAY</pre>
+    <div class="framework"><span class="lab">Thinking framework · local rules</span><div class="title">Trees trade smoothness for conditional logic.</div><p>They are powerful when the target depends on interactions such as “feature A matters only when feature B is high.”</p></div>
+  </section>
+
+  <section class="sec" id="tree-split" data-track>
+    <div class="sec-head"><span class="sec-num">2.2</span><h3 class="sec-title">A good split reduces impurity</h3></div>
+    <p class="lede">The algorithm tests candidate questions and chooses the one that creates purer children.</p>
+    <div class="equation"><span class="accent">Gini</span> = 1 − Σ pₖ²<br><span class="blue">Entropy</span> = −Σ pₖ log₂(pₖ)</div>
+    <p>A node containing only one class has impurity zero. A balanced mixture has higher impurity. The split score is the weighted impurity of the child nodes. Training selects the feature and threshold that reduce impurity the most.</p>
+    <div class="plain"><span class="lab">What the tree is not doing</span><p>It is not searching every possible complete tree. Greedy training chooses the best split <em>now</em>, then repeats recursively. That is efficient, but it does not guarantee the globally optimal tree.</p></div>
+  </section>
+
+  <section class="sec" id="tree-lab" data-track>
+    <div class="sec-head"><span class="sec-num">2.3</span><h3 class="sec-title">Split explorer</h3></div>
+    <p class="lede">Move one threshold and observe how purity changes on both sides.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Interactive split explorer</span><h4>Choose a feature and threshold</h4><p>The best first split is the one with the largest weighted Gini reduction.</p></div><div class="sim-body">
+      <div class="controls"><label for="treeFeature">Feature</label><select id="treeFeature"><option value="0">Feature x₁</option><option value="1">Feature x₂</option></select><label for="treeThreshold">Threshold</label><input id="treeThreshold" type="range" min="10" max="90" step="1" value="50"><span class="mono" id="treeThrVal">0.50</span></div>
+      <div class="canvas-wrap"><canvas id="treeCanvas" width="720" height="430"></canvas></div>
+      <div class="metric-grid"><div class="metric"><div class="k">Parent Gini</div><div class="v" id="parentGini">—</div></div><div class="metric"><div class="k">Left Gini</div><div class="v" id="leftGini">—</div></div><div class="metric"><div class="k">Right Gini</div><div class="v" id="rightGini">—</div></div><div class="metric"><div class="k">Gain</div><div class="v" id="giniGain">—</div></div></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="tree-overfit" data-track>
+    <div class="sec-head"><span class="sec-num">2.4</span><h3 class="sec-title">Depth controls the bias–variance trade-off</h3></div>
+    <p class="lede">An unconstrained tree can keep splitting until it memorises the training set.</p>
+    <table><thead><tr><th>Control</th><th>Effect</th></tr></thead><tbody><tr><td><code>max_depth</code></td><td>Limits the number of question levels.</td></tr><tr><td><code>min_samples_split</code></td><td>Prevents splitting nodes with too few observations.</td></tr><tr><td><code>min_samples_leaf</code></td><td>Ensures every final region contains enough observations.</td></tr><tr><td>Cost-complexity pruning</td><td>Trades a small training-error increase for a simpler tree.</td></tr></tbody></table>
+    <div class="check"><span class="lab">Checkpoint</span><details><summary>Why are trees mostly insensitive to feature scaling?</summary><p class="ans">A threshold comparison such as <code>x &lt; 5</code> is unchanged by any monotonic rescaling, provided the threshold is transformed too. Trees depend on order, not Euclidean distance or coefficient magnitude.</p></details><details><summary>Why can a tiny data change produce a very different tree?</summary><p class="ans">Early greedy split choices determine all later branches. A small sample change can alter the first best split and therefore reorganise the entire downstream tree. This is high variance.</p></details></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Three</p><h2 class="part-title">Random forests: reduce tree variance by controlled disagreement</h2><p class="part-intro">The forest is strong not because every tree is strong, but because their errors are imperfectly correlated.</p></div>
+
+  <section class="sec" id="forest-why" data-track>
+    <div class="sec-head"><span class="sec-num">3.1</span><h3 class="sec-title">One deep tree is accurate and unstable</h3></div>
+    <p class="lede">Averaging helps only when the models make different mistakes.</p>
+    <p>Bagging trains trees on different bootstrap samples. Random forests add a second source of diversity: at each split, each tree considers only a random subset of features. This prevents one dominant feature from making every tree look alike.</p>
+    <div class="equation">forest prediction = majority vote of trees<br><span class="dim">probability estimate ≈ fraction of trees voting for class 1</span></div>
+    <div class="ask"><span class="lab">The question we ask</span><p class="q">Why deliberately hide features from individual trees?</p><p class="gen">Because diversity lowers correlation among tree errors. A slightly weaker but less-correlated group can average into a stronger ensemble.</p></div>
+  </section>
+
+  <section class="sec" id="forest-build" data-track>
+    <div class="sec-head"><span class="sec-num">3.2</span><h3 class="sec-title">Bootstrap rows, randomise columns, then vote</h3></div>
+    <ol class="list"><li>Sample <code>n</code> training rows with replacement.</li><li>Grow a decision tree on that bootstrap sample.</li><li>At every node, evaluate only a random subset of features.</li><li>Repeat many times.</li><li>Aggregate class votes or vote fractions.</li></ol>
+    <div class="cards"><div class="card"><div class="ct">Out-of-bag data</div><div class="cb">Rows omitted from a tree’s bootstrap sample can estimate performance without a separate validation prediction for that tree.</div></div><div class="card"><div class="ct">Feature importance</div><div class="cb">Impurity-based importance can favour high-cardinality or continuous features. Permutation importance is often safer, but correlated features complicate interpretation.</div></div></div>
+  </section>
+
+  <section class="sec" id="forest-lab" data-track>
+    <div class="sec-head"><span class="sec-num">3.3</span><h3 class="sec-title">Voting forest</h3></div>
+    <p class="lede">Generate nine deliberately imperfect trees and inspect how their votes combine.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Interactive ensemble</span><h4>Would this customer churn?</h4><p>Each tree sees a slightly different bootstrap sample and feature subset.</p></div><div class="sim-body"><div class="controls"><button class="primary" id="rerunForest">Grow another forest</button><span class="mono" id="forestSummary" style="font-size:11px;color:var(--muted)"></span></div><div class="vote-grid" id="voteGrid"></div><div class="metric-grid"><div class="metric"><div class="k">Trees voting churn</div><div class="v" id="voteYes">—</div></div><div class="metric"><div class="k">Trees voting stay</div><div class="v" id="voteNo">—</div></div><div class="metric"><div class="k">Vote probability</div><div class="v" id="voteProb">—</div></div><div class="metric"><div class="k">Forest class</div><div class="v" id="voteClass">—</div></div></div></div></div>
+    <div class="carry"><span class="lab">Carry forward</span><p>Ensembling reduces variance; it does not automatically remove biased data, leakage, class imbalance, or bad evaluation.</p></div>
+  </section>
+
+  <section class="sec" id="forest-use" data-track>
+    <div class="sec-head"><span class="sec-num">3.4</span><h3 class="sec-title">Why forests are such strong tabular baselines</h3></div>
+    <div class="callout-row"><div class="callout-col good"><h4>Strong when</h4><p>Relationships are nonlinear, interactions matter, mixed-scale numeric features exist, preprocessing should stay modest, and prediction quality matters more than a compact equation.</p></div><div class="callout-col bad"><h4>Watch for</h4><p>Large memory usage, slower inference than one tree, extrapolation weakness, misleading impurity importance, and poor treatment of extremely sparse high-dimensional text compared with linear models.</p></div></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Four</p><h2 class="part-title">Support vector machines: classify by the width of the margin</h2><p class="part-intro">Among separating boundaries, prefer the one that stays farthest from the closest training examples.</p></div>
+
+  <section class="sec" id="svm-margin" data-track>
+    <div class="sec-head"><span class="sec-num">4.1</span><h3 class="sec-title">The widest separating street</h3></div>
+    <p class="lede">Many lines may separate the classes. The SVM chooses the line with the largest geometric margin.</p>
+    <div class="equation">decision: sign(w·x + b)<br>margin width ∝ 1 / ||w||</div>
+    <p>The observations touching or violating the margin are the <strong>support vectors</strong>. They determine the boundary. Distant points usually do not affect the solution.</p>
+    <div class="plain"><span class="lab">Mental picture</span><p>Draw the widest possible street between two neighbourhoods. The houses touching the street edges are the support vectors.</p></div>
+  </section>
+
+  <section class="sec" id="svm-soft" data-track>
+    <div class="sec-head"><span class="sec-num">4.2</span><h3 class="sec-title">Soft margin: allow violations when perfection is brittle</h3></div>
+    <p class="lede">Real data is noisy and often not perfectly separable.</p>
+    <div class="equation">minimise ½||w||² + C Σ ξᵢ<br><span class="dim">large C → punish violations strongly · small C → prefer wider margin</span></div>
+    <p><code>C</code> controls the trade-off between margin width and training violations. A very large <code>C</code> can chase outliers. A smaller value tolerates some mistakes to obtain a smoother, wider boundary.</p>
+    <div class="note"><span class="lab">Scaling is essential</span>Because the margin depends on distances and coefficient magnitudes, features with large numeric scales can dominate. Standardise numeric features before fitting an SVM.</div>
+  </section>
+
+  <section class="sec" id="svm-kernel" data-track>
+    <div class="sec-head"><span class="sec-num">4.3</span><h3 class="sec-title">The kernel idea: linear separation in another feature space</h3></div>
+    <p class="lede">A nonlinear boundary in the original space can correspond to a linear boundary after transformation.</p>
+    <p>Instead of explicitly constructing every transformed feature, a kernel computes inner products in the transformed space. Common choices include linear, polynomial, and radial-basis-function kernels.</p>
+    <div class="equation"><span class="accent">RBF kernel</span>: K(x,z) = exp(−γ ||x−z||²)</div>
+    <div class="cards"><div class="card"><div class="ct">γ small</div><div class="cb">Each point has broad influence; the boundary is smoother.</div></div><div class="card"><div class="ct">γ large</div><div class="cb">Each point has narrow influence; the boundary can become highly detailed and overfit.</div></div></div>
+  </section>
+
+  <section class="sec" id="svm-lab" data-track>
+    <div class="sec-head"><span class="sec-num">4.4</span><h3 class="sec-title">Margin explorer</h3></div>
+    <p class="lede">Change the conceptual regularisation strength and watch margin width compete with violations.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Conceptual SVM explorer</span><h4>Wide margin versus training violations</h4><p>This diagram illustrates the trade-off; the final unified lab below fits an actual linear SVM with hinge-loss SGD.</p></div><div class="sim-body"><div class="control-stack"><div class="control-group"><div class="cg-label"><span>C strength</span><span id="cVal">1.0</span></div><input id="cSlider" type="range" min="0" max="100" value="50"></div><div class="control-group"><div class="cg-label"><span>Interpretation</span><span id="cMeaning">balanced</span></div><div style="font-size:14px;color:var(--soft)">Higher C narrows the street to avoid violations.</div></div></div><div class="canvas-wrap"><canvas id="svmCanvas" width="720" height="410"></canvas></div><div class="boundary-key"><span><i class="swatch c0"></i>class 0</span><span><i class="swatch c1"></i>class 1</span><span><i class="swatch sv"></i>support / violation-sensitive points</span></div></div></div>
+    <div class="check"><span class="lab">Checkpoint</span><details><summary>Does a standard SVM output calibrated probabilities?</summary><p class="ans"><span class="k">No.</span> It outputs a signed decision score or margin. Probability estimates require an additional calibration method such as Platt scaling or isotonic regression.</p></details><details><summary>Why can kernel SVMs become slow on large datasets?</summary><p class="ans">Training can require operations involving many pairwise similarities, and prediction cost depends on the number of support vectors. This can become expensive as sample size grows.</p></details></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Five</p><h2 class="part-title">K-nearest neighbours: delay the model and consult the local evidence</h2><p class="part-intro">KNN stores the training set and performs most of its work when a new point arrives.</p></div>
+
+  <section class="sec" id="knn-intuition" data-track>
+    <div class="sec-head"><span class="sec-num">5.1</span><h3 class="sec-title">Classify by the labels nearby</h3></div>
+    <p class="lede">For a new point, find the <code>k</code> closest training observations and let them vote.</p>
+    <ol class="list"><li>Choose a distance metric.</li><li>Compute distance from the query to every stored training observation.</li><li>Select the closest <code>k</code>.</li><li>Use majority vote or distance-weighted vote.</li></ol>
+    <div class="equation"><span class="accent">Euclidean</span>: d(x,z)=√Σ(xⱼ−zⱼ)²<br><span class="blue">Manhattan</span>: d(x,z)=Σ|xⱼ−zⱼ|</div>
+    <div class="framework"><span class="lab">Thinking framework · lazy learning</span><div class="title">Training can be cheap because inference is expensive.</div><p>KNN’s “model” is mainly the stored dataset. This is useful for teaching and some local-pattern problems, but latency and memory must be considered.</p></div>
+  </section>
+
+  <section class="sec" id="knn-distance" data-track>
+    <div class="sec-head"><span class="sec-num">5.2</span><h3 class="sec-title">Distance is meaningful only after feature design</h3></div>
+    <p class="lede">If annual income ranges to ₹50 lakh and complaint count ranges from 0 to 10, raw Euclidean distance is mostly an income calculation.</p>
+    <p>Standardise or otherwise scale numeric features. Encode categorical features carefully. Remove irrelevant dimensions, because in high-dimensional spaces distances tend to become less distinguishable—the curse of dimensionality.</p>
+    <div class="cards"><div class="card"><div class="ct">Small k</div><div class="cb">Flexible boundary, low bias, high variance, sensitive to noise.</div></div><div class="card"><div class="ct">Large k</div><div class="cb">Smoother boundary, higher bias, lower variance, may erase local minority regions.</div></div></div>
+  </section>
+
+  <section class="sec" id="knn-lab" data-track>
+    <div class="sec-head"><span class="sec-num">5.3</span><h3 class="sec-title">Interactive KNN</h3></div>
+    <p class="lede">Click anywhere in the plot to move the query point. Change <code>k</code> and the distance metric.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Interactive neighbourhood</span><h4>Who are the nearest neighbours?</h4><p>The highlighted points vote on the query point’s class.</p></div><div class="sim-body"><div class="controls"><label for="kSlider">k</label><input id="kSlider" type="range" min="1" max="15" step="2" value="5"><span class="mono" id="kVal">5</span><label for="distanceMetric">Distance</label><select id="distanceMetric"><option value="euclidean">Euclidean</option><option value="manhattan">Manhattan</option></select></div><div class="canvas-wrap"><canvas id="knnCanvas" width="720" height="430"></canvas></div><div class="metric-grid"><div class="metric"><div class="k">Class 0 votes</div><div class="v" id="knn0">—</div></div><div class="metric"><div class="k">Class 1 votes</div><div class="v" id="knn1">—</div></div><div class="metric"><div class="k">Predicted class</div><div class="v" id="knnPred">—</div></div><div class="metric"><div class="k">Vote confidence</div><div class="v" id="knnConf">—</div></div></div><div class="canvas-note">Click the chart to reposition the black query point.</div></div></div>
+  </section>
+
+  <section class="sec" id="knn-use" data-track>
+    <div class="sec-head"><span class="sec-num">5.4</span><h3 class="sec-title">When KNN works—and when distance collapses</h3></div>
+    <div class="callout-row"><div class="callout-col good"><h4>Strong when</h4><p>The dataset is modest, the relevant geometry is genuinely local, the number of dimensions is controlled, and a flexible boundary is useful.</p></div><div class="callout-col bad"><h4>Struggles when</h4><p>There are millions of rows, many irrelevant dimensions, severe class imbalance, unscaled features, or strict low-latency requirements.</p></div></div>
+  </section>
+
+  <div class="part-open"><p class="part-tag">Part Six</p><h2 class="part-title">One dataset, five algorithms</h2><p class="part-intro">The final laboratory makes each model’s inductive bias visible by fitting all five approaches to the same synthetic data.</p></div>
+
+  <section class="sec" id="boundary-lab" data-track>
+    <div class="sec-head"><span class="sec-num">6.1</span><h3 class="sec-title">Unified decision-boundary laboratory</h3></div>
+    <p class="lede">Switch datasets and models. The faded background is the predicted class; the circles are training observations.</p>
+    <div class="sim"><div class="sim-head"><span class="lab">Live model comparison</span><h4>Fit the same evidence with different assumptions</h4><p>These are compact educational implementations: logistic gradient descent, greedy CART-style tree, bagged random forest, linear hinge-loss SVM, and KNN.</p></div><div class="sim-body">
+      <div class="controls"><label for="datasetSel">Dataset</label><select id="datasetSel"><option value="linear">Mostly linear</option><option value="xor">XOR</option><option value="circle">Concentric circle</option><option value="moons">Two moons</option></select><label for="modelSel">Model</label><select id="modelSel"><option value="logistic">Logistic regression</option><option value="tree">Decision tree</option><option value="forest">Random forest</option><option value="svm">Linear SVM</option><option value="knn">KNN</option></select><button id="regenerate">New sample</button></div>
+      <div id="modelHyper" class="control-stack"></div>
+      <div class="canvas-wrap"><canvas id="boundaryCanvas" width="720" height="470"></canvas></div>
+      <div class="boundary-key"><span><i class="swatch c0"></i>class 0</span><span><i class="swatch c1"></i>class 1</span><span>background = model prediction</span></div>
+      <div class="metric-grid"><div class="metric"><div class="k">Training accuracy</div><div class="v" id="trainAcc">—</div></div><div class="metric"><div class="k">Boundary family</div><div class="v" id="boundaryFamily" style="font-size:13px">—</div></div><div class="metric"><div class="k">Scaling</div><div class="v" id="scaleNeed" style="font-size:13px">—</div></div><div class="metric"><div class="k">Core limitation</div><div class="v" id="modelLimit" style="font-size:12px">—</div></div></div>
+      <div class="note" id="boundaryLesson" style="margin-bottom:0"><span class="lab">What to notice</span><span id="boundaryLessonText"></span></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="selection" data-track>
+    <div class="sec-head"><span class="sec-num">6.2</span><h3 class="sec-title">Algorithm selection guide</h3></div>
+    <table><thead><tr><th>Situation</th><th>Start with</th><th>Reason</th></tr></thead><tbody>
+      <tr><td>Need a transparent baseline and usable probabilities</td><td>Logistic regression</td><td>Fast, regularised, interpretable, easy to calibrate and monitor.</td></tr>
+      <tr><td>Need simple human-readable rules</td><td>Shallow decision tree</td><td>Direct conditional logic, though accuracy may trail ensembles.</td></tr>
+      <tr><td>General tabular data with nonlinear interactions</td><td>Random forest</td><td>Strong default with limited preprocessing and robust variance reduction.</td></tr>
+      <tr><td>Medium-sized, high-dimensional data with a clear margin</td><td>Linear SVM</td><td>Often effective for sparse or engineered features; tune C and scale inputs.</td></tr>
+      <tr><td>Local geometry matters and data is modest</td><td>KNN</td><td>Flexible, intuitive, no parametric boundary assumption.</td></tr>
+      <tr><td>Complex nonlinear tabular problem</td><td>Forest, then gradient boosting</td><td>The next family to learn after this companion is boosted trees.</td></tr>
+    </tbody></table>
+    <div class="framework"><span class="lab">Thinking framework · baseline ladder</span><div class="title">Earn complexity.</div><p>Start with logistic regression. Add a tree to expose interactions. Add a forest to reduce variance. Use SVM or KNN when their geometry matches the data. Compare by cross-validation and operational constraints, not training accuracy.</p></div>
+  </section>
+
+  <section class="sec" id="workflow" data-track>
+    <div class="sec-head"><span class="sec-num">6.3</span><h3 class="sec-title">A production classification workflow</h3></div>
+    <ol class="list"><li><strong>Define the positive class</strong> and the business action it triggers.</li><li><strong>Choose the split strategy</strong> before feature engineering: random, grouped, or time-based.</li><li><strong>Build a leakage-safe preprocessing pipeline.</strong></li><li><strong>Train a simple baseline</strong> and a naive reference.</li><li><strong>Use cross-validation</strong> with metrics matching the error costs.</li><li><strong>Tune hyperparameters</strong> only on training/validation data.</li><li><strong>Calibrate probabilities</strong> when decisions depend on risk estimates.</li><li><strong>Select a threshold</strong> using cost, capacity, recall, or precision constraints.</li><li><strong>Evaluate by slices</strong>: geography, customer segment, class rarity, time period.</li><li><strong>Monitor drift</strong>, calibration, threshold outcomes, and delayed labels after deployment.</li></ol>
+    <div class="pull">A classification model is not finished when it predicts a label. It is finished when the decision process is measurable, reproducible, and monitored.</div>
+  </section>
+
+  <section class="sec" id="final-check" data-track>
+    <div class="sec-head"><span class="sec-num">6.4</span><h3 class="sec-title">Final checkpoint</h3></div>
+    <div class="check"><span class="lab">Explain before revealing</span>
+      <details><summary>Which algorithms here naturally create nonlinear boundaries without manually adding nonlinear features?</summary><p class="ans"><span class="k">Decision trees, random forests, KNN, and kernel SVMs.</span> Plain logistic regression and a linear SVM are linear in the supplied feature space.</p></details>
+      <details><summary>Which models are most sensitive to feature scaling?</summary><p class="ans"><span class="k">SVM and KNN are especially sensitive.</span> Logistic regression also generally benefits for optimisation and regularisation comparability. Trees and forests are mostly scale-insensitive.</p></details>
+      <details><summary>Why is a random forest usually more stable than one decision tree?</summary><p class="ans">It averages many trees trained on different row samples and feature subsets. Averaging reduces variance when tree errors are not perfectly correlated.</p></details>
+      <details><summary>Which model should you always choose for classification?</summary><p class="ans"><span class="k">None.</span> Choose by data geometry, error costs, sample size, latency, interpretability, probability needs, and validated performance.</p></details>
+      <details><summary>What is the single most dangerous evaluation mistake?</summary><p class="ans">Allowing information from the future, test set, target, or duplicated entities to leak into training. Leakage can make every algorithm appear excellent while failing in production.</p></details>
+    </div>
+    <div class="carry"><span class="lab">Next companion</span><p>Unsupervised learning should begin by separating three goals: clustering, density discovery, and dimensionality reduction. Hierarchical clustering, DBSCAN, K-means, Gaussian mixtures, and PCA solve different problems despite often being taught together.</p></div>
+  </section>
+
+  <div class="footer-note">Built as a standalone learning artifact. Progress and open checkpoints remain in the browser. All simulations are educational implementations intended to expose model behaviour rather than replace production libraries.</div>
+</div></main>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fmt(v,d=2){return Number.isFinite(v)?v.toFixed(d):'—'}
+function pct(v){return Number.isFinite(v)?(100*v).toFixed(0)+'%':'—'}
+
+// Progress + active navigation
+const trackSections=$$('[data-track]');
+function updateProgress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?scrollY/max:0;
+  $('#progressFill').style.width=(p*100)+'%';$('#progressPct').textContent=Math.round(p*100)+'%';
+  let active=trackSections[0]?.id;
+  trackSections.forEach(s=>{if(s.getBoundingClientRect().top<170)active=s.id});
+  $$('.toc a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active));
+}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+$$('.check details').forEach((d,i)=>{const key='classification-check-'+i; if(localStorage.getItem(key)==='1')d.open=true; d.addEventListener('toggle',()=>localStorage.setItem(key,d.open?'1':'0'));});
+
+// Threshold lab
+const thresholdData=[
+  {p:.94,y:1,id:'T01'},{p:.86,y:1,id:'T02'},{p:.78,y:0,id:'T03'},{p:.69,y:1,id:'T04'},
+  {p:.61,y:0,id:'T05'},{p:.55,y:1,id:'T06'},{p:.46,y:0,id:'T07'},{p:.39,y:1,id:'T08'},
+  {p:.31,y:0,id:'T09'},{p:.24,y:0,id:'T10'},{p:.14,y:1,id:'T11'},{p:.07,y:0,id:'T12'}
+];
+function renderThreshold(){
+  const t=+$('#thrSlider').value;$('#thrVal').textContent=t.toFixed(2);
+  $('#thrMeaning').textContent=t<.4?'recall-first':t>.6?'precision-first':'balanced';
+  let tp=0,fp=0,tn=0,fn=0;
+  const rows=thresholdData.map(r=>{const pred=r.p>=t?1:0;if(pred&&r.y)tp++;else if(pred&&!r.y)fp++;else if(!pred&&!r.y)tn++;else fn++;
+    const state=pred===r.y?'correct':'error';
+    return `<div style="display:grid;grid-template-columns:52px 1fr 84px 90px;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px"><span class="mono">${r.id}</span><div style="height:10px;background:var(--rule);border-radius:999px;overflow:hidden"><div style="height:100%;width:${r.p*100}%;background:${r.y?'#a13c44':'#2d6e99'}"></div></div><span class="mono">p=${r.p.toFixed(2)}</span><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:${state==='correct'?'var(--green)':'var(--accent)'}">${pred?'REVIEW':'PASS'} · y=${r.y}</span></div>`;
+  }).join('');
+  $('#thresholdRows').innerHTML=rows;
+  const precision=tp/(tp+fp),recall=tp/(tp+fn);$('#mPrecision').textContent=pct(precision);$('#mRecall').textContent=pct(recall);$('#mFP').textContent=fp;$('#mFN').textContent=fn;
+}
+$('#thrSlider').addEventListener('input',renderThreshold);renderThreshold();
+
+// Shared drawing helpers
+function drawAxes(ctx,w,h){ctx.strokeStyle='#d8d4ca';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(44,h-36);ctx.lineTo(w-18,h-36);ctx.moveTo(44,18);ctx.lineTo(44,h-36);ctx.stroke();ctx.fillStyle='#8a877f';ctx.font='11px IBM Plex Mono';ctx.fillText('x₁',w-38,h-15);ctx.fillText('x₂',18,30);}
+function xy(p,w,h){return [44+p.x*(w-64),h-36-p.y*(h-58)]}
+function drawPoint(ctx,p,w,h,r=6,alpha=1,ring=false){const [x,y]=xy(p,w,h);ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=p.yc===0?'#2d6e99':'#a13c44';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();if(ring){ctx.beginPath();ctx.arc(x,y,r+4,0,Math.PI*2);ctx.strokeStyle='#e0a93b';ctx.lineWidth=2.5;ctx.stroke();}ctx.globalAlpha=1;}
+
+// Tree split explorer dataset
+const treePts=[
+{x:.12,y:.20,yc:0},{x:.20,y:.35,yc:0},{x:.26,y:.62,yc:1},{x:.31,y:.25,yc:0},{x:.35,y:.72,yc:1},{x:.41,y:.58,yc:1},{x:.47,y:.32,yc:0},{x:.54,y:.70,yc:1},{x:.58,y:.43,yc:0},{x:.64,y:.78,yc:1},{x:.70,y:.26,yc:0},{x:.74,y:.61,yc:1},{x:.80,y:.36,yc:0},{x:.84,y:.73,yc:1},{x:.89,y:.52,yc:1},{x:.91,y:.18,yc:0}
+];
+function gini(arr){if(!arr.length)return 0;const p=arr.reduce((s,d)=>s+d.yc,0)/arr.length;return 1-p*p-(1-p)*(1-p)}
+function renderTreeSplit(){
+  const c=$('#treeCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,feat=+$('#treeFeature').value,t=+$('#treeThreshold').value/100;$('#treeThrVal').textContent=t.toFixed(2);ctx.clearRect(0,0,w,h);drawAxes(ctx,w,h);
+  const pos=feat===0?44+t*(w-64):h-36-t*(h-58);ctx.fillStyle='rgba(124,33,40,.06)';if(feat===0)ctx.fillRect(44,18,pos-44,h-54);else ctx.fillRect(44,pos,w-62,h-36-pos);
+  ctx.strokeStyle='#7c2128';ctx.setLineDash([7,5]);ctx.lineWidth=2;ctx.beginPath();if(feat===0){ctx.moveTo(pos,18);ctx.lineTo(pos,h-36);}else{ctx.moveTo(44,pos);ctx.lineTo(w-18,pos);}ctx.stroke();ctx.setLineDash([]);
+  treePts.forEach(p=>drawPoint(ctx,p,w,h));
+  const left=treePts.filter(p=>(feat===0?p.x:p.y)<t),right=treePts.filter(p=>(feat===0?p.x:p.y)>=t),pg=gini(treePts),lg=gini(left),rg=gini(right),weighted=(left.length/treePts.length)*lg+(right.length/treePts.length)*rg;
+  $('#parentGini').textContent=fmt(pg,3);$('#leftGini').textContent=fmt(lg,3);$('#rightGini').textContent=fmt(rg,3);$('#giniGain').textContent=fmt(pg-weighted,3);
+}
+$('#treeFeature').addEventListener('change',renderTreeSplit);$('#treeThreshold').addEventListener('input',renderTreeSplit);renderTreeSplit();
+
+// Forest voting lab
+let forestRun=1;
+function renderForestVotes(){
+  const rules=[['tenure < 7m','complaints > 2'],['usage < 4/wk','plan = basic'],['support calls > 3','tenure < 12m'],['payment delay','usage falling'],['complaints > 1','NPS < 6'],['tenure < 9m','discount expired'],['login gap > 14d','plan = basic'],['usage trend down','support calls > 2'],['NPS < 5','payment delay']];
+  let yes=0;const html=rules.map((r,i)=>{const base=[1,1,0,1,0,1,1,0,1][i];const flip=((forestRun*17+i*13)%11)<2?1:0;const pred=base^flip;if(pred)yes++;return `<div class="vote-card"><div class="tree">TREE ${String(i+1).padStart(2,'0')}</div><div class="pred" style="color:${pred?'#a13c44':'#2d6e99'}">${pred?'CHURN':'STAY'}</div><div class="why">${r[0]}<br>${r[1]}</div></div>`}).join('');
+  const no=9-yes;$('#voteGrid').innerHTML=html;$('#voteYes').textContent=yes;$('#voteNo').textContent=no;$('#voteProb').textContent=(yes/9).toFixed(2);$('#voteClass').textContent=yes>=5?'CHURN':'STAY';$('#forestSummary').textContent='forest seed '+forestRun;
+}
+$('#rerunForest').addEventListener('click',()=>{forestRun++;renderForestVotes()});renderForestVotes();
+
+// SVM conceptual lab
+const svmPts=[{x:.16,y:.26,yc:0},{x:.23,y:.44,yc:0},{x:.28,y:.63,yc:0},{x:.37,y:.36,yc:0},{x:.44,y:.66,yc:0},{x:.49,y:.48,yc:1},{x:.58,y:.32,yc:1},{x:.63,y:.60,yc:1},{x:.72,y:.43,yc:1},{x:.80,y:.67,yc:1},{x:.87,y:.30,yc:1}];
+function renderSvmConcept(){
+  const c=$('#svmCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,v=+$('#cSlider').value/100;const C=Math.exp((v-.5)*4);$('#cVal').textContent=C.toFixed(2);$('#cMeaning').textContent=v<.35?'wide margin':v>.65?'violation-averse':'balanced';ctx.clearRect(0,0,w,h);drawAxes(ctx,w,h);
+  const center=.49+(v-.5)*.055, margin=.18-v*.11;
+  function lineX(xn,offset=0){return 44+(center+offset+0.12*(xn-.5))*(w-64)}
+  const yTop=18,yBottom=h-36;ctx.fillStyle='rgba(145,108,35,.10)';ctx.beginPath();ctx.moveTo(lineX(0,-margin),yBottom);ctx.lineTo(lineX(1,-margin),yTop);ctx.lineTo(lineX(1,margin),yTop);ctx.lineTo(lineX(0,margin),yBottom);ctx.closePath();ctx.fill();
+  [-margin,0,margin].forEach((off,i)=>{ctx.strokeStyle=i===1?'#17150f':'#916c23';ctx.lineWidth=i===1?2.5:1.5;ctx.setLineDash(i===1?[]:[6,5]);ctx.beginPath();ctx.moveTo(lineX(0,off),yBottom);ctx.lineTo(lineX(1,off),yTop);ctx.stroke();});ctx.setLineDash([]);
+  svmPts.forEach((p,i)=>drawPoint(ctx,p,w,h,6,1,i===4||i===5||i===6));
+}
+$('#cSlider').addEventListener('input',renderSvmConcept);renderSvmConcept();
+
+// KNN lab
+const knnPts=[{x:.12,y:.18,yc:0},{x:.20,y:.31,yc:0},{x:.24,y:.52,yc:0},{x:.34,y:.22,yc:0},{x:.38,y:.44,yc:0},{x:.30,y:.72,yc:1},{x:.45,y:.68,yc:1},{x:.55,y:.78,yc:1},{x:.62,y:.62,yc:1},{x:.70,y:.74,yc:1},{x:.72,y:.38,yc:0},{x:.82,y:.28,yc:0},{x:.84,y:.54,yc:1},{x:.90,y:.72,yc:1},{x:.56,y:.34,yc:0},{x:.47,y:.52,yc:1}];
+let queryPt={x:.58,y:.49};
+function dist(a,b,m){return m==='manhattan'?Math.abs(a.x-b.x)+Math.abs(a.y-b.y):Math.hypot(a.x-b.x,a.y-b.y)}
+function renderKnn(){
+  const c=$('#knnCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,k=+$('#kSlider').value,m=$('#distanceMetric').value;$('#kVal').textContent=k;const ranked=knnPts.map((p,i)=>({p,i,d:dist(p,queryPt,m)})).sort((a,b)=>a.d-b.d),near=ranked.slice(0,k),set=new Set(near.map(d=>d.i));ctx.clearRect(0,0,w,h);drawAxes(ctx,w,h);
+  knnPts.forEach((p,i)=>drawPoint(ctx,p,w,h,6,set.has(i)?1:.35,set.has(i)));
+  const [qx,qy]=xy(queryPt,w,h);ctx.beginPath();ctx.arc(qx,qy,8,0,Math.PI*2);ctx.fillStyle='#17150f';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#17150f';ctx.font='11px IBM Plex Mono';ctx.fillText('query',qx+11,qy-10);
+  let n1=near.reduce((s,d)=>s+d.p.yc,0),n0=k-n1;$('#knn0').textContent=n0;$('#knn1').textContent=n1;const pred=n1>n0?1:0;$('#knnPred').textContent='CLASS '+pred;$('#knnConf').textContent=pct(Math.max(n0,n1)/k);
+}
+$('#kSlider').addEventListener('input',renderKnn);$('#distanceMetric').addEventListener('change',renderKnn);$('#knnCanvas').addEventListener('click',e=>{const r=e.target.getBoundingClientRect();queryPt.x=clamp((e.clientX-r.left)/r.width,0,1);queryPt.y=clamp(1-(e.clientY-r.top)/r.height,0,1);renderKnn()});renderKnn();
+
+// Deterministic RNG
+function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+let dataSeed=42, boundaryData=[];
+function normal(rng){let u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function generateData(type,seed){const rng=mulberry32(seed),pts=[];if(type==='linear'){
+  for(let i=0;i<90;i++){const x=rng(),y=rng(),score=x+.75*y+.12*normal(rng)-.88;pts.push({x,y,yc:score>0?1:0});}
+}else if(type==='xor'){
+  for(let i=0;i<100;i++){let x=rng(),y=rng(),yc=((x>.5)^(y>.5))?1:0;if(rng()<.08)yc=1-yc;pts.push({x,y,yc});}
+}else if(type==='circle'){
+  for(let i=0;i<100;i++){const x=rng(),y=rng(),rr=Math.hypot(x-.5,y-.5),yc=rr>.27?1:0;pts.push({x,y,yc:rng()<.05?1-yc:yc});}
+}else{
+  for(let i=0;i<100;i++){const c=i<50?0:1,t=rng()*Math.PI;let x,y;if(c===0){x=.18+.48*(t/Math.PI)+.035*normal(rng);y=.58+.22*Math.sin(t)+.035*normal(rng);}else{x=.38+.48*(t/Math.PI)+.035*normal(rng);y=.43-.22*Math.sin(t)+.035*normal(rng);}pts.push({x:clamp(x,0,1),y:clamp(y,0,1),yc:c});}
+}return pts;}
+function stats(data){const mx=data.reduce((s,p)=>s+p.x,0)/data.length,my=data.reduce((s,p)=>s+p.y,0)/data.length;const sx=Math.sqrt(data.reduce((s,p)=>s+(p.x-mx)**2,0)/data.length)||1,sy=Math.sqrt(data.reduce((s,p)=>s+(p.y-my)**2,0)/data.length)||1;return{mx,my,sx,sy}}
+
+// Logistic
+function trainLogistic(data,lambda=.05,steps=900,lr=.12){const st=stats(data);let w=[0,0],b=0;for(let it=0;it<steps;it++){let gw=[0,0],gb=0;for(const p of data){const x=[(p.x-st.mx)/st.sx,(p.y-st.my)/st.sy],z=b+w[0]*x[0]+w[1]*x[1],pr=1/(1+Math.exp(-clamp(z,-30,30))),e=pr-p.yc;gw[0]+=e*x[0];gw[1]+=e*x[1];gb+=e;}w[0]-=lr*(gw[0]/data.length+lambda*w[0]);w[1]-=lr*(gw[1]/data.length+lambda*w[1]);b-=lr*gb/data.length;}return{predict:(p)=>{const z=b+w[0]*(p.x-st.mx)/st.sx+w[1]*(p.y-st.my)/st.sy;return 1/(1+Math.exp(-clamp(z,-30,30)));}}}
+
+// Tree / Forest
+function nodeGini(rows){return gini(rows)}
+function majority(rows){return rows.reduce((s,p)=>s+p.yc,0)/rows.length}
+function buildTree(rows,depth,maxDepth,minLeaf,rng,randomFeature){
+  const prob=majority(rows);if(depth>=maxDepth||rows.length<minLeaf*2||nodeGini(rows)<1e-8)return{leaf:true,prob};
+  const features=randomFeature?[Math.floor(rng()*2)]:[0,1];let best=null,parent=nodeGini(rows);
+  for(const f of features){const vals=[...new Set(rows.map(p=>f===0?p.x:p.y))].sort((a,b)=>a-b);for(let i=1;i<vals.length;i++){const t=(vals[i-1]+vals[i])/2;const l=rows.filter(p=>(f===0?p.x:p.y)<t),r=rows.filter(p=>(f===0?p.x:p.y)>=t);if(l.length<minLeaf||r.length<minLeaf)continue;const imp=(l.length/rows.length)*nodeGini(l)+(r.length/rows.length)*nodeGini(r),gain=parent-imp;if(!best||gain>best.gain)best={f,t,l,r,gain};}}
+  if(!best||best.gain<1e-6)return{leaf:true,prob};return{leaf:false,f:best.f,t:best.t,left:buildTree(best.l,depth+1,maxDepth,minLeaf,rng,randomFeature),right:buildTree(best.r,depth+1,maxDepth,minLeaf,rng,randomFeature),prob};
+}
+function treePredict(n,p){if(n.leaf)return n.prob;return treePredict((n.f===0?p.x:p.y)<n.t?n.left:n.right,p)}
+function trainTree(data,maxDepth=4,minLeaf=3){const t=buildTree(data,0,maxDepth,minLeaf,mulberry32(9),false);return{predict:p=>treePredict(t,p)}}
+function trainForest(data,nTrees=25,maxDepth=5,minLeaf=2){const rng=mulberry32(dataSeed+777);const trees=[];for(let i=0;i<nTrees;i++){const boot=Array.from({length:data.length},()=>data[Math.floor(rng()*data.length)]);trees.push(buildTree(boot,0,maxDepth,minLeaf,rng,true));}return{predict:p=>trees.reduce((s,t)=>s+treePredict(t,p),0)/trees.length}}
+
+// Linear SVM via SGD on hinge loss
+function trainSvm(data,C=1,epochs=700,lr=.02){const st=stats(data);let w=[0,0],b=0;for(let ep=0;ep<epochs;ep++){const eta=lr/(1+ep*.003);for(let i=0;i<data.length;i++){const p=data[(i*37+ep*11)%data.length],x=[(p.x-st.mx)/st.sx,(p.y-st.my)/st.sy],y=p.yc?1:-1,margin=y*(w[0]*x[0]+w[1]*x[1]+b);w[0]*=(1-eta);w[1]*=(1-eta);if(margin<1){w[0]+=eta*C*y*x[0];w[1]+=eta*C*y*x[1];b+=eta*C*y;}}}return{predict:p=>{const z=w[0]*(p.x-st.mx)/st.sx+w[1]*(p.y-st.my)/st.sy+b;return 1/(1+Math.exp(-2*clamp(z,-20,20)));}}}
+function trainKnn(data,k=7,metric='euclidean'){return{predict:p=>{const a=data.map(q=>({q,d:dist(q,p,metric)})).sort((u,v)=>u.d-v.d).slice(0,k);return a.reduce((s,z)=>s+z.q.yc,0)/k;}}}
+
+const modelInfo={
+ logistic:{family:'one linear hyperplane',scale:'recommended',limit:'misses raw nonlinear structure',lesson:'On XOR, circles, and moons, logistic regression cannot bend. Feature engineering changes the space; the basic algorithm does not.'},
+ tree:{family:'axis-aligned rectangles',scale:'not required',limit:'high variance',lesson:'A tree can fit nonlinear interactions, but depth can create tiny memorised rectangles. Compare depth 2 with depth 8.'},
+ forest:{family:'averaged tree regions',scale:'not required',limit:'less interpretable',lesson:'The forest smooths the instability of individual trees. More trees stabilise the vote; depth still controls complexity.'},
+ svm:{family:'maximum-margin line',scale:'required',limit:'linear unless kernelised',lesson:'This lab uses a linear SVM. It behaves like a margin-focused linear boundary and therefore fails on strongly nonlinear datasets.'},
+ knn:{family:'local neighbourhoods',scale:'required',limit:'slow and weak in high dimensions',lesson:'KNN bends around local evidence. Small k creates a jagged boundary; large k smooths away local structure.'}
+};
+function hyperHtml(model){if(model==='logistic')return `<div class="control-group"><div class="cg-label"><span>L2 regularisation</span><span id="hVal">0.05</span></div><input id="hyperSlider" type="range" min="0" max="100" value="30"></div><div class="control-group"><div class="cg-label"><span>Effect</span><span>coefficient shrinkage</span></div><div style="font-size:14px;color:var(--soft)">Higher values prefer a flatter linear boundary.</div></div>`;
+if(model==='tree')return `<div class="control-group"><div class="cg-label"><span>Maximum depth</span><span id="hVal">4</span></div><input id="hyperSlider" type="range" min="1" max="9" value="4"></div><div class="control-group"><div class="cg-label"><span>Effect</span><span>number of local questions</span></div><div style="font-size:14px;color:var(--soft)">Greater depth creates more rectangular regions.</div></div>`;
+if(model==='forest')return `<div class="control-group"><div class="cg-label"><span>Number of trees</span><span id="hVal">25</span></div><input id="hyperSlider" type="range" min="5" max="75" step="5" value="25"></div><div class="control-group"><div class="cg-label"><span>Effect</span><span>vote stability</span></div><div style="font-size:14px;color:var(--soft)">More trees reduce Monte Carlo variation, not structural bias.</div></div>`;
+if(model==='svm')return `<div class="control-group"><div class="cg-label"><span>C</span><span id="hVal">1.00</span></div><input id="hyperSlider" type="range" min="0" max="100" value="50"></div><div class="control-group"><div class="cg-label"><span>Effect</span><span>margin violations</span></div><div style="font-size:14px;color:var(--soft)">Higher C pushes harder to classify training points correctly.</div></div>`;
+return `<div class="control-group"><div class="cg-label"><span>Neighbours k</span><span id="hVal">7</span></div><input id="hyperSlider" type="range" min="1" max="25" step="2" value="7"></div><div class="control-group"><div class="cg-label"><span>Effect</span><span>local smoothness</span></div><div style="font-size:14px;color:var(--soft)">Small k is flexible; large k is smoother.</div></div>`;}
+function getModel(){const m=$('#modelSel').value,v=+$('#hyperSlider').value;let model;if(m==='logistic'){const lam=.001+Math.pow(v/100,2)*.5;$('#hVal').textContent=lam.toFixed(3);model=trainLogistic(boundaryData,lam);}else if(m==='tree'){const d=v;$('#hVal').textContent=d;model=trainTree(boundaryData,d,2);}else if(m==='forest'){const n=v;$('#hVal').textContent=n;model=trainForest(boundaryData,n,5,2);}else if(m==='svm'){const C=Math.exp((v/100-.5)*4);$('#hVal').textContent=C.toFixed(2);model=trainSvm(boundaryData,C);}else{const k=v;$('#hVal').textContent=k;model=trainKnn(boundaryData,k,'euclidean');}return model;}
+function renderBoundary(){
+  const c=$('#boundaryCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,model=getModel(),m=$('#modelSel').value,info=modelInfo[m];ctx.clearRect(0,0,w,h);
+  const left=44,top=18,pw=w-64,ph=h-58,step=9;for(let px=0;px<pw;px+=step){for(let py=0;py<ph;py+=step){const p={x:px/pw,y:1-py/ph},pr=model.predict(p);ctx.fillStyle=pr>=.5?'rgba(161,60,68,.15)':'rgba(45,110,153,.15)';ctx.fillRect(left+px,top+py,step+1,step+1);}}
+  drawAxes(ctx,w,h);boundaryData.forEach(p=>drawPoint(ctx,p,w,h,5.5));const acc=boundaryData.reduce((s,p)=>s+((model.predict(p)>=.5)==p.yc),0)/boundaryData.length;$('#trainAcc').textContent=pct(acc);$('#boundaryFamily').textContent=info.family;$('#scaleNeed').textContent=info.scale;$('#modelLimit').textContent=info.limit;$('#boundaryLessonText').textContent=info.lesson;
+}
+function setupBoundary(){boundaryData=generateData($('#datasetSel').value,dataSeed);$('#modelHyper').innerHTML=hyperHtml($('#modelSel').value);$('#hyperSlider').addEventListener('input',renderBoundary);renderBoundary();}
+$('#datasetSel').addEventListener('change',setupBoundary);$('#modelSel').addEventListener('change',setupBoundary);$('#regenerate').addEventListener('click',()=>{dataSeed+=17;setupBoundary()});setupBoundary();
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 — Scalars, Vectors, Matrices, and Tensors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff;--ink:#17150f;--soft:#52504a;--muted:#8a877f;--rule:#e7e4dc;--rule-strong:#cfccc2;
+  --accent:#7c2128;--tint:#fbf7f6;--tint2:#faf9f6;--green:#3d6b3d;--green-bg:#f4faf4;
+  --blue:#24506d;--blue-bg:#f3f8fb;--gold:#916c23;--gold-bg:#fbf8ef;--maxread:790px;--toc:295px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+code,pre,.mono{font-family:"IBM Plex Mono",monospace}.shell{display:grid;grid-template-columns:var(--toc) minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:42px 27px 60px 36px;border-right:1px solid var(--rule);background:rgba(255,255,255,.97);z-index:10}
+main{padding:48px 68px 190px;min-width:0}.col{max-width:var(--maxread);margin:auto}
+.brandmark{font:10.5px "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.progress-box{border:1px solid var(--rule);padding:12px 13px;margin:0 0 22px;background:var(--tint2);border-radius:4px}.progress-label{display:flex;justify-content:space-between;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.progress-track{height:5px;background:var(--rule);border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--accent)}
+.toc ol{list-style:none;margin:0;padding:0}.toc .part{font:10.5px "IBM Plex Mono",monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}.toc a{display:block;text-decoration:none;color:var(--soft);font-size:14px;line-height:1.38;padding:4px 0 4px 14px;border-left:2px solid transparent;margin-left:-2px}.toc a:hover{color:var(--ink)}.toc a.active{color:var(--ink);border-left-color:var(--accent)}.toc .n{font:10.5px "IBM Plex Mono",monospace;color:var(--muted);margin-right:7px}
+.masthead{margin:8px 0 0}.kicker{font:11px "IBM Plex Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin:0 0 21px}h1.title{font-size:54px;line-height:1.04;font-weight:600;letter-spacing:-.018em;margin:0 0 18px}.standfirst{font-size:22px;line-height:1.5;color:var(--soft);font-style:italic;margin:0 0 28px}.byline{font:11px "IBM Plex Mono",monospace;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;display:flex;flex-wrap:wrap;gap:6px 25px}.abstract{margin:36px 0 10px;padding-left:22px;border-left:2px solid var(--rule-strong);color:var(--soft);font-size:18px}.abstract .lead{font-variant:small-caps;letter-spacing:.05em;color:var(--ink)}
+.part-open{margin:92px 0 6px;padding-top:30px;border-top:1px solid var(--rule-strong)}.part-tag{font:11px "IBM Plex Mono",monospace;letter-spacing:.23em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}h2.part-title{font-size:35px;line-height:1.12;font-weight:600;margin:0 0 14px}.part-intro{color:var(--soft);font-size:19px;margin:0}
+section.sec{margin:54px 0 0;scroll-margin-top:28px}.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}.sec-num{font:13px "IBM Plex Mono",monospace;color:var(--accent);font-weight:500}.sec-title{font-size:26px;line-height:1.2;font-weight:600;margin:0}.lede{font-size:20px;color:var(--soft);margin:0 0 13px}h4{font-size:19px;margin:30px 0 7px}p{margin:0 0 16px}strong{font-weight:600}ul,ol.list{margin:0 0 18px;padding-left:1.25em}li{margin:0 0 7px}
+.pull{font-size:23px;line-height:1.42;font-weight:500;margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent)}
+.note,.plain,.carry,.ask,.warmup,.framework,.mini-task{margin:24px 0;padding:16px 20px;border:1px solid var(--rule);background:var(--tint2)}.ask,.warmup{border-left:3px solid var(--accent)}.carry{border-left:3px solid var(--green);background:var(--green-bg)}.framework{border-left:3px solid var(--gold);background:var(--gold-bg)}
+.lab{font:10px "IBM Plex Mono",monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}.q{font-style:italic;font-size:19px;margin:0}.gen{font-size:15.5px;color:var(--soft);margin:8px 0 0}.framework .title{font-size:21px;font-weight:600;margin:3px 0 7px}
+.equation{font:16px/1.8 "IBM Plex Mono",monospace;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 18px;margin:20px 0;overflow:auto}.accent{color:var(--accent)}.blue{color:var(--blue)}.green{color:var(--green)}.gold{color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.card{border:1px solid var(--rule);padding:16px 17px;background:#fff;border-radius:4px}.ct{font:11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}.cb{font-size:16.5px;color:var(--soft);line-height:1.55}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px}th,td{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}th{font:11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--tint2)}
+.sim{border:1px solid var(--rule-strong);border-radius:5px;margin:26px 0;background:#fff;overflow:hidden}.sim-head{padding:17px 20px;border-bottom:1px solid var(--rule);background:var(--tint2)}.sim-head h4{margin:2px 0 4px}.sim-head p{font-size:15.5px;color:var(--soft);margin:0}.sim-body{padding:18px 20px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin:0 0 17px}.controls label{font:11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}select,input,button,textarea{font-family:"IBM Plex Mono",monospace}select,input[type=number],input[type=text]{border:1px solid var(--rule-strong);padding:7px 9px;background:#fff;border-radius:3px;color:var(--ink)}input[type=range]{width:125px}button{border:1px solid var(--rule-strong);background:#fff;color:var(--ink);padding:8px 12px;border-radius:3px;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button.primary,button.active{background:var(--accent);border-color:var(--accent);color:#fff}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.metric{border:1px solid var(--rule);background:var(--tint2);padding:10px 12px}.metric .k{font:9.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.metric .v{font:18px "IBM Plex Mono",monospace;color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.canvas-wrap{border:1px solid var(--rule);background:#fff;border-radius:4px;overflow:auto;margin:14px 0}.canvas-wrap canvas{display:block;width:100%;height:auto;min-width:520px}.object-stage{min-height:260px;border:1px solid var(--rule);background:linear-gradient(#fff,#faf9f6);padding:22px;display:flex;align-items:center;justify-content:center;overflow:auto}.scalar-ball{width:110px;height:110px;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font:26px "IBM Plex Mono",monospace;background:var(--tint)}.vector-row,.matrix-grid,.tensor-slices{display:grid;gap:7px}.vector-row{grid-template-columns:repeat(var(--cols),52px)}.matrix-grid{grid-template-columns:repeat(var(--cols),52px)}.cell{width:52px;height:45px;border:1px solid var(--rule-strong);display:flex;align-items:center;justify-content:center;font:13px "IBM Plex Mono",monospace;background:#fff;border-radius:3px}.tensor-slices{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%}.slice{border:1px solid var(--rule-strong);padding:10px;background:#fff;box-shadow:7px 7px 0 var(--tint2)}.slice-title{font:10px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:7px}.slice .matrix-grid{justify-content:center}.shape-line{font:14px "IBM Plex Mono",monospace;background:var(--blue-bg);border-left:3px solid var(--blue);padding:11px 14px;margin:12px 0}.axis-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.axis-pill{font:11px "IBM Plex Mono",monospace;padding:5px 9px;border:1px solid var(--rule-strong);border-radius:99px;background:#fff}.axis-pill b{color:var(--accent)}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.flow .box{border:1px solid var(--rule);padding:12px 15px;background:#fff;font:13px "IBM Plex Mono",monospace}.flow .arrow{color:var(--accent);font-size:22px}
+.check{margin:26px 0;border:1px solid var(--rule-strong);background:#fbfaf7;padding:18px 22px 8px}.check details{border-top:1px solid var(--rule);padding:11px 0}.check details:first-of-type{border-top:0}.check summary{cursor:pointer;font-size:17px;font-weight:500}.check .ans{font-size:15.5px;color:var(--soft);margin:8px 0 0 0}.check .k{color:var(--accent);font-weight:600}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 13px}.option.correct{border-color:var(--green);background:var(--green-bg);color:var(--green)}.option.wrong{border-color:var(--accent);background:var(--tint);color:var(--accent)}.quiz-feedback{font-size:16px;margin-top:9px;color:var(--soft)}textarea{width:100%;min-height:180px;padding:13px;border:1px solid var(--rule-strong);font-family:"Newsreader",serif;font-size:17px;line-height:1.5}.save-state{font:11px "IBM Plex Mono",monospace;color:var(--muted);margin-top:7px}.footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--rule-strong);font-size:15px;color:var(--muted)}
+@media(max-width:980px){.shell{grid-template-columns:1fr}nav.toc{display:none}main{padding:35px 24px 120px}.col{max-width:760px}}@media(max-width:640px){body{font-size:18px}h1.title{font-size:41px}.cards,.metric-grid{grid-template-columns:1fr}.controls{align-items:flex-start}.vector-row,.matrix-grid{--cols:3!important}.cell{width:48px}.object-stage{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="toc">
+<p class="brandmark">AI Journey · Day 02</p>
+<div class="progress-box"><div class="progress-label"><span>Reading progress</span><span id="progressText">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+<ol>
+<li class="part">Foundation</li>
+<li><a href="#promise"><span class="n">0.1</span>The representation problem</a></li>
+<li><a href="#four-words"><span class="n">0.2</span>Rank, shape, size, dimension</a></li>
+<li class="part">The four objects</li>
+<li><a href="#scalar"><span class="n">1.1</span>Scalar</a></li>
+<li><a href="#vector"><span class="n">1.2</span>Vector</a></li>
+<li><a href="#matrix"><span class="n">1.3</span>Matrix</a></li>
+<li><a href="#tensor"><span class="n">1.4</span>Tensor</a></li>
+<li><a href="#object-lab"><span class="n">1.5</span>Object laboratory</a></li>
+<li class="part">Operations</li>
+<li><a href="#vector-ops"><span class="n">2.1</span>Vector geometry</a></li>
+<li><a href="#dot-lab"><span class="n">2.2</span>Dot-product laboratory</a></li>
+<li><a href="#matmul"><span class="n">2.3</span>Matrix multiplication</a></li>
+<li><a href="#transform-lab"><span class="n">2.4</span>Transformation laboratory</a></li>
+<li><a href="#shape-lab"><span class="n">2.5</span>Shape checker</a></li>
+<li class="part">AI representations</li>
+<li><a href="#modalities"><span class="n">3.1</span>Data modalities</a></li>
+<li><a href="#batch"><span class="n">3.2</span>The batch axis</a></li>
+<li><a href="#axes"><span class="n">3.3</span>Axes carry meaning</a></li>
+<li><a href="#failures"><span class="n">3.4</span>Failure modes</a></li>
+<li class="part">Practice</li>
+<li><a href="#project"><span class="n">4.1</span>Mini project</a></li>
+<li><a href="#mastery"><span class="n">4.2</span>Mastery check</a></li>
+<li><a href="#tomorrow"><span class="n">4.3</span>Carry into Day 3</a></li>
+</ol>
+</nav>
+<main><div class="col">
+<header class="masthead">
+<p class="kicker">Mathematical foundations · representation layer</p>
+<h1 class="title">Scalars, vectors,<br>matrices, and tensors</h1>
+<p class="standfirst">The objects are simple. The difficult—and useful—part is learning what every axis means, which operations preserve that meaning, and how an AI system turns reality into shapes it can transform.</p>
+<div class="byline"><span>Day 02</span><span>4 object types</span><span>4 interactive laboratories</span><span>From tabular data to GPT</span></div>
+<div class="abstract"><p><span class="lead">Learning promise.</span> By the end, you will be able to inspect a mathematical object, state its rank, shape and size, explain what each axis represents, predict whether an operation is legal, and map tabular data, images, time series and language into tensor shapes.</p></div>
+</header>
+
+<div class="part-open"><p class="part-tag">Part Zero</p><h2 class="part-title">The representation problem</h2><p class="part-intro">Before a model can learn from reality, reality must be organised into mathematical objects.</p></div>
+<section class="sec" id="promise" data-track>
+<div class="sec-head"><span class="sec-num">0.1</span><h3 class="sec-title">A model never sees a customer, image, sentence, or machine</h3></div>
+<p class="lede">It sees organised numbers and the structure implied by their axes.</p>
+<p>A churn model does not see a customer. It may see <code>[tenure, usage, complaints, balance]</code>. A vision model does not see a dog. It sees pixel intensities arranged by height, width, and colour channel. GPT does not see a sentence directly. It receives token representations arranged along a sequence axis.</p>
+<div class="warmup"><span class="lab">Answer before reading on</span><p class="q">Two arrays contain exactly the same 12 numbers. One is shaped <code>(3,4)</code>; the other <code>(2,2,3)</code>. Are they the same representation?</p></div>
+<p>No. They have the same <em>size</em>, but different axes and therefore different structural meaning. The first could represent three examples with four features. The second could represent two small images with two rows and three channels.</p>
+<p class="pull">Values tell the model what is present. Shape tells it how the values are organised.</p>
+<div class="framework"><span class="lab">Thinking framework · #1</span><div class="title">Every axis is a claim about the world.</div><p>When you create an array, you are not only storing numbers. You are declaring which values belong together and which distinctions the model should preserve.</p></div>
+</section>
+<section class="sec" id="four-words" data-track>
+<div class="sec-head"><span class="sec-num">0.2</span><h3 class="sec-title">Four words you must keep separate</h3></div>
+<table><thead><tr><th>Word</th><th>Meaning</th><th>Example for shape (2,3,4)</th></tr></thead><tbody>
+<tr><td><strong>Rank</strong></td><td>Number of axes</td><td>3</td></tr>
+<tr><td><strong>Shape</strong></td><td>Length of every axis, in order</td><td>(2,3,4)</td></tr>
+<tr><td><strong>Size</strong></td><td>Total stored values</td><td>2×3×4 = 24</td></tr>
+<tr><td><strong>Dimension</strong></td><td>Context-sensitive: often one axis length or vector-space dimensionality</td><td>Axis 2 has dimension 4</td></tr>
+</tbody></table>
+<div class="note"><span class="lab">Language warning</span><p>Libraries sometimes use <code>ndim</code> for rank, while people say “a 768-dimensional embedding” to mean a vector of shape <code>(768,)</code>. Always ask what the word refers to.</p></div>
+</section>
+
+<div class="part-open"><p class="part-tag">Part One</p><h2 class="part-title">The four objects</h2><p class="part-intro">They are not four unrelated definitions. Each adds another organising axis.</p></div>
+<section class="sec" id="scalar" data-track>
+<div class="sec-head"><span class="sec-num">1.1</span><h3 class="sec-title">Scalar: one value, no axis</h3></div>
+<p class="lede">A scalar answers one quantitative question.</p>
+<div class="cards"><div class="card"><div class="ct">Examples</div><div class="cb">Temperature 31°C, loss 0.42, learning rate 0.001, fraud probability 0.87.</div></div><div class="card"><div class="ct">Shape language</div><div class="cb">Rank 0. Shape is commonly written <code>()</code>. Size is 1.</div></div></div>
+<div class="equation"><span class="accent">x</span> = 4.7 &nbsp;&nbsp; x ∈ ℝ</div>
+<p>A scalar can describe one measurement, control the strength of an operation, or summarise many values. A model’s total loss is often a scalar even when it was computed from millions of predictions.</p>
+</section>
+<section class="sec" id="vector" data-track>
+<div class="sec-head"><span class="sec-num">1.2</span><h3 class="sec-title">Vector: an ordered collection along one axis</h3></div>
+<p class="lede">A vector is not merely a list. Its positions usually have stable meanings.</p>
+<div class="equation"><span class="blue">x</span> = [31, 4, 0.82, 1200] &nbsp;&nbsp; x ∈ ℝ⁴ &nbsp;&nbsp; shape=(4,)</div>
+<p>This could be one customer: age, number of products, usage rate, and balance. Reordering the values without reordering the model’s interpretation changes the example.</p>
+<div class="cards"><div class="card"><div class="ct">Feature vector</div><div class="cb">One entity described by several measured properties.</div></div><div class="card"><div class="ct">Embedding vector</div><div class="cb">One entity represented by learned coordinates in a latent space.</div></div><div class="card"><div class="ct">Probability vector</div><div class="cb">One score per possible class, often summing to one.</div></div><div class="card"><div class="ct">Parameter vector</div><div class="cb">Several learned coefficients stored as one object.</div></div></div>
+<div class="ask"><span class="lab">The question we ask</span><p class="q">What does each position mean, and are those meanings directly comparable?</p><p class="gen">A vector of metres, years and rupees may require scaling before distance-based operations make sense.</p></div>
+</section>
+<section class="sec" id="matrix" data-track>
+<div class="sec-head"><span class="sec-num">1.3</span><h3 class="sec-title">Matrix: two axes, usually rows and columns</h3></div>
+<p class="lede">Matrices can hold datasets and perform transformations.</p>
+<div class="equation"><span class="blue">X</span> ∈ ℝ<sup>n×d</sup> &nbsp;&nbsp; rows = examples &nbsp;&nbsp; columns = features</div>
+<table><thead><tr><th>Customer</th><th>Tenure</th><th>Usage</th><th>Complaints</th></tr></thead><tbody><tr><td>A</td><td>18</td><td>0.81</td><td>0</td></tr><tr><td>B</td><td>3</td><td>0.22</td><td>4</td></tr><tr><td>C</td><td>41</td><td>0.74</td><td>1</td></tr></tbody></table>
+<p>The same two-dimensional object can also be a transformation: a matrix <code>W</code> maps an input vector into a new vector. Context determines whether a matrix is data, parameters, similarities, probabilities, or something else.</p>
+<div class="framework"><span class="lab">Thinking framework · #2</span><div class="title">Shape alone does not determine semantics.</div><p>Two objects can both have shape <code>(100,20)</code> while one means 100 examples × 20 features and the other means 100 tokens × 20 embedding coordinates.</p></div>
+</section>
+<section class="sec" id="tensor" data-track>
+<div class="sec-head"><span class="sec-num">1.4</span><h3 class="sec-title">Tensor: the general n-axis object</h3></div>
+<p class="lede">In modern ML, “tensor” usually means a multidimensional numerical array.</p>
+<div class="cards"><div class="card"><div class="ct">Rank 3 image</div><div class="cb"><code>(height, width, channels)</code></div></div><div class="card"><div class="ct">Rank 3 time-series batch</div><div class="cb"><code>(batch, time, features)</code></div></div><div class="card"><div class="ct">Rank 3 token representation</div><div class="cb"><code>(batch, sequence, embedding)</code></div></div><div class="card"><div class="ct">Rank 4 image batch</div><div class="cb"><code>(batch, height, width, channels)</code></div></div></div>
+<p>Scalars, vectors, and matrices are all tensors of rank 0, 1, and 2. The word gives us one unified type while shape preserves the special structure.</p>
+<div class="note"><span class="lab">A deeper mathematical note</span><p>In mathematics, tensors have a richer coordinate-transformation definition. In practical deep-learning libraries, the term is commonly used for typed multidimensional arrays that support automatic differentiation and accelerated operations.</p></div>
+</section>
+<section class="sec" id="object-lab" data-track>
+<div class="sec-head"><span class="sec-num">1.5</span><h3 class="sec-title">Object laboratory: build the shape</h3></div>
+<p class="lede">Change rank and axis lengths. Watch rank, shape and total size update independently.</p>
+<div class="sim"><div class="sim-head"><span class="lab">Interactive representation builder</span><h4>One rule: each added axis organises the previous object</h4><p>For rank 4, the display shows selected 2D slices rather than every value.</p></div><div class="sim-body">
+<div class="controls"><label>Rank</label><select id="rankSelect"><option value="0">0 · scalar</option><option value="1">1 · vector</option><option value="2" selected>2 · matrix</option><option value="3">3 · tensor</option><option value="4">4 · batched tensor</option></select><label>Axis 0</label><input id="axis0" type="number" min="1" max="6" value="3"><label>Axis 1</label><input id="axis1" type="number" min="1" max="6" value="4"><label>Axis 2</label><input id="axis2" type="number" min="1" max="4" value="2"><label>Axis 3</label><input id="axis3" type="number" min="1" max="4" value="2"></div>
+<div class="metric-grid"><div class="metric"><div class="k">Rank</div><div class="v" id="objRank">2</div></div><div class="metric"><div class="k">Shape</div><div class="v" id="objShape">(3,4)</div></div><div class="metric"><div class="k">Size</div><div class="v" id="objSize">12</div></div><div class="metric"><div class="k">Typical reading</div><div class="v" id="objMeaning">rows × columns</div></div></div>
+<div class="object-stage" id="objectStage"></div><div class="shape-line" id="shapeNarrative"></div>
+</div></div>
+</section>
+
+<div class="part-open"><p class="part-tag">Part Two</p><h2 class="part-title">Operations are transformations with contracts</h2><p class="part-intro">The shape contract tells you what can interact and what the output must become.</p></div>
+<section class="sec" id="vector-ops" data-track>
+<div class="sec-head"><span class="sec-num">2.1</span><h3 class="sec-title">Vector operations reveal geometry</h3></div>
+<table><thead><tr><th>Operation</th><th>Meaning</th><th>Shape result</th></tr></thead><tbody><tr><td><code>x+y</code></td><td>Combine corresponding coordinates</td><td>Same vector shape</td></tr><tr><td><code>αx</code></td><td>Scale magnitude, preserve or reverse direction</td><td>Same vector shape</td></tr><tr><td><code>‖x‖</code></td><td>Measure length</td><td>Scalar</td></tr><tr><td><code>x·y</code></td><td>Measure directional alignment plus magnitude</td><td>Scalar</td></tr><tr><td><code>cos(x,y)</code></td><td>Measure angle-based similarity</td><td>Scalar in [−1,1]</td></tr></tbody></table>
+<div class="equation"><span class="accent">x·y</span> = Σᵢxᵢyᵢ &nbsp;&nbsp;&nbsp; <span class="blue">cos(x,y)</span> = (x·y)/(‖x‖‖y‖)</div>
+<p>The dot product appears throughout AI: linear models, neural layers, embedding search, attention scores, and similarity systems.</p>
+</section>
+<section class="sec" id="dot-lab" data-track>
+<div class="sec-head"><span class="sec-num">2.2</span><h3 class="sec-title">Dot-product laboratory: alignment versus magnitude</h3></div>
+<div class="sim"><div class="sim-head"><span class="lab">Interactive vector geometry</span><h4>Change two vectors in a 2D feature space</h4><p>The dot product mixes angle and length. Cosine similarity removes length.</p></div><div class="sim-body">
+<div class="controls"><label>x₁</label><input id="x1" type="range" min="-4" max="4" step=".1" value="3"><span id="x1v" class="mono">3.0</span><label>x₂</label><input id="x2" type="range" min="-4" max="4" step=".1" value="1"><span id="x2v" class="mono">1.0</span><label>y₁</label><input id="y1" type="range" min="-4" max="4" step=".1" value="2"><span id="y1v" class="mono">2.0</span><label>y₂</label><input id="y2" type="range" min="-4" max="4" step=".1" value="3"><span id="y2v" class="mono">3.0</span></div>
+<div class="metric-grid"><div class="metric"><div class="k">x·y</div><div class="v" id="dotValue">9.00</div></div><div class="metric"><div class="k">cosine</div><div class="v" id="cosValue">0.79</div></div><div class="metric"><div class="k">angle</div><div class="v" id="angleValue">37.9°</div></div><div class="metric"><div class="k">relation</div><div class="v" id="relationValue">similar</div></div></div>
+<div class="canvas-wrap"><canvas id="vectorCanvas" width="740" height="430"></canvas></div><div class="shape-line" id="dotNarrative"></div>
+</div></div>
+<div class="ask"><span class="lab">The question we ask</span><p class="q">Should similarity depend on magnitude, direction, or both?</p><p class="gen">Dot product often rewards large vectors. Cosine similarity focuses on direction. The right choice depends on what vector length means in the application.</p></div>
+</section>
+<section class="sec" id="matmul" data-track>
+<div class="sec-head"><span class="sec-num">2.3</span><h3 class="sec-title">Matrix multiplication: several weighted questions at once</h3></div>
+<p class="lede">Each row of a matrix takes one dot product with the input vector.</p>
+<div class="equation"><span class="accent">W</span> ∈ ℝ<sup>m×d</sup>, <span class="blue">x</span> ∈ ℝ<sup>d</sup> ⇒ <span class="green">Wx</span> ∈ ℝ<sup>m</sup></div>
+<p>If <code>x</code> contains four customer features and <code>W</code> has three rows, the transformation produces three new features. Each output coordinate asks a different learned weighted question about the same input.</p>
+<div class="flow"><div class="box">input x<br>(d,)</div><div class="arrow">→</div><div class="box">weights W<br>(m,d)</div><div class="arrow">→</div><div class="box">output h=Wx<br>(m,)</div></div>
+<div class="plain"><span class="lab">Read the contract</span><p>The inner dimensions match and disappear: <code>(m × d)(d × 1) = (m × 1)</code>. The outer dimensions survive.</p></div>
+</section>
+<section class="sec" id="transform-lab" data-track>
+<div class="sec-head"><span class="sec-num">2.4</span><h3 class="sec-title">Transformation laboratory: watch a matrix reshape space</h3></div>
+<div class="sim"><div class="sim-head"><span class="lab">Interactive 2×2 linear transformation</span><h4>Transform a vector and the coordinate grid around it</h4><p>Change the matrix. Observe scaling, rotation-like motion, shear, reflection, collapse, and determinant.</p></div><div class="sim-body">
+<div class="controls"><label>a</label><input id="m00" type="range" min="-2" max="2" step=".1" value="1"><span id="m00v" class="mono">1.0</span><label>b</label><input id="m01" type="range" min="-2" max="2" step=".1" value=".5"><span id="m01v" class="mono">0.5</span><label>c</label><input id="m10" type="range" min="-2" max="2" step=".1" value="0"><span id="m10v" class="mono">0.0</span><label>d</label><input id="m11" type="range" min="-2" max="2" step=".1" value="1"><span id="m11v" class="mono">1.0</span></div>
+<div class="controls"><label>x₁</label><input id="tx" type="range" min="-3" max="3" step=".1" value="2"><span id="txv" class="mono">2.0</span><label>x₂</label><input id="ty" type="range" min="-3" max="3" step=".1" value="1"><span id="tyv" class="mono">1.0</span><button id="identityBtn">Identity</button><button id="rotateBtn">90° rotation</button><button id="collapseBtn">Collapse axis</button></div>
+<div class="metric-grid"><div class="metric"><div class="k">Matrix</div><div class="v" id="matrixValue">[[1,.5],[0,1]]</div></div><div class="metric"><div class="k">Input</div><div class="v" id="inputVec">[2,1]</div></div><div class="metric"><div class="k">Output</div><div class="v" id="outputVec">[2.5,1]</div></div><div class="metric"><div class="k">Determinant</div><div class="v" id="detValue">1.00</div></div></div>
+<div class="canvas-wrap"><canvas id="transformCanvas" width="740" height="470"></canvas></div><div class="shape-line" id="transformNarrative"></div>
+</div></div>
+</section>
+<section class="sec" id="shape-lab" data-track>
+<div class="sec-head"><span class="sec-num">2.5</span><h3 class="sec-title">Shape checker: predict legality before code runs</h3></div>
+<div class="sim"><div class="sim-head"><span class="lab">Interactive matrix multiplication contract</span><h4>Can A multiply B?</h4><p>For <code>A(m,n) × B(p,q)</code>, multiplication is legal only when <code>n=p</code>.</p></div><div class="sim-body">
+<div class="controls"><label>m</label><input id="am" type="number" min="1" max="12" value="3"><label>n</label><input id="an" type="number" min="1" max="12" value="4"><label>p</label><input id="bp" type="number" min="1" max="12" value="4"><label>q</label><input id="bq" type="number" min="1" max="12" value="2"></div>
+<div class="metric-grid"><div class="metric"><div class="k">A shape</div><div class="v" id="aShape">(3,4)</div></div><div class="metric"><div class="k">B shape</div><div class="v" id="bShape">(4,2)</div></div><div class="metric"><div class="k">Contract</div><div class="v" id="contractValue">4 = 4</div></div><div class="metric"><div class="k">Output</div><div class="v" id="outShape">(3,2)</div></div></div>
+<div class="shape-line" id="shapeResult"></div>
+</div></div>
+</section>
+
+<div class="part-open"><p class="part-tag">Part Three</p><h2 class="part-title">How AI modalities become tensors</h2><p class="part-intro">The object type is generic. The axis semantics come from the data-generating process.</p></div>
+<section class="sec" id="modalities" data-track>
+<div class="sec-head"><span class="sec-num">3.1</span><h3 class="sec-title">One translator for tabular, images, sequences, and text</h3></div>
+<div class="sim"><div class="sim-head"><span class="lab">Modality-to-shape translator</span><h4>Select a data type</h4><p>Inspect what each axis means before thinking about the model.</p></div><div class="sim-body">
+<div class="controls"><button class="modality active" data-mode="tabular">Tabular</button><button class="modality" data-mode="image">Image</button><button class="modality" data-mode="timeseries">Time series</button><button class="modality" data-mode="text">Text embeddings</button><button class="modality" data-mode="graph">Graph features</button></div>
+<div id="modalityPanel"></div>
+</div></div>
+<table><thead><tr><th>Modality</th><th>One example</th><th>Batch</th></tr></thead><tbody><tr><td>Tabular</td><td><code>(features,)</code></td><td><code>(batch, features)</code></td></tr><tr><td>RGB image</td><td><code>(height, width, channels)</code></td><td><code>(batch, height, width, channels)</code></td></tr><tr><td>Time series</td><td><code>(time, features)</code></td><td><code>(batch, time, features)</code></td></tr><tr><td>Text embeddings</td><td><code>(sequence, embedding)</code></td><td><code>(batch, sequence, embedding)</code></td></tr><tr><td>Graph node features</td><td><code>(nodes, features)</code></td><td>Often variable-size or specially batched</td></tr></tbody></table>
+</section>
+<section class="sec" id="batch" data-track>
+<div class="sec-head"><span class="sec-num">3.2</span><h3 class="sec-title">The batch axis means independent examples processed together</h3></div>
+<p class="lede">Batching usually changes computational organisation, not the conceptual definition of one example.</p>
+<div class="equation">single image: <span class="blue">(224,224,3)</span><br>32 images: <span class="accent">(32,224,224,3)</span></div>
+<p>The model normally applies the same parameters to every batch element. This is efficient because hardware can perform many similar operations in parallel.</p>
+<div class="warmup"><span class="lab">Reason about meaning</span><p class="q">If the batch axis contains independent examples, should an ordinary image classifier mix information between image 7 and image 8?</p></div>
+<p>No. Operations should preserve example independence unless the architecture explicitly models cross-example relationships.</p>
+</section>
+<section class="sec" id="axes" data-track>
+<div class="sec-head"><span class="sec-num">3.3</span><h3 class="sec-title">Axes carry meaning, and order is part of the contract</h3></div>
+<p class="lede"><code>(batch, time, features)</code> and <code>(time, batch, features)</code> contain the same number of values but expose different conventions to operations.</p>
+<div class="cards"><div class="card"><div class="ct">Reduction</div><div class="cb"><code>mean(axis=0)</code> means something different depending on whether axis 0 is batch, time, or height.</div></div><div class="card"><div class="ct">Normalisation</div><div class="cb">Choosing which axes share statistics changes model behaviour.</div></div><div class="card"><div class="ct">Attention</div><div class="cb">The sequence axis determines which token positions interact.</div></div><div class="card"><div class="ct">Convolution</div><div class="cb">Channel-first and channel-last conventions require correct transposition.</div></div></div>
+<div class="framework"><span class="lab">Thinking framework · #3</span><div class="title">Never write a naked shape.</div><p>Write <code>(B,T,D)</code> and define <code>B=batch</code>, <code>T=time or tokens</code>, <code>D=features</code>. Named axes turn memory into reasoning.</p></div>
+</section>
+<section class="sec" id="failures" data-track>
+<div class="sec-head"><span class="sec-num">3.4</span><h3 class="sec-title">Six representation failures that produce believable bugs</h3></div>
+<table><thead><tr><th>Failure</th><th>What goes wrong</th><th>Diagnostic question</th></tr></thead><tbody>
+<tr><td>Shape mismatch</td><td>Operations are mechanically incompatible</td><td>Which inner dimensions should agree?</td></tr>
+<tr><td>Axis swap</td><td>Operation runs on the wrong semantic dimension</td><td>What does axis 0 mean here?</td></tr>
+<tr><td>Flattening too early</td><td>Spatial or temporal structure is erased</td><td>Which neighbourhood relationships are lost?</td></tr>
+<tr><td>Scale domination</td><td>Large-unit features dominate distances and dot products</td><td>Does magnitude carry meaning or merely units?</td></tr>
+<tr><td>Accidental broadcasting</td><td>A smaller object is repeated silently across an axis</td><td>Which values are being copied, and was that intended?</td></tr>
+<tr><td>Padding without a mask</td><td>Artificial positions influence sequence computation</td><td>How does the model distinguish data from padding?</td></tr>
+</tbody></table>
+<div class="pull">A tensor can have the correct numeric type, correct total size, and still represent the wrong world.</div>
+<div class="ask"><span class="lab">The question we ask</span><p class="q">Which relationships does this representation preserve, and which does it destroy?</p><p class="gen">This question connects linear algebra to feature engineering, CNNs, time-series windows, tokenisation, graph construction, RAG chunking, and memory systems.</p></div>
+</section>
+
+<div class="part-open"><p class="part-tag">Part Four</p><h2 class="part-title">Practice the representation lens</h2><p class="part-intro">The goal is to read shapes as system design, not just syntax.</p></div>
+<section class="sec" id="project" data-track>
+<div class="sec-head"><span class="sec-num">4.1</span><h3 class="sec-title">Mini project: design the tensors before the model</h3></div>
+<p class="lede">Choose one system: equipment-failure prediction, customer churn, demand forecasting, image quality inspection, document search, or chatbot conversation.</p>
+<div class="mini-task"><span class="lab">Your representation specification</span><ol class="list"><li>What constitutes one example?</li><li>What raw measurements exist?</li><li>What is one example’s shape?</li><li>What does each axis mean?</li><li>What is the batched shape?</li><li>Which axes may vary in length?</li><li>Where are masks or padding needed?</li><li>Which structure would flattening destroy?</li><li>Which operations will require scaling?</li><li>What should the final model output shape be?</li></ol><textarea id="projectNotes" placeholder="Example: One predictive-maintenance example contains 60 time steps × 8 sensor channels, so one example has shape (60,8)..."></textarea><div class="save-state" id="saveState">Saved automatically on this device.</div></div>
+</section>
+<section class="sec" id="mastery" data-track>
+<div class="sec-head"><span class="sec-num">4.2</span><h3 class="sec-title">Mastery check</h3></div>
+<div class="check"><span class="lab">Reveal checkpoints</span>
+<details><summary>A tensor has shape (32,100,768). What are its rank and size?</summary><p class="ans"><span class="k">Rank 3.</span> Size is 32×100×768 = 2,457,600 values. The semantics might be batch × tokens × embedding, but shape alone cannot prove that.</p></details>
+<details><summary>Can a (5,3) matrix multiply a (4,2) matrix?</summary><p class="ans"><span class="k">No.</span> The inner dimensions 3 and 4 do not match.</p></details>
+<details><summary>Why are a vector’s positions not interchangeable?</summary><p class="ans">Coordinates usually have assigned meanings. Swapping age and income while keeping the same model changes the represented example.</p></details>
+<details><summary>Why can flattening an image hurt learning?</summary><p class="ans">It removes explicit height-width neighbourhood structure. The values remain, but local spatial relationships become harder for the architecture to exploit.</p></details>
+</div>
+<div class="sim"><div class="sim-head"><span class="lab">Five-question quiz</span><h4>Choose the strongest answer</h4><p>Your best score is saved locally.</p></div><div class="sim-body" id="quizArea"></div></div>
+</section>
+<section class="sec" id="tomorrow" data-track>
+<div class="sec-head"><span class="sec-num">4.3</span><h3 class="sec-title">Carry into Day 3</h3></div>
+<p class="lede">Today gave us the objects. Day 3 gives them geometry.</p>
+<div class="cards"><div class="card"><div class="ct">Day 3</div><div class="cb"><strong>Coordinate systems, distance, and similarity.</strong> We will ask when Euclidean distance, Manhattan distance, dot products, and cosine similarity describe the relationship we actually care about.</div></div><div class="card"><div class="ct">Central experiment</div><div class="cb">Change feature scales and dimensions, then watch nearest neighbours and similarity rankings change.</div></div></div>
+<div class="framework"><span class="lab">Day-two final principle</span><div class="title">A shape is a compact architecture diagram.</div><p>It tells you how information is grouped, which axes can interact, which operations are legal, and what structure may be lost.</p></div>
+</section>
+<footer class="footer"><strong>AI Journey · Day 02 complete.</strong><br>Your project note, quiz score, and reading progress remain in this browser’s local storage.</footer>
+</div></main></div>
+<script>
+'use strict';
+const tracked=[...document.querySelectorAll('[data-track]')],tocLinks=[...document.querySelectorAll('.toc a')];
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight,p=max<=0?100:Math.max(0,Math.min(100,scrollY/max*100));progressFill.style.width=p.toFixed(1)+'%';progressText.textContent=Math.round(p)+'%'}
+const navObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-18% 0px -70% 0px'});tracked.forEach(x=>navObserver.observe(x));addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+// Object laboratory
+const meanings=['single value','positions','rows × columns','slices × rows × columns','batch × slices × rows × columns'];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function cellHtml(v){return `<div class="cell">${v}</div>`}
+function matrixHtml(rows,cols,offset=0){let h=`<div class="matrix-grid" style="--cols:${cols}">`;for(let i=0;i<rows*cols;i++)h+=cellHtml(offset+i+1);return h+'</div>'}
+function renderObject(){const rank=+rankSelect.value;const axes=[axis0,axis1,axis2,axis3].map(x=>clamp(+x.value||1,1,6));[axis0,axis1,axis2,axis3].forEach((el,i)=>el.disabled=i>=rank);const shape=rank===0?[]:axes.slice(0,rank),size=shape.reduce((a,b)=>a*b,1);objRank.textContent=rank;objShape.textContent=rank===0?'()':'('+shape.join(',')+(rank===1?',':'')+')';objSize.textContent=size;objMeaning.textContent=meanings[rank];let h='';if(rank===0)h='<div class="scalar-ball">7.2</div>';else if(rank===1){h=`<div class="vector-row" style="--cols:${axes[0]}">`;for(let i=0;i<axes[0];i++)h+=cellHtml(i+1);h+='</div>'}else if(rank===2)h=matrixHtml(axes[0],axes[1]);else{const slices=Math.min(rank===3?axes[0]:axes[0]*axes[1],4),rows=rank===3?axes[1]:axes[2],cols=rank===3?axes[2]:axes[3];h='<div class="tensor-slices">';for(let s=0;s<slices;s++)h+=`<div class="slice"><div class="slice-title">slice ${s}</div>${matrixHtml(rows,cols,s*rows*cols)}</div>`;if((rank===3?axes[0]:axes[0]*axes[1])>4)h+='<div class="slice"><div class="slice-title">… additional slices not drawn</div></div>';h+='</div>'}objectStage.innerHTML=h;shapeNarrative.innerHTML=`Rank <strong>${rank}</strong> means ${rank} ${rank===1?'axis':'axes'}. Shape <code>${objShape.textContent}</code> records their lengths. Size <strong>${size}</strong> is the product of those lengths.`}
+[rankSelect,axis0,axis1,axis2,axis3].forEach(e=>e.addEventListener('input',renderObject));renderObject();
+
+// Vector geometry
+const vc=vectorCanvas.getContext('2d');
+function drawArrow(ctx,ox,oy,x,y,color,label){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(x,y);ctx.stroke();const ang=Math.atan2(y-oy,x-ox);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-12*Math.cos(ang-.5),y-12*Math.sin(ang-.5));ctx.lineTo(x-12*Math.cos(ang+.5),y-12*Math.sin(ang+.5));ctx.closePath();ctx.fill();ctx.font='14px IBM Plex Mono';ctx.fillText(label,x+8,y-8)}
+function renderVectors(){const vals=[x1,x2,y1,y2].map(e=>+e.value),[a,b,c,d]=vals;[x1v,x2v,y1v,y2v].forEach((el,i)=>el.textContent=vals[i].toFixed(1));const dot=a*c+b*d,nx=Math.hypot(a,b),ny=Math.hypot(c,d),cos=nx*ny===0?0:dot/(nx*ny),angle=Math.acos(clamp(cos,-1,1))*180/Math.PI;dotValue.textContent=dot.toFixed(2);cosValue.textContent=cos.toFixed(3);angleValue.textContent=(nx*ny===0?'undefined':angle.toFixed(1)+'°');relationValue.textContent=nx*ny===0?'zero vector':cos>.7?'similar':cos<-.7?'opposite':Math.abs(cos)<.2?'nearly orthogonal':'partly aligned';const W=vectorCanvas.width,H=vectorCanvas.height,ox=W/2,oy=H/2,s=42;vc.clearRect(0,0,W,H);vc.fillStyle='#fff';vc.fillRect(0,0,W,H);vc.strokeStyle='#e7e4dc';vc.lineWidth=1;for(let i=-7;i<=7;i++){vc.beginPath();vc.moveTo(ox+i*s,25);vc.lineTo(ox+i*s,H-25);vc.stroke();vc.beginPath();vc.moveTo(25,oy+i*s);vc.lineTo(W-25,oy+i*s);vc.stroke()}vc.strokeStyle='#8a877f';vc.lineWidth=1.3;vc.beginPath();vc.moveTo(25,oy);vc.lineTo(W-25,oy);vc.stroke();vc.beginPath();vc.moveTo(ox,25);vc.lineTo(ox,H-25);vc.stroke();drawArrow(vc,ox,oy,ox+a*s,oy-b*s,'#7c2128','x');drawArrow(vc,ox,oy,ox+c*s,oy-d*s,'#24506d','y');dotNarrative.innerHTML=`The dot product is <code>${a.toFixed(1)}×${c.toFixed(1)} + ${b.toFixed(1)}×${d.toFixed(1)} = ${dot.toFixed(2)}</code>. ${dot>0?'The vectors point broadly together.':dot<0?'They point broadly against each other.':'They are orthogonal or one is zero.'}`}
+[x1,x2,y1,y2].forEach(e=>e.addEventListener('input',renderVectors));renderVectors();
+
+// Linear transform
+const tc=transformCanvas.getContext('2d');
+function getM(){return [+m00.value,+m01.value,+m10.value,+m11.value,+tx.value,+ty.value]}
+function transformed(M,x,y){return [M[0]*x+M[1]*y,M[2]*x+M[3]*y]}
+function setM(v){[m00,m01,m10,m11].forEach((e,i)=>e.value=v[i]);renderTransform()}
+function renderTransform(){const M=getM(),[a,b,c,d,x,y]=M,out=transformed(M,x,y),det=a*d-b*c;[m00v,m01v,m10v,m11v,txv,tyv].forEach((el,i)=>el.textContent=M[i].toFixed(1));matrixValue.textContent=`[[${a.toFixed(1)},${b.toFixed(1)}],[${c.toFixed(1)},${d.toFixed(1)}]]`;inputVec.textContent=`[${x.toFixed(1)},${y.toFixed(1)}]`;outputVec.textContent=`[${out[0].toFixed(2)},${out[1].toFixed(2)}]`;detValue.textContent=det.toFixed(2);const W=transformCanvas.width,H=transformCanvas.height,ox=W/2,oy=H/2,s=42;tc.clearRect(0,0,W,H);tc.fillStyle='#fff';tc.fillRect(0,0,W,H);tc.strokeStyle='#e7e4dc';tc.lineWidth=1;for(let i=-7;i<=7;i++){tc.beginPath();tc.moveTo(ox+i*s,20);tc.lineTo(ox+i*s,H-20);tc.stroke();tc.beginPath();tc.moveTo(20,oy+i*s);tc.lineTo(W-20,oy+i*s);tc.stroke()}tc.strokeStyle='rgba(36,80,109,.38)';tc.lineWidth=1.5;for(let i=-5;i<=5;i++){let p1=transformed(M,i,-5),p2=transformed(M,i,5);tc.beginPath();tc.moveTo(ox+p1[0]*s,oy-p1[1]*s);tc.lineTo(ox+p2[0]*s,oy-p2[1]*s);tc.stroke();p1=transformed(M,-5,i);p2=transformed(M,5,i);tc.beginPath();tc.moveTo(ox+p1[0]*s,oy-p1[1]*s);tc.lineTo(ox+p2[0]*s,oy-p2[1]*s);tc.stroke()}drawArrow(tc,ox,oy,ox+x*s,oy-y*s,'#8a877f','x');drawArrow(tc,ox,oy,ox+out[0]*s,oy-out[1]*s,'#7c2128','Wx');let desc=Math.abs(det)<.05?'The transformation collapses area toward a lower-dimensional line.':det<0?'It changes area and reverses orientation (a reflection component).':Math.abs(det-1)<.05?'It preserves area, though angles and lengths may still change.':Math.abs(det)>1?'It expands area.':'It contracts area.';transformNarrative.innerHTML=`<code>det(W)=${det.toFixed(2)}</code>. ${desc}`}
+[m00,m01,m10,m11,tx,ty].forEach(e=>e.addEventListener('input',renderTransform));identityBtn.onclick=()=>setM([1,0,0,1]);rotateBtn.onclick=()=>setM([0,-1,1,0]);collapseBtn.onclick=()=>setM([1,0,0,0]);renderTransform();
+
+// Shape checker
+function renderShape(){const m=+am.value,n=+an.value,p=+bp.value,q=+bq.value,ok=n===p;aShape.textContent=`(${m},${n})`;bShape.textContent=`(${p},${q})`;contractValue.textContent=`${n} ${ok?'=':'≠'} ${p}`;outShape.textContent=ok?`(${m},${q})`:'illegal';shapeResult.style.borderLeftColor=ok?'#3d6b3d':'#7c2128';shapeResult.innerHTML=ok?`Legal: the inner dimensions match. They are contracted away, leaving the outer dimensions <code>(${m},${q})</code>.`:`Not legal: A produces rows of length ${n}, while B expects columns of length ${p}.`}
+[am,an,bp,bq].forEach(e=>e.addEventListener('input',renderShape));renderShape();
+
+// Modality translator
+const modes={
+ tabular:{title:'Customer churn table',shape:'(B, F)',axes:[['B','independent customers'],['F','measured features']],example:'A batch of 64 customers, each with 20 features → (64,20).',risk:'Column order and scale must remain consistent.'},
+ image:{title:'RGB image batch',shape:'(B, H, W, C)',axes:[['B','independent images'],['H','vertical position'],['W','horizontal position'],['C','colour channels']],example:'32 images of 224×224 pixels with RGB channels → (32,224,224,3).',risk:'Flattening removes explicit spatial neighbourhoods.'},
+ timeseries:{title:'Multivariate time-series batch',shape:'(B, T, F)',axes:[['B','independent windows'],['T','ordered time steps'],['F','sensor or signal channels']],example:'128 windows, 60 time steps, 8 sensors → (128,60,8).',risk:'Shuffling the time axis destroys temporal order.'},
+ text:{title:'Token representation batch',shape:'(B, T, D)',axes:[['B','independent sequences'],['T','token positions'],['D','embedding coordinates']],example:'16 sequences, 512 tokens, 768-dimensional embeddings → (16,512,768).',risk:'Padding positions require masks; token order requires positional information.'},
+ graph:{title:'Node feature matrix',shape:'(N, F) + edges',axes:[['N','nodes'],['F','node features']],example:'A graph with 1,200 nodes and 32 attributes per node → node matrix (1200,32), plus an edge structure.',risk:'The matrix alone does not encode relationships; edges are a separate structural object.'}
+};
+function renderMode(k){document.querySelectorAll('.modality').forEach(b=>b.classList.toggle('active',b.dataset.mode===k));const m=modes[k];modalityPanel.innerHTML=`<div class="cards"><div class="card"><div class="ct">Representation</div><div class="cb"><strong>${m.title}</strong><div class="equation" style="margin:10px 0 0">${m.shape}</div></div></div><div class="card"><div class="ct">Worked shape</div><div class="cb">${m.example}</div></div></div></div><div class="axis-pills">${m.axes.map(a=>`<span class="axis-pill"><b>${a[0]}</b> = ${a[1]}</span>`).join('')}</div><div class="note"><span class="lab">Primary structural risk</span><p>${m.risk}</p></div>`}
+document.querySelectorAll('.modality').forEach(b=>b.onclick=()=>renderMode(b.dataset.mode));renderMode('tabular');
+
+// Notes
+const noteKey='aiJourneyDay02Notes',noteEl=projectNotes;noteEl.value=localStorage.getItem(noteKey)||'';let saveTimer;noteEl.addEventListener('input',()=>{clearTimeout(saveTimer);saveState.textContent='Saving…';saveTimer=setTimeout(()=>{localStorage.setItem(noteKey,noteEl.value);saveState.textContent='Saved automatically on this device.'},300)});
+
+// Quiz
+const quiz=[
+ {q:'A tensor has shape (8,50,16). What is its rank?',o:['8','3','74','6,400'],a:1,e:'Rank counts axes, not values. There are three axes.'},
+ {q:'Which pair can be multiplied in the shown order?',o:['(3,4) × (5,2)','(3,4) × (4,2)','(3,4) × (3,2)','(4,3) × (2,4)'],a:1,e:'The inner dimensions must match: 4 = 4.'},
+ {q:'Why might cosine similarity be preferred to a dot product?',o:['It always produces a vector','It ignores direction','It reduces the effect of vector magnitude','It requires no numeric values'],a:2,e:'Cosine normalises by both vector lengths and focuses on angle.'},
+ {q:'What is the strongest interpretation of shape (32,100,768)?',o:['It definitely means images','It has 32 values','It has rank 3; semantics require axis labels','It is a matrix'],a:2,e:'Shape is known, but meaning must be supplied by context.'},
+ {q:'What does determinant zero indicate for a 2×2 linear transformation?',o:['Perfect rotation','Area expansion','Collapse into a lower-dimensional space','Invalid numbers'],a:2,e:'A zero determinant means the transformation is non-invertible and collapses area.'}
+];
+let answers=Array(quiz.length).fill(null);function renderQuiz(){quizArea.innerHTML=quiz.map((item,i)=>`<div class="card" style="margin-bottom:14px"><div class="ct">Question ${i+1}</div><p><strong>${item.q}</strong></p>${item.o.map((o,j)=>`<button class="option" data-i="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="quiz-feedback" id="fb${i}"></div></div>`).join('')+`<div class="metric-grid"><div class="metric"><div class="k">Current score</div><div class="v" id="quizScore">0/5</div></div><div class="metric"><div class="k">Best score</div><div class="v" id="bestScore">${localStorage.getItem('aiJourneyDay02Best')||0}/5</div></div></div>`;document.querySelectorAll('.option').forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.i,+b.dataset.j))}
+function answerQuiz(i,j){answers[i]=j;document.querySelectorAll(`[data-i="${i}"]`).forEach((b,k)=>{b.classList.remove('correct','wrong');if(k===quiz[i].a)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});document.getElementById('fb'+i).textContent=quiz[i].e;const score=answers.reduce((s,a,i)=>s+(a===quiz[i].a),0);quizScore.textContent=`${score}/5`;const best=Math.max(score,+(localStorage.getItem('aiJourneyDay02Best')||0));localStorage.setItem('aiJourneyDay02Best',best);bestScore.textContent=`${best}/5`}
+renderQuiz();
+</script>
+</body></html>
