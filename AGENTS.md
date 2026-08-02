@@ -14,7 +14,8 @@ This is not a notes repository. Each lesson must be a self-contained, interactiv
 
 - Day 001 is complete: `01-mathematics/00-foundations/day-001-models-as-transformations.html`
 - Day 002 is complete: `01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-tensors.html`
-- Day 003 is next: Coordinate Systems, Distance, and Similarity.
+- Days 003 and 004 are complete: Coordinate Systems, Distance, and Similarity; Vector Operations and Geometry.
+- Day 005 is next: Dot Products, Projections, and Cosine Similarity.
 - Extended comparison companions already exist for supervised classification and Transformers.
 - The canonical roadmap is `CURRICULUM.md` and the machine-readable source is `curriculum.json`.
 
@@ -154,27 +155,10 @@ feat(day-NNN): add <lesson title>
 
 ## Current next task
 
-Build Day 003 at:
+Build Day 005 at:
 
-`01-mathematics/01-linear-algebra/day-003-coordinate-systems-distance-and-similarity.html`
+`01-mathematics/01-linear-algebra/day-005-dot-products-projections-and-cosine-similarity.html`
 
-The lesson should cover:
+The lesson should connect dot products, vector projections, orthogonality, and cosine similarity as one mechanism. It should include worked calculations, interactive geometry, from-scratch implementation, production connections to scoring, attention, and vector retrieval, explicit zero-vector and scale failure modes, and a locally persistent mastery check.
 
-- Why coordinates are representations, not the underlying object.
-- Coordinate axes, origin, basis, and dimensionality.
-- Points versus vectors.
-- Translation, scale, and rotation of coordinate systems.
-- Euclidean, Manhattan, Minkowski, cosine, and optionally Mahalanobis distance.
-- Similarity versus distance.
-- Why feature scale changes neighbourhoods.
-- How distance choices affect KNN, K-means, retrieval, embeddings, clustering, anomaly detection, and recommenders.
-- Curse-of-dimensionality intuition.
-- At least three interactive labs:
-  1. movable points and metric comparison,
-  2. scaling/standardization changing nearest neighbours,
-  3. cosine similarity versus Euclidean distance.
-- A worked numerical example.
-- Failure modes and metric-selection framework.
-- Mastery quiz with locally persistent progress.
-
-Before implementing, read Day 001, Day 002, the style analysis, and at least two source references.
+Before implementing, read Days 002–004, the style analysis, and at least two source references.

@@ -35,4 +35,4 @@ Create a standout public GitHub repository and publish a new interactive learnin
 
 ## Immediate next step
 
-Use Codex to inspect this package and build Day 003 without pushing remotely until the local result is reviewed.
+Build Day 005 — Dot Products, Projections, and Cosine Similarity — after reviewing the completed Days 002–004. Keep curriculum metadata, navigation, and validation results synchronized before publishing.

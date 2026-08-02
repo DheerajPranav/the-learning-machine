@@ -4,6 +4,8 @@
 
 The Learning Machine is a public, interactive AI learning journey that starts with mathematics and statistics, moves through machine learning and deep learning, and continues into transformers, retrieval-augmented generation, graph learning, recommender systems, production AI, and reliable agents.
 
+Created by **Dheeraj Pranav** as a daily public learning and building journey.
+
 This repository is not a collection of ordinary notes.
 
 Every lesson is designed as a self-contained learning experience:
@@ -72,7 +74,9 @@ Each lesson ends with a reusable thinking framework that applies beyond the spec
 |---:|---|---|---|
 | 001 | Models as Transformations | Mathematics Foundations | Complete |
 | 002 | Scalars, Vectors, Matrices, and Tensors | Linear Algebra | Complete |
-| 003 | Coordinate Systems, Distance, and Similarity | Linear Algebra | Next |
+| 003 | Coordinate Systems, Distance, and Similarity | Linear Algebra | Complete |
+| 004 | Vector Operations and Geometry | Linear Algebra | Complete |
+| 005 | Dot Products, Projections, and Cosine Similarity | Linear Algebra | Next |
 
 ### Extended companions
 
@@ -218,6 +222,14 @@ input → representation → transformation → prediction → loss → update
 
 Builds the representation language used across machine learning, computer vision, time series, and language models.
 
+### Coordinate Systems, Distance, and Similarity
+
+Shows how coordinate frames, feature scaling, and metric choice create the neighbourhoods used by retrieval, clustering, anomaly detection, and recommendation.
+
+### Vector Operations and Geometry
+
+Turns coordinates into movement through vector addition, subtraction, magnitude, normalization, resultant motion, and linear combinations.
+
 ### Classification Algorithms Companion
 
 Compares Logistic Regression, Decision Trees, Random Forests, Support Vector Machines, and K-Nearest Neighbours using shared datasets and interactive decision boundaries.
@@ -297,11 +309,11 @@ The focus is the learning experience, not framework complexity.
 ## Progress
 
 ```text
-Completed: 2 / 365 daily lessons
+Completed: 4 / 365 daily lessons
 Extended companions: 2
 Current track: Mathematics
 Current module: Linear Algebra
-Next lesson: Coordinate Systems, Distance, and Similarity
+Next lesson: Dot Products, Projections, and Cosine Similarity
 ```
 
 ---
@@ -375,7 +387,7 @@ Before accepting external contributions or broad reuse, add an appropriate open-
 
 ## Author
 
-Created as a daily public learning and building journey.
+**The Learning Machine is created by Dheeraj Pranav** as a daily public learning and building journey.
 
 The objective is not to memorise every algorithm.
 

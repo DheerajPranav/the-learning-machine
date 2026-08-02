@@ -11,12 +11,12 @@
 ### 01-linear-algebra
 
 - ✅ **Day 002:** Scalars, Vectors, Matrices, and Tensors  
-  `01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-and-tensors.html`
-- ➡️ **Day 003:** Coordinate Systems, Distance, and Similarity  
+  `01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-tensors.html`
+- ✅ **Day 003:** Coordinate Systems, Distance, and Similarity
   `01-mathematics/01-linear-algebra/day-003-coordinate-systems-distance-and-similarity.html`
-- ⬜ **Day 004:** Vector Operations and Geometry  
+- ✅ **Day 004:** Vector Operations and Geometry
   `01-mathematics/01-linear-algebra/day-004-vector-operations-and-geometry.html`
-- ⬜ **Day 005:** Dot Products, Projections, and Cosine Similarity  
+- ➡️ **Day 005:** Dot Products, Projections, and Cosine Similarity
   `01-mathematics/01-linear-algebra/day-005-dot-products-projections-and-cosine-similarity.html`
 - ⬜ **Day 006:** Matrices as Data and Transformations  
   `01-mathematics/01-linear-algebra/day-006-matrices-as-data-and-transformations.html`

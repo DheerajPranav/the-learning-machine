@@ -7,7 +7,7 @@ Read AGENTS.md, CODEX_CONTEXT.md, CURRENT_STATUS.md, README.md, CURRICULUM.md, c
 
 First, report your understanding of the repository in no more than 12 bullets and identify any contradictions or broken paths. Then validate the existing HTML artifacts with scripts/validate_html.py and fix only clear structural issues without changing their teaching content.
 
-After that, build Day 003: “Coordinate Systems, Distance, and Similarity” at the canonical path in curriculum.json. Follow every requirement in AGENTS.md. It must be a standalone, responsive interactive HTML lesson with at least three meaningful labs, worked calculations, failure analysis, comparison across distance metrics, a carry-forward framework, and a persistent mastery check.
+After that, build Day 005: “Dot Products, Projections, and Cosine Similarity” at the canonical path in curriculum.json. Follow every requirement in AGENTS.md. It must be a standalone, responsive interactive HTML lesson with meaningful labs, worked calculations, failure analysis, a carry-forward framework, and a persistent mastery check.
 
 Do not push to a remote. When complete, update curriculum.json, CURRICULUM.md, README.md, CURRENT_STATUS.md, and index.html. Run validation and summarize exactly what changed and what was verified.
 ```

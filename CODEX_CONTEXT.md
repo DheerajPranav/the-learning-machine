@@ -3,6 +3,7 @@
 ## Project identity
 
 - **Name:** The Learning Machine
+- **Creator:** Dheeraj Pranav
 - **Repository slug:** `the-learning-machine`
 - **Tagline:** From first principles to intelligent systems — one interactive lesson at a time.
 - **Public description:** An interactive 365-day AI curriculum built through visual explanations, simulations, from-scratch implementations, failure analysis, and production system design.
@@ -23,12 +24,14 @@ This project was shaped by reviewing six supplied HTML teaching artifacts. Their
 - quizzes and progress persistence,
 - evidence and validation instead of confident unsupported claims.
 
-Using those patterns, four new artifacts were created:
+Using those patterns, six artifacts have been created:
 
 1. Day 001 — Models as Transformations.
 2. Day 002 — Scalars, Vectors, Matrices, and Tensors.
 3. Classification Algorithms Companion.
 4. Transformers from First Principles.
+5. Day 003 — Coordinate Systems, Distance, and Similarity.
+6. Day 004 — Vector Operations and Geometry.
 
 The repository name was selected after considering alternatives such as AxiomArc, Gradient Atlas, and Modelarium. The final name is **The Learning Machine**.
 
@@ -66,11 +69,11 @@ The current daily sequence begins at the true foundation even though broad class
 
 ## Immediate execution order
 
-1. Validate existing Day 001 and Day 002.
-2. Build a root navigation index if it needs improvement.
-3. Build Day 003.
+1. Review completed Days 002–004.
+2. Validate the existing HTML artifacts.
+3. Build Day 005 — Dot Products, Projections, and Cosine Similarity.
 4. Update project status files.
-5. Initialize Git and make the first commit only after reviewing generated files.
+5. Commit only after reviewing and validating generated files.
 
 ## Source of truth order
 

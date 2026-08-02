@@ -1,8 +1,9 @@
 {
   "project": "The Learning Machine",
+  "creator": "Dheeraj Pranav",
   "tagline": "From first principles to intelligent systems — one interactive lesson at a time.",
   "total_days": 365,
-  "current_day": 3,
+  "current_day": 5,
   "days": [
     {
       "day": 1,
@@ -17,7 +18,7 @@
       "title": "Scalars, Vectors, Matrices, and Tensors",
       "track": "01-mathematics",
       "module": "01-linear-algebra",
-      "path": "01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-and-tensors.html",
+      "path": "01-mathematics/01-linear-algebra/day-002-scalars-vectors-matrices-tensors.html",
       "status": "complete"
     },
     {
@@ -26,7 +27,7 @@
       "track": "01-mathematics",
       "module": "01-linear-algebra",
       "path": "01-mathematics/01-linear-algebra/day-003-coordinate-systems-distance-and-similarity.html",
-      "status": "next"
+      "status": "complete"
     },
     {
       "day": 4,
@@ -34,7 +35,7 @@
       "track": "01-mathematics",
       "module": "01-linear-algebra",
       "path": "01-mathematics/01-linear-algebra/day-004-vector-operations-and-geometry.html",
-      "status": "planned"
+      "status": "complete"
     },
     {
       "day": 5,
@@ -42,7 +43,7 @@
       "track": "01-mathematics",
       "module": "01-linear-algebra",
       "path": "01-mathematics/01-linear-algebra/day-005-dot-products-projections-and-cosine-similarity.html",
-      "status": "planned"
+      "status": "next"
     },
     {
       "day": 6,
