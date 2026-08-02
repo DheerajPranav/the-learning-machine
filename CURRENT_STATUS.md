@@ -7,7 +7,7 @@
 - Current track: **01 — Mathematics**
 - Current module: **Linear Algebra**
 - Next lesson: **Day 003 — Coordinate Systems, Distance, and Similarity**
-- Git state at handoff: repository structure exists; user reports nothing has been pushed.
+- Git state at handoff: standalone repository initialized and published at `DheerajPranav/the-learning-machine`.
 
 ## Completed files
 
