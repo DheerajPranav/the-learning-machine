@@ -18,7 +18,7 @@ CODEX_CONTEXT.md	3894 bytes
 CONTRIBUTING.md	676 bytes
 CURRENT_STATUS.md	1098 bytes
 CURRICULUM.md	51629 bytes
-PACKAGE_MANIFEST.txt	1638 bytes
+PACKAGE_MANIFEST.txt	1640 bytes
 README.md	11331 bytes
 curriculum.json	103502 bytes
 docs/CODEX_START_PROMPT.md	1165 bytes
@@ -26,7 +26,7 @@ docs/DAILY_WORKFLOW.md	1055 bytes
 docs/LICENSE_DECISION.md	459 bytes
 docs/QUALITY_CHECKLIST.md	1478 bytes
 docs/SESSION_HANDOFF.md	1428 bytes
-docs/VALIDATION_REPORT.md	950 bytes
-index.html	4032 bytes
+docs/VALIDATION_REPORT.md	1094 bytes
+index.html	38947 bytes
 scripts/bootstrap-git.sh	482 bytes
 scripts/validate_html.py	2759 bytes
